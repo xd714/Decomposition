@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decomposition: Pook PhD Thesis on Statistical Methods in Breeding</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            margin: 0 0 10px 0;
+            font-size: 2em;
+        }
+        .author-info {
+            font-style: italic;
+            opacity: 0.9;
+        }
+        .thinking-level {
+            background: white;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .thinking-level h2 {
+            color: #667eea;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+        .level-icon {
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .chapter {
+            background: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .chapter h3 {
+            color: #28a745;
+            margin-top: 0;
+        }
+        .problem-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .solution-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .connection {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .key-concept {
+            background: #f3e5f5;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+        .flow-diagram {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .arrow {
+            text-align: center;
+            font-size: 24px;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        .technical-term {
+            color: #9c27b0;
+            font-weight: 600;
+        }
+        .summary-box {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 2px solid #4caf50;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📚 Thesis Decomposition: Methods and Software for Statistical Analysis in Large-Scale Breeding</h1>
+    <div class="author-info">
+        Author: Torsten Pook (PhD Thesis, 2019)<br>
+        Georg-August University Göttingen
+    </div>
+</div>
+
+<div class="summary-box">
+    <h2>🎯 Core Purpose in One Sentence</h2>
+    <p>This thesis develops computational methods and software tools to handle <strong>BIG DATA challenges in animal and plant breeding</strong> by: (1) identifying meaningful genetic patterns (haplotype blocks), (2) improving data quality through better imputation, and (3) simulating breeding programs to optimize selection strategies.</p>
+</div>
+
+<div class="thinking-level">
+    <h2><span class="level-icon">1</span>The Author's Big Picture Thinking</h2>
+    
+    <div class="problem-box">
+        <h3>🎭 The Central Problem</h3>
+        <p><strong>Modern genetics has a "curse of dimensionality" problem:</strong></p>
+        <ul>
+            <li>Genotyping arrays provide <strong>500K+ SNP markers</strong> per individual</li>
+            <li>Traditional statistical methods can't handle this many variables (p ≫ n problem)</li>
+            <li>Most existing tools were designed for <strong>human genetics</strong>, not livestock/crops</li>
+            <li>Quality issues: missing data, phasing errors, false calls</li>
+        </ul>
+    </div>
+
+    <div class="solution-box">
+        <h3>💡 The Author's Solution Philosophy</h3>
+        <p><strong>Three-pronged approach:</strong></p>
+        <ol>
+            <li><strong>Dimension Reduction:</strong> Convert 500K SNPs → 3K meaningful haplotype blocks</li>
+            <li><strong>Data Quality:</strong> Tune imputation algorithms for breeding populations</li>
+            <li><strong>Simulation Tools:</strong> Test breeding strategies computationally before implementing</li>
+        </ol>
+    </div>
+</div>
+
+<div class="thinking-level">
+    <h2><span class="level-icon">2</span>The Logical Flow: How Chapters Connect</h2>
+    
+    <div class="flow-diagram">
+        <h3>Chapter Structure and Dependencies</h3>
+        
+        <div class="chapter">
+            <h3>Chapter 1: Introduction - Setting the Stage</h3>
+            <p><strong>What the author establishes:</strong></p>
+            <ul>
+                <li>Big data revolution in genetics (10K → 600K markers)</li>
+                <li>Key concepts: haplotype blocks, imputation, genomic prediction</li>
+                <li>Why existing methods fall short for breeding applications</li>
+            </ul>
+            <div class="key-concept">
+                <strong>Key Insight:</strong> The same tools don't work for humans vs. livestock because breeding populations have different genetic structures (lower diversity, known pedigrees, selective breeding history)
+            </div>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="chapter">
+            <h3>Chapter 2: HaploBlocker - The Pattern Recognition Tool</h3>
+            <p><strong>The author's innovation:</strong></p>
+            <ul>
+                <li><strong>Problem:</strong> Traditional methods use population-wide LD (r²) which loses information</li>
+                <li><strong>Innovation:</strong> Identify <span class="technical-term">subgroup-specific</span> haplotype blocks using IBD (identity-by-descent)</li>
+                <li><strong>Result:</strong> Reduces 501,124 SNPs → 2,991 blocks while retaining 94% of genetic diversity</li>
+            </ul>
+            <div class="key-concept">
+                <strong>Why this matters:</strong> Instead of asking "are these two SNPs correlated across the whole population?", ask "do groups of individuals share identical chromosome segments?"
+            </div>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="connection">
+            <h4>🔗 Critical Connection: Why Chapter 3 Follows Chapter 2</h4>
+            <p>HaploBlocker needs <strong>accurate phasing</strong> (knowing which SNPs come from maternal vs. paternal chromosomes). If phasing is wrong, the IBD detection fails. This motivates Chapter 3.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="chapter">
+            <h3>Chapter 3: Improving BEAGLE Imputation</h3>
+            <p><strong>The author's contribution:</strong></p>
+            <ul>
+                <li><strong>Problem:</strong> BEAGLE was optimized for human genetics (high diversity, no pedigrees)</li>
+                <li><strong>Solution:</strong> Parameter tuning for livestock/crops (especially effective population size)</li>
+                <li><strong>Achievement:</strong> Reduced imputation error rates by up to 98.5%</li>
+            </ul>
+            <div class="key-concept">
+                <strong>The Logic:</strong> Better imputation → Better phasing → Better HaploBlocker results → Better genomic prediction
+            </div>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="chapter">
+            <h3>Chapter 4: MoBPS - The Breeding Simulator</h3>
+            <p><strong>Why this is needed:</strong></p>
+            <ul>
+                <li>Real breeding experiments take <strong>years</strong> and cost millions</li>
+                <li>Can't test "what if we did genome editing?" on real populations</li>
+                <li>Need to compare strategies before implementation</li>
+            </ul>
+            <div class="key-concept">
+                <strong>Design Philosophy:</strong> Modular = You can swap out selection methods, mating schemes, etc. without rewriting everything. Like LEGO blocks for breeding programs.
+            </div>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="chapter">
+            <h3>Chapter 5: Discussion - Bringing It All Together</h3>
+            <p><strong>The author synthesizes by asking:</strong></p>
+            <ol>
+                <li>How does imputation quality affect haplotype methods? (Links Ch 2 & 3)</li>
+                <li>Can HaploBlocker improve genomic prediction? (Application of Ch 2)</li>
+                <li>What breeding strategies can we test with MoBPS? (Application of Ch 4)</li>
+                <li>What about genome editing? (Future directions)</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<div class="thinking-level">
+    <h2><span class="level-icon">3</span>The Author's Methodological Thinking</h2>
+    
+    <h3>HaploBlocker: The Core Innovation Explained</h3>
+    
+    <div class="problem-box">
+        <h4>Traditional Approach (Population-wide LD)</h4>
+        <p>Uses r² = correlation between all pairs of SNPs across entire population</p>
+        <p><strong>Problem:</strong> Two SNPs might be correlated in the population but for different reasons in different families</p>
+    </div>
+    
+    <div class="solution-box">
+        <h4>Pook's Approach (IBD-based blocks)</h4>
+        <ol>
+            <li><strong>Start:</strong> Look at pairs of haplotypes (not populations)</li>
+            <li><strong>Find:</strong> Segments where individuals share identical sequences (IBD)</li>
+            <li><strong>Define:</strong> A block = sequence with minimum frequency that's IBD across individuals</li>
+            <li><strong>Result:</strong> Subgroup-specific blocks (much longer than traditional methods)</li>
+        </ol>
+        <p><strong>Why longer blocks?</strong> Traditional: "correlated in population" (short). Pook: "actually inherited from same ancestor" (can be very long)</p>
+    </div>
+    
+    <h3>The Imputation Innovation</h3>
+    <div class="key-concept">
+        <strong>Key Insight:</strong> BEAGLE has a parameter called "effective population size" (Ne). Humans: Ne ≈ 10,000. Breeding populations: Ne ≈ 100. Using wrong Ne causes errors!
+    </div>
+    
+    <p><strong>What Pook did:</strong></p>
+    <ul>
+        <li>Systematically tested different Ne values</li>
+        <li>Found optimal values for different livestock/crop species</li>
+        <li>Showed this matters more than other parameters</li>
+    </ul>
+
+    <h3>MoBPS Design Philosophy</h3>
+    <div class="connection">
+        <h4>Why "Modular"?</h4>
+        <p>Most simulation software is monolithic: want to change selection method? Rewrite everything.</p>
+        <p><strong>Pook's solution:</strong> Separate components:</p>
+        <ul>
+            <li>Population module (handles genetics)</li>
+            <li>Selection module (who gets selected)</li>
+            <li>Mating module (who mates with whom)</li>
+            <li>Phenotyping module (what traits to measure)</li>
+        </ul>
+        <p>→ Can swap modules independently → Much more flexible</p>
+    </div>
+</div>
+
+<div class="thinking-level">
+    <h2><span class="level-icon">4</span>Practical Applications & Use Cases</h2>
+    
+    <h3>Where You'd Use These Tools</h3>
+    
+    <div class="chapter">
+        <h4>Use Case 1: Fine-mapping QTL in Maize</h4>
+        <ul>
+            <li><strong>Problem:</strong> 500K SNPs, can't run association study efficiently</li>
+            <li><strong>Solution:</strong> Use HaploBlocker to reduce to 3K blocks</li>
+            <li><strong>Benefit:</strong> Faster computation, potentially better mapping (blocks capture haplotype structure)</li>
+        </ul>
+    </div>
+    
+    <div class="chapter">
+        <h4>Use Case 2: Imputing Low-density Chips in Cattle</h4>
+        <ul>
+            <li><strong>Problem:</strong> Genotyped with 10K chip, need 50K for prediction</li>
+            <li><strong>Solution:</strong> Use BEAGLE with optimized Ne parameter</li>
+            <li><strong>Benefit:</strong> 98.5% fewer errors than default settings</li>
+        </ul>
+    </div>
+    
+    <div class="chapter">
+        <h4>Use Case 3: Testing Genome Editing Strategy</h4>
+        <ul>
+            <li><strong>Problem:</strong> Should we edit 1 gene or 5 genes? What's the impact on inbreeding?</li>
+            <li><strong>Solution:</strong> Simulate in MoBPS for 20 generations, compare outcomes</li>
+            <li><strong>Benefit:</strong> Know the answer in hours, not decades</li>
+        </ul>
+    </div>
+</div>
+
+<div class="thinking-level">
+    <h2><span class="level-icon">5</span>Key Concepts You Need to Understand</h2>
+    
+    <div class="key-concept">
+        <h4>🧬 Linkage Disequilibrium (LD)</h4>
+        <p>Non-random association between alleles at different loci. If SNP A and B are close on chromosome, they're inherited together → LD. Measured by r².</p>
+    </div>
+    
+    <div class="key-concept">
+        <h4>🧬 Identity-by-Descent (IBD)</h4>
+        <p>Two individuals share a chromosome segment that came from a common ancestor. More precise than LD because it's about actual inheritance, not just correlation.</p>
+    </div>
+    
+    <div class="key-concept">
+        <h4>🧬 Imputation</h4>
+        <p>Inferring missing genotypes. If you genotype with 10K chip but need 50K, imputation predicts the 40K missing markers using a reference panel of fully-genotyped animals.</p>
+    </div>
+    
+    <div class="key-concept">
+        <h4>🧬 Phasing</h4>
+        <p>Determining which alleles came from mom vs. dad. You know individual has A/T at a SNP, but which chromosome has A? Phasing figures this out.</p>
+    </div>
+    
+    <div class="key-concept">
+        <h4>🧬 GBLUP (Genomic BLUP)</h4>
+        <p>Method for predicting breeding values using genomic relationship matrix (G) instead of pedigree-based relationships. Core of modern genomic selection.</p>
+    </div>
+    
+    <div class="key-concept">
+        <h4>🧬 Effective Population Size (Ne)</h4>
+        <p>Genetic diversity parameter. Small Ne = low diversity, high LD, related individuals. Breeding populations have much smaller Ne than wild populations.</p>
+    </div>
+</div>
+
+<div class="thinking-level">
+    <h2><span class="level-icon">6</span>How to Read This Thesis Efficiently</h2>
+    
+    <h3>For Different Goals:</h3>
+    
+    <div class="chapter">
+        <h4>Goal: Understand HaploBlocker for my research</h4>
+        <p><strong>Read:</strong></p>
+        <ul>
+            <li>Chapter 1 (Introduction) - Background</li>
+            <li>Chapter 2, Section 2.2 (Introduction) - Motivation</li>
+            <li>Chapter 2, Section 2.3 (Methods) - Algorithm details</li>
+            <li>Appendix A - Software manual</li>
+        </ul>
+        <p><strong>Skip:</strong> Chapters 3 & 4 unless you need imputation help</p>
+    </div>
+    
+    <div class="chapter">
+        <h4>Goal: Improve my imputation pipeline</h4>
+        <p><strong>Read:</strong></p>
+        <ul>
+            <li>Chapter 1, Section 1.3 (Imputation intro)</li>
+            <li>Chapter 3 entirely - This is the meat</li>
+            <li>Focus on Section 3.4 (Results) for parameter recommendations</li>
+        </ul>
+    </div>
+    
+    <div class="chapter">
+        <h4>Goal: Use MoBPS to simulate breeding</h4>
+        <p><strong>Read:</strong></p>
+        <ul>
+            <li>Chapter 4 (MoBPS description)</li>
+            <li>Chapter 5, Section 5.3 (Example breeding scenarios)</li>
+            <li>Appendix B - Software manual</li>
+        </ul>
+    </div>
+    
+    <div class="chapter">
+        <h4>Goal: General understanding of the field</h4>
+        <p><strong>Read:</strong></p>
+        <ul>
+            <li>Summary (page 3) - 2-page overview</li>
+            <li>Chapter 1 - Sets context</li>
+            <li>Abstract of each chapter (2.1, 3.1, 4.1)</li>
+            <li>Chapter 5, Section 5.5 (Conclusions)</li>
+        </ul>
+    </div>
+</div>
+
+<div class="thinking-level">
+    <h2><span class="level-icon">7</span>The Author's Unstated Assumptions</h2>
+    
+    <p><strong>Things Pook assumes you know (but might not explain fully):</strong></p>
+    
+    <ul>
+        <li><strong>Mixed models:</strong> Assumes familiarity with BLUP, random effects, variance components</li>
+        <li><strong>Hidden Markov Models:</strong> Imputation algorithms use HMMs, but doesn't explain HMM theory</li>
+        <li><strong>Population genetics:</strong> Concepts like Ne, coalescent theory mentioned but not derived</li>
+        <li><strong>R programming:</strong> Software manuals assume R knowledge</li>
+        <li><strong>Breeding programs:</strong> Assumes understanding of selection schemes, mating designs</li>
+    </ul>
+    
+    <p><strong>If these are unclear, you might need to:</strong></p>
+    <ul>
+        <li>Review mixed model theory (Henderson 1975)</li>
+        <li>Read an HMM tutorial before Chapter 3</li>
+        <li>Study population genetics basics (Falconer & Mackay)</li>
+    </ul>
+</div>
+
+<div class="summary-box">
+    <h2>🎯 Bottom Line: What Makes This Thesis Important</h2>
+    
+    <p><strong>Three Software Tools That Actually Work:</strong></p>
+    <ol>
+        <li><strong>HaploBlocker:</strong> First tool to do IBD-based haplotyping at scale (500K+ SNPs)</li>
+        <li><strong>BEAGLE tuning:</strong> Practical guide to fix imputation for non-human species</li>
+        <li><strong>MoBPS:</strong> Flexible breeding simulator that's actually usable</li>
+    </ol>
+    
+    <p><strong>The Innovation:</strong> Not just theoretical methods, but <strong>working software</strong> with documentation that researchers can actually use. All published as R packages.</p>
+    
+    <p><strong>The Impact:</strong> Addresses real bottlenecks in livestock/crop genetics:</p>
+    <ul>
+        <li>Dimension reduction that preserves biological meaning</li>
+        <li>Fixing tools that were designed for wrong populations</li>
+        <li>Making breeding program simulation accessible</li>
+    </ul>
+</div>
+
+<div style="text-align: center; margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 5px;">
+    <p><strong>📖 Reading Strategy:</strong> Don't read linearly. Jump to the chapter solving your specific problem. Use this decomposition as a map.</p>
+</div>
+
+</body>
+</html>

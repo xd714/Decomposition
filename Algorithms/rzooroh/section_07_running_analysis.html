@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 7: Running Analysis with zoorun</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #dc3545 0%, #6f42c1 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .content {
+            padding: 40px;
+        }
+        .section h2 {
+            color: #dc3545;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #e1e8ed;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            color: #6f42c1;
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #f8d7da 0%, #f1c2e7 100%);
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        .code-snippet {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            border-left: 5px solid #dc3545;
+        }
+        .workflow-step {
+            background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 5px solid #17a2b8;
+        }
+        .workflow-step h4 {
+            color: #0c5460;
+            margin-top: 0;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .comparison-table th {
+            background: linear-gradient(135deg, #dc3545 0%, #6f42c1 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+        .comparison-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .comparison-table tr:hover {
+            background-color: #e3f2fd;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #2196f3;
+        }
+        .warning-box {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border: 2px solid #f44336;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .parameter-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .option-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .option-card h4 {
+            color: #dc3545;
+            margin-top: 0;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Section 7: Running Analysis with zoorun</h1>
+            <p>Executing HBD Analysis and Parameter Estimation</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>7.1 Overview of zoorun Function</h2>
+                <p>The <code>zoorun()</code> function is the core analysis engine of RZooRoH. It estimates model parameters, calculates HBD probabilities, identifies HBD segments, and can perform IBD analysis for phased data.</p>
+
+                <div class="highlight-box">
+                    <h4>Core Functions of zoorun:</h4>
+                    <ul>
+                        <li><strong>Parameter Estimation:</strong> Optimizes model parameters using maximum likelihood</li>
+                        <li><strong>HBD Segmentation:</strong> Identifies homozygous-by-descent segments</li>
+                        <li><strong>Probability Calculation:</strong> Computes locus-specific HBD probabilities</li>
+                        <li><strong>IBD Analysis:</strong> Analyzes identity-by-descent between haplotypes (phased data)</li>
+                        <li><strong>Quality Assessment:</strong> Provides convergence diagnostics and model fit statistics</li>
+                    </ul>
+                </div>
+
+                <h2>7.2 Basic Function Syntax</h2>
+                
+                <div class="code-snippet"><pre><code> 
+zoorun(model, 
+       data,
+       ids = NULL,
+       ibd = FALSE,
+       ibdpairs = NULL,
+       haploid = FALSE,
+       localhbd = FALSE,
+       minmix = 1e-8,
+       maxr = 1000,
+       maxiter = 500,
+       optim_method = "L-BFGS-B",
+       nT = 1)
+              </code></pre>  </div>
+
+                <h2>7.3 Essential Parameters</h2>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Description</th>
+                            <th>Default</th>
+                            <th>Common Values</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>model</strong></td>
+                            <td>zmodel object defining the HBD model</td>
+                            <td>Required</td>
+                            <td>From zoomodel()</td>
+                        </tr>
+                        <tr>
+                            <td><strong>data</strong></td>
+                            <td>zdata object containing genetic data</td>
+                            <td>Required</td>
+                            <td>From zoodata()</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ids</strong></td>
+                            <td>Individual IDs to analyze</td>
+                            <td>NULL (all)</td>
+                            <td>c(1,2,3) or NULL</td>
+                        </tr>
+                        <tr>
+                            <td><strong>localhbd</strong></td>
+                            <td>Calculate local HBD probabilities</td>
+                            <td>FALSE</td>
+                            <td>TRUE/FALSE</td>
+                        </tr>
+                        <tr>
+                            <td><strong>minmix</strong></td>
+                            <td>Minimum mixing coefficient</td>
+                            <td>1e-8</td>
+                            <td>1e-10 to 1e-6</td>
+                        </tr>
+                        <tr>
+                            <td><strong>maxr</strong></td>
+                            <td>Maximum rate parameter</td>
+                            <td>1000</td>
+                            <td>100 - 10000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>nT</strong></td>
+                            <td>Number of parallel threads</td>
+                            <td>1</td>
+                            <td>1 - 8</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>7.4 Basic Analysis Workflow</h2>
+
+                <h3>7.4.1 Simple HBD Analysis</h3>
+                <div class="workflow-step">
+                    <h4>Standard Analysis Pipeline</h4>
+                    <div class="code-snippet"><pre><code> 
+# 1. Load data
+file1 <- system.file("exdata","BBB_GT_subset.txt", package="RZooRoH")
+mydata <- zoodata(file1, supcol=4, chrcol=1, poscol=2)
+
+# 2. Define model  
+mymodel <- zoomodel(K=8)
+
+# 3. Run analysis
+results <- zoorun(mymodel, mydata)
+
+# Check convergence
+# Output should show: "converged"
+                   </code></pre> </div>
+                </div>
+
+                <h3>7.4.2 Analysis with Local HBD Probabilities</h3>
+                <div class="workflow-step">
+                    <h4>Detailed Segment Analysis</h4>
+                    <div class="code-snippet"><pre><code>
+# Run analysis with local HBD probability calculation
+results_detailed <- zoorun(mymodel, mydata, localhbd=TRUE)
+
+# This enables:
+# - Locus-specific HBD probabilities
+# - Detailed segment identification
+# - More comprehensive results (but slower computation)
+                    </code></pre> </div>
+                </div>
+
+                <h2>7.5 Individual Selection and Subsets</h2>
+
+                <h3>7.5.1 Analyzing Specific Individuals</h3>
+                <div class="workflow-step">
+                    <h4>Subset Analysis</h4>
+                    <div class="code-snippet"><pre><code> 
+# Analyze only specific individuals
+single_ind <- zoorun(mymodel, mydata, ids=c(1))
+subset_inds <- zoorun(mymodel, mydata, ids=c(1,3,5))
+
+# Useful for:
+# - Testing analysis pipeline
+# - Computational efficiency  
+# - Focused studies on specific samples
+                  </code></pre>  </div>
+                </div>
+
+                <h3>7.5.2 Batch Processing Strategy</h3>
+                <div class="workflow-step">
+                    <h4>Processing Large Datasets</h4>
+                    <div class="code-snippet"><pre><code> 
+# Process individuals in batches
+n_individuals <- mydata@nind
+batch_size <- 50
+
+# Process first batch
+batch1 <- zoorun(mymodel, mydata, ids=1:min(batch_size, n_individuals))
+
+# Process remaining individuals
+if(n_individuals > batch_size) {
+  batch2 <- zoorun(mymodel, mydata, ids=(batch_size+1):n_individuals)
+  # Combine results later
+}
+                   </code></pre> </div>
+                </div>
+
+                <h2>7.6 Optimization Parameters</h2>
+
+                <div class="option-grid">
+                    <div class="option-card">
+                        <h4>Convergence Control</h4>
+                        <div class="code-snippet"><pre><code> 
+# Standard convergence settings
+results <- zoorun(model, data,
+  minmix = 1e-8,    # Min mixing coefficient
+  maxr = 1000,      # Max rate parameter  
+  maxiter = 500)    # Max iterations
+                      </code></pre>  </div>
+                        <p><strong>When to adjust:</strong> Convergence issues, boundary problems</p>
+                    </div>
+
+                    <div class="option-card">
+                        <h4>Relaxed Constraints</h4>
+                        <div class="code-snippet"><pre><code> 
+# More flexible constraints
+results_relaxed <- zoorun(model, data,
+  minmix = 1e-10,   # Allow smaller coefficients
+  maxr = 5000,      # Allow higher rates
+  maxiter = 1000)   # More iterations
+                      </code></pre>  </div>
+                        <p><strong>When to use:</strong> Complex populations, difficult convergence</p>
+                    </div>
+
+                    <div class="option-card">
+                        <h4>Conservative Settings</h4>
+                        <div class="code-snippet"><pre><code> 
+# Conservative parameter bounds
+results_conservative <- zoorun(model, data,
+  minmix = 1e-6,    # Higher minimum
+  maxr = 500,       # Lower maximum
+  maxiter = 200)    # Fewer iterations
+                       </code></pre> </div>
+                        <p><strong>When to use:</strong> Quick analyses, stable populations</p>
+                    </div>
+
+                    <div class="option-card">
+                        <h4>Alternative Optimization</h4>
+                        <div class="code-snippet"><pre><code> 
+# Different optimization method
+results_nm <- zoorun(model, data,
+  optim_method = "Nelder-Mead",
+  maxiter = 1000)
+
+# No constraints with Nelder-Mead
+# May help convergence issues
+                       </code></pre> </div>
+                        <p><strong>When to use:</strong> L-BFGS-B convergence failures</p>
+                    </div>
+                </div>
+
+                <h2>7.7 Parallel Processing</h2>
+
+                <h3>7.7.1 Multi-threading Options</h3>
+                <div class="parameter-box">
+                    <h4>Parallel Processing Benefits:</h4>
+                    <ul>
+                        <li><strong>Faster Analysis:</strong> Reduces computation time for multiple individuals</li>
+                        <li><strong>Scalability:</strong> Efficient use of multi-core systems</li>
+                        <li><strong>Memory Efficiency:</strong> Distributes computational load</li>
+                    </ul>
+                    <div class="code-snippet"><pre><code> 
+# Use multiple threads (adjust based on your system)
+results_parallel <- zoorun(mymodel, mydata, nT=4)
+
+# Guidelines:
+# - Start with nT=2 
+# - Maximum: number of CPU cores
+# - Monitor memory usage with large datasets
+                    </code></pre></div>
+                </div>
+
+                <h2>7.8 IBD Analysis (Phased Data)</h2>
+
+                <h3>7.8.1 Setting Up IBD Analysis</h3>
+                <div class="workflow-step">
+                    <h4>Identity-by-Descent Between Haplotypes</h4>
+                    <div class="code-snippet"><pre><code> 
+# Define haplotype pairs for IBD analysis
+# Format: [ind1, hap1, ind2, hap2] for each pair
+TPairs <- matrix(c(3,1,4,1,   # Individual 3 hap 1 vs Individual 4 hap 1
+                   3,2,4,1,   # Individual 3 hap 2 vs Individual 4 hap 1  
+                   1,2,2,1,   # Individual 1 hap 2 vs Individual 2 hap 1
+                   2,2,4,1),  # Individual 2 hap 2 vs Individual 4 hap 1
+                 nrow=4, byrow=TRUE)
+
+# Run IBD analysis
+TIBD <- zoorun(Mod2L, phased_data, ibd=TRUE, ibdpairs=TPairs)
+                    </code></pre></div>
+                </div>
+
+                <h3>7.8.2 Haploid IBD Analysis</h3>
+                <div class="workflow-step">
+                    <h4>IBD for Haploid Organisms</h4>
+                    <div class="code-snippet"><pre><code> 
+# For haploid organisms (one haplotype per individual)
+haploid_file <- system.file("exdata","Ref22_EX.haps", package="RZooRoH")
+D22 <- zoodata(haploid_file, zformat="haps", haploid=TRUE)
+
+Dpairs <- matrix(c(1,21, 3,5, 7,10, 22,15, 6,16), nrow=5, byrow=TRUE)
+DIBD <- zoorun(my.mod1L, D22, ibd=TRUE, ibdpairs=Dpairs, haploid=TRUE)
+                    </code></pre></div>
+                </div>
+
+                <h2>7.9 Computational Efficiency Options</h2>
+
+                <h3>7.9.1 Performance Optimization</h3>
+                <div class="parameter-box">
+                    <h4>Speed Enhancement Options:</h4>
+                    <ul>
+                        <li><strong>RecTable=TRUE:</strong> Use lookup tables for interval classes (speeds up computation)</li>
+                        <li><strong>nT > 1:</strong> Parallel processing across individuals</li>
+                        <li><strong>Efficient algorithms:</strong> Linear-time decoding for large models (50-100 classes)</li>
+                    </ul>
+                </div>
+
+                <h3>7.9.2 Memory Management</h3>
+                <div class="workflow-step">
+                    <h4>Large Dataset Strategies</h4>
+                    <div class="code-snippet"><pre><code> 
+# For very large datasets
+# 1. Process individuals in smaller batches
+# 2. Use fewer HBD classes if computational resources are limited
+# 3. Consider chromosome-wise analysis for extremely large datasets
+
+# Example: Reduced complexity model for large datasets
+efficient_model <- zoomodel(K=6)  # Fewer classes
+results_efficient <- zoorun(efficient_model, mydata, nT=2)
+                    </code></pre></div>
+                </div>
+
+                <h2>7.10 Complete Workflow Examples</h2>
+
+                <h3>7.10.1 Basic Analysis Pipeline</h3>
+                <div class="workflow-step">
+                    <h4>Standard Cattle Data Analysis</h4>
+                    <div class="code-snippet"><pre><code> 
+# Load and analyze cattle data
+freqfile <- system.file("exdata","typsfrq.txt", package="RZooRoH")
+typfile <- system.file("exdata","typs.txt", package="RZooRoH")
+frq <- read.table(freqfile, header=FALSE)
+
+# Load data with external frequencies
+bbb <- zoodata(typfile, supcol=4, chrcol=1, poscol=2, allelefreq=frq$V1)
+
+# Define model and run analysis
+my.mod1L <- zoomodel(predefined=FALSE, K=1, krates=c(10))
+bbb_results <- zoorun(my.mod1L, bbb, ids=c(1))
+
+# Check convergence message: "converged"
+                 </code></pre>   </div>
+                </div>
+
+                <h3>7.10.2 Multiple Classes Analysis</h3>
+                <div class="workflow-step">
+                    <h4>Two HBD Classes with Detailed Output</h4>
+                    <div class="code-snippet"><pre><code> 
+# Two HBD classes with pre-defined rates
+Mod2L <- zoomodel(K=2, base_rate=10)  # Rates: 10, 100
+bbb_mod2l <- zoorun(Mod2L, bbb, localhbd=TRUE)
+
+# This provides:
+# - Global inbreeding coefficients
+# - Local HBD probabilities  
+# - HBD segment identification
+# - Class-specific statistics
+                   </code></pre> </div>
+                </div>
+
+                <h3>7.10.3 Population Comparison Study</h3>
+                <div class="workflow-step">
+                    <h4>Standardized Analysis Across Populations</h4>
+                    <div class="code-snippet"><pre><code> 
+# Use same model for all populations
+comparison_model <- zoomodel(K=10)  # Standard 10-class model
+
+# Analyze multiple populations
+pop1_results <- zoorun(comparison_model, pop1_data)
+pop2_results <- zoorun(comparison_model, pop2_data)  
+pop3_results <- zoorun(comparison_model, pop3_data)
+
+# Results are directly comparable between populations
+                   </code></pre> </div>
+                </div>
+
+                <h2>7.11 Troubleshooting and Diagnostics</h2>
+
+                <h3>7.11.1 Convergence Issues</h3>
+                <div class="warning-box">
+                    <h4>Common Convergence Problems and Solutions:</h4>
+                    <ul>
+                        <li><strong>"Maximum iterations reached":</strong> Increase maxiter or try different optim_method</li>
+                        <li><strong>"Boundary solution":</strong> Adjust minmix or maxr constraints</li>
+                        <li><strong>"Optimization failed":</strong> Try Nelder-Mead method or different starting values</li>
+                        <li><strong>"Singular matrix":</strong> Reduce number of classes or check data quality</li>
+                    </ul>
+                </div>
+
+                <div class="workflow-step">
+                    <h4>Convergence Troubleshooting Workflow</h4>
+                    <div class="code-snippet"><pre><code> 
+# Step 1: Try different optimization method
+results1 <- zoorun(mymodel, mydata, optim_method="Nelder-Mead", maxiter=1000)
+
+# Step 2: Adjust constraints if still failing
+results2 <- zoorun(mymodel, mydata, minmix=1e-10, maxr=100, maxiter=1000)
+
+# Step 3: Try simpler model
+simpler_model <- zoomodel(K=5)  # Fewer classes
+results3 <- zoorun(simpler_model, mydata)
+
+# Step 4: Check data quality
+summary(mydata@freq)  # Check allele frequency distribution
+                   </code></pre> </div>
+                </div>
+
+                <h3>7.11.2 Performance Monitoring</h3>
+                <div class="workflow-step">
+                    <h4>Monitoring Analysis Progress</h4>
+                    <div class="code-snippet"><pre><code>
+# Time analysis for performance assessment
+start_time <- Sys.time()
+results <- zoorun(mymodel, mydata, nT=2)
+end_time <- Sys.time()
+analysis_time <- end_time - start_time
+
+cat("Analysis completed in:", analysis_time, "\n")
+
+# For very large analyses, consider progress tracking
+# Monitor memory usage with system tools
+                     </code></pre></div>
+                </div>
+
+                <h2>7.12 Advanced Analysis Options</h2>
+
+                <h3>7.12.1 Parameter Estimation with Different Methods</h3>
+                <div class="workflow-step">
+                    <h4>Multiple Optimization Approaches</h4>
+                    <div class="code-snippet"><pre><code> 
+# Standard L-BFGS-B with constraints
+results_lbfgs <- zoorun(mymodel, mydata, optim_method="L-BFGS-B")
+
+# Nelder-Mead without constraints  
+results_nm <- zoorun(mymodel, mydata, optim_method="Nelder-Mead", maxiter=1000)
+
+# Compare results for validation
+results_lbfgs@loglik  # Log-likelihood comparison
+results_nm@loglik
+                  </code></pre>  </div>
+                </div>
+
+                <h3>7.12.2 Custom Parameter Bounds</h3>
+                <div class="workflow-step">
+                    <h4>Fine-tuning Optimization Constraints</h4>
+                    <div class="code-snippet"><pre><code> 
+# Very strict bounds for stable populations
+results_strict <- zoorun(mymodel, mydata, 
+                        minmix=1e-6, maxr=100, maxiter=200)
+
+# Very relaxed bounds for complex populations
+results_relaxed <- zoorun(mymodel, mydata,
+                         minmix=1e-12, maxr=10000, maxiter=2000)
+
+# Population-specific tuning based on preliminary results
+                    </code></pre></div>
+                </div>
+
+                <h2>7.13 Output Validation</h2>
+
+                <h3>7.13.1 Checking Analysis Quality</h3>
+                <div class="highlight-box">
+                    <h4>Quality Control Checklist:</h4>
+                    <ol>
+                        <li><strong>Convergence:</strong> Check for "converged" message</li>
+                        <li><strong>Log-likelihood:</strong> Verify reasonable values</li>
+                        <li><strong>Parameter bounds:</strong> Ensure parameters are not at boundaries</li>
+                        <li><strong>Biological plausibility:</strong> Check if results make biological sense</li>
+                        <li><strong>Consistency:</strong> Compare with related analyses or populations</li>
+                    </ol>
+                </div>
+
+                <div class="workflow-step">
+                    <h4>Validation Commands</h4>
+                    <div class="code-snippet"><pre><code> 
+# Check basic result properties
+results@loglik          # Log-likelihood value
+results@realized        # Realized inbreeding coefficients  
+results@modpar          # Model parameters
+results@nind            # Number of individuals analyzed
+
+# Examine parameter estimates
+if(results@model@typeModel == "kl") {
+  results@modpar$rates    # Estimated rates (for KL models)
+}
+results@modpar$mix      # Mixing coefficients
+                   </code></pre> </div>
+                </div>
+
+                <h2>7.14 Best Practices Summary</h2>
+
+                <div class="highlight-box">
+                    <h4>zoorun Best Practices:</h4>
+                    <ul>
+                        <li><strong>Start Simple:</strong> Begin with default parameters and standard models</li>
+                        <li><strong>Check Convergence:</strong> Always verify convergence before interpreting results</li>
+                        <li><strong>Use Appropriate Models:</strong> Match model complexity to data quality and study goals</li>
+                        <li><strong>Monitor Performance:</strong> Use parallel processing for large datasets</li>
+                        <li><strong>Validate Results:</strong> Check biological plausibility and consistency</li>
+                        <li><strong>Document Parameters:</strong> Record all analysis parameters for reproducibility</li>
+                        <li><strong>Troubleshoot Systematically:</strong> Follow structured approach for convergence issues</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

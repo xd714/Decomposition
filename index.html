@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计算遗传学学术资源库 | Computational Genetics Academic Resource Library</title>
+    <meta name="description" content="PhD thesis analysis and algorithm documentation collection">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #7c3aed;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-900: #111827;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-900);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-icon {
+            font-size: 1.5em;
+        }
+
+        .stat-info .number {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .stat-info .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .toolbar {
+            background: var(--gray-50);
+            padding: 25px 40px;
+            border-bottom: 2px solid var(--gray-200);
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid var(--gray-300);
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-600);
+            pointer-events: none;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--gray-300);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: var(--gray-700);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 5px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid var(--gray-300);
+            padding: 3px;
+        }
+
+        .view-btn {
+            padding: 8px 15px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+        }
+
+        .view-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--gray-200);
+        }
+
+        .section-header h2 {
+            font-size: 1.8em;
+            color: var(--gray-900);
+        }
+
+        .section-count {
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .resource-card {
+            background: white;
+            border: 2px solid var(--gray-200);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: var(--primary);
+        }
+
+        .resource-card.hidden {
+            display: none;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .card-type {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .type-thesis {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .type-algorithm {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+
+        .card-author {
+            color: var(--gray-600);
+            font-size: 0.95em;
+            margin-bottom: 12px;
+        }
+
+        .card-description {
+            color: var(--gray-700);
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9em;
+            color: var(--gray-600);
+            margin-bottom: 15px;
+        }
+
+        .card-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-files {
+            border-top: 1px solid var(--gray-200);
+            padding-top: 15px;
+        }
+
+        .file-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: var(--gray-50);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            text-decoration: none;
+            color: var(--gray-900);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .file-link:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .file-icon {
+            font-size: 1.2em;
+        }
+
+        .file-info {
+            flex: 1;
+        }
+
+        .file-name {
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+
+        .file-desc {
+            font-size: 0.85em;
+            opacity: 0.8;
+        }
+
+        .file-lang {
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .lang-cn {
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        .lang-en {
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        .list-view .resource-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .list-view .resource-card {
+            display: flex;
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .list-view .card-icon {
+            font-size: 3em;
+            margin: 0;
+        }
+
+        .list-view .card-content {
+            flex: 1;
+        }
+
+        .list-view .card-files {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 10px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray-600);
+        }
+
+        .empty-state-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            background: var(--gray-50);
+            padding: 30px 40px;
+            text-align: center;
+            color: var(--gray-600);
+            border-top: 2px solid var(--gray-200);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .resource-card {
+            animation: fadeIn 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1>🎓 计算遗传学学术资源库</h1>
+                <div class="subtitle">Computational Genetics Academic Resource Library</div>
+                <div class="header-stats">
+                    <div class="stat">
+                        <span class="stat-icon">📚</span>
+                        <div class="stat-info">
+                            <div class="number" id="total-resources">3</div>
+                            <div class="label">总资源</div>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">📖</span>
+                        <div class="stat-info">
+                            <div class="number" id="total-theses">2</div>
+                            <div class="label">论文解析</div>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">⚙️</span>
+                        <div class="stat-info">
+                            <div class="number" id="total-algorithms">1</div>
+                            <div class="label">算法文档</div>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">📄</span>
+                        <div class="stat-info">
+                            <div class="number" id="total-files">22</div>
+                            <div class="label">文档数量</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="搜索作者、算法、关键词..." />
+                <span class="search-icon">🔍</span>
+            </div>
+            
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="thesis">论文解析</button>
+                <button class="filter-btn" data-filter="algorithm">算法文档</button>
+            </div>
+
+            <div class="view-toggle">
+                <button class="view-btn active" data-view="grid" title="网格视图">📱</button>
+                <button class="view-btn" data-view="list" title="列表视图">☰</button>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content" id="main-content">
+            <div id="resources-container"></div>
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <div class="empty-state-icon">🔍</div>
+                <h3>没有找到匹配的资源</h3>
+                <p>试试其他搜索词或筛选条件</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>学术资源库</strong> | 最后更新: <span id="last-update"></span></p>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+                Made with ❤️ for the Computational Genetics Community
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const resources = [
+            // Pook's PhD Thesis
+            {
+                id: "pook-thesis",
+                type: "thesis",
+                title: "Pook博士论文解析",
+                author: "Torsten Pook",
+                institution: "University of Göttingen",
+                description: "Methods and Software to Enhance Statistical Analysis in Large-Scale Problems in Breeding and Quantitative Genetics. 包含HaploBlocker、BEAGLE优化、MoBPS三大核心方法的完整解析。",
+                tags: ["HaploBlocker", "BEAGLE", "MoBPS", "育种", "基因组选择"],
+                year: 2020,
+                language: "both",
+                fileCount: 9,
+                files: [
+                    {
+                        name: "核心原理 - 最简单解释",
+                        path: "Pook/Pook博士论文核心原理_最简单解释.html",
+                        description: "零基础理解，生活类比",
+                        language: "cn"
+                    },
+                    {
+                        name: "算法详解（中文版）",
+                        path: "Pook/算法详解_中文版.html",
+                        description: "详细技术分解",
+                        language: "cn"
+                    },
+                    {
+                        name: "计算遗传学实践指南",
+                        path: "Pook/计算遗传学实践指南_专业版.html",
+                        description: "专业实施手册",
+                        language: "cn"
+                    },
+                    {
+                        name: "Algorithmic Decomposition",
+                        path: "Pook/algorithmic_decomposition_complete.html",
+                        description: "Complete algorithmic breakdown",
+                        language: "en"
+                    },
+                    {
+                        name: "Absolute Beginner Guide",
+                        path: "Pook/pook_absolute_beginner_guide.html",
+                        description: "Starting from scratch",
+                        language: "en"
+                    },
+                    {
+                        name: "Deep Technical Principles",
+                        path: "Pook/pook_deep_technical_principles.html",
+                        description: "In-depth principles",
+                        language: "en"
+                    },
+                    {
+                        name: "Technical Implementation",
+                        path: "Pook/pook_technical_implementation.html",
+                        description: "Implementation guide",
+                        language: "en"
+                    },
+                    {
+                        name: "Thesis Decomposition",
+                        path: "Pook/pook_thesis_decomposition.html",
+                        description: "Complete thesis analysis",
+                        language: "en"
+                    },
+                    {
+                        name: "Ultra Detailed Guide",
+                        path: "Pook/pook_ultra_detailed_guide.html",
+                        description: "Comprehensive reference",
+                        language: "en"
+                    }
+                ]
+            },
+
+            // Inga Blunk's PhD Thesis
+            {
+                id: "blunk-thesis",
+                type: "thesis",
+                title: "Inga Blunk博士论文解析",
+                author: "Inga Blunk",
+                institution: "Leibniz Institute for Farm Animal Biology (FBN)",
+                description: "Chapter 4: Imprinting effects in genome-wide association studies. 关于基因组印记效应的研究，重点分析印记在GWAS分析中的作用和影响。",
+                tags: ["印记", "GWAS", "基因组关联分析", "家畜遗传", "表观遗传"],
+                year: 2021,
+                language: "en",
+                fileCount: 1,
+                files: [
+                    {
+                        name: "Chapter 4: Imprinting in GWAS",
+                        path: "Blunk/2021_chapter4_imprinting_gwas.html",
+                        description: "Genomic imprinting effects analysis",
+                        language: "en"
+                    }
+                ]
+            },
+
+            // RZooROH Algorithm
+            {
+                id: "rzooroh",
+                type: "algorithm",
+                title: "RZooROH算法完整文档",
+                author: "Bertrand Servin & Andrea Talenti",
+                description: "RZooROH是一个用于检测同源性片段(Runs of Homozygosity, ROH)的R包。基于隐马尔可夫模型(HMM)实现高效准确的ROH识别。包含完整的算法原理、HMM流程图、数据输入、模型定义、结果分析和高级功能的系统文档。",
+                tags: ["ROH", "近交", "HMM", "R包", "基因组分析", "同源性"],
+                year: 2019,
+                language: "en",
+                fileCount: 12,
+                files: [
+                    {
+                        name: "Forward-Backward Algorithm",
+                        path: "Algorithms/rzooroh/forward_backward_explanation.html",
+                        description: "HMM algorithm explanation",
+                        language: "en"
+                    },
+                    {
+                        name: "HMM Flow Diagram",
+                        path: "Algorithms/rzooroh/hmm_flow_diagram.html",
+                        description: "Visual flow diagram",
+                        language: "en"
+                    },
+                    {
+                        name: "HMM Flow Diagram 2",
+                        path: "Algorithms/rzooroh/hmm_flow_diagram_2.html",
+                        description: "Detailed flow diagram",
+                        language: "en"
+                    },
+                    {
+                        name: "Corrected User Guide",
+                        path: "Algorithms/rzooroh/rzooroh_corrected_guide.html",
+                        description: "Complete usage guide",
+                        language: "en"
+                    },
+                    {
+                        name: "Section 3: Multiple HBD Model",
+                        path: "Algorithms/rzooroh/section_03_multiple_hbd_model.html",
+                        description: "Multi-class HBD modeling",
+                        language: "en"
+                    },
+                    {
+                        name: "Section 4: Input Data Description",
+                        path: "Algorithms/rzooroh/section_04_description_input_data.html",
+                        description: "Data requirements",
+                        language: "en"
+                    },
+                    {
+                        name: "Section 5: ZooData Input",
+                        path: "Algorithms/rzooroh/section_05_data_input_zoodata.html",
+                        description: "Preparing input data",
+                        language: "en"
+                    },
+                    {
+                        name: "Section 6: Model Definition",
+                        path: "Algorithms/rzooroh/section_06_model_definition.html",
+                        description: "Setting up HMM models",
+                        language: "en"
+                    },
+                    {
+                        name: "Section 7: Running Analysis",
+                        path: "Algorithms/rzooroh/section_07_running_analysis.html",
+                        description: "Executing the analysis",
+                        language: "en"
+                    },
+                    {
+                        name: "Section 8: Results Description",
+                        path: "Algorithms/rzooroh/section_08_results_description.html",
+                        description: "Understanding output",
+                        language: "en"
+                    },
+                    {
+                        name: "Section 9: Plotting",
+                        path: "Algorithms/rzooroh/section_09_plotting.html",
+                        description: "Visualization tools",
+                        language: "en"
+                    },
+                    {
+                        name: "Section 10: Advanced Features",
+                        path: "Algorithms/rzooroh/section_10_advanced_features.html",
+                        description: "Advanced usage",
+                        language: "en"
+                    }
+                ]
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentView = 'grid';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderResources();
+            setupEventListeners();
+            updateLastUpdate();
+        });
+
+        function renderResources(filteredResources = resources) {
+            const container = document.getElementById('resources-container');
+            const emptyState = document.getElementById('empty-state');
+            
+            if (filteredResources.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            const grouped = {
+                thesis: filteredResources.filter(r => r.type === 'thesis'),
+                algorithm: filteredResources.filter(r => r.type === 'algorithm')
+            };
+
+            let html = '';
+
+            if (grouped.thesis.length > 0) {
+                html += `
+                    <div class="section">
+                        <div class="section-header">
+                            <h2>📖 博士论文解析</h2>
+                            <span class="section-count">${grouped.thesis.length}</span>
+                        </div>
+                        <div class="resource-grid">
+                            ${grouped.thesis.map(r => renderResourceCard(r)).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (grouped.algorithm.length > 0) {
+                html += `
+                    <div class="section">
+                        <div class="section-header">
+                            <h2>⚙️ 算法与软件包</h2>
+                            <span class="section-count">${grouped.algorithm.length}</span>
+                        </div>
+                        <div class="resource-grid">
+                            ${grouped.algorithm.map(r => renderResourceCard(r)).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+            applyViewMode();
+        }
+
+        function renderResourceCard(resource) {
+            const typeClass = `type-${resource.type}`;
+            const typeLabel = {
+                'thesis': '论文',
+                'algorithm': '算法'
+            }[resource.type] || '资源';
+
+            const icon = {
+                'thesis': '📚',
+                'algorithm': '🔬'
+            }[resource.type] || '📄';
+
+            const languageLabel = {
+                'cn': '中文',
+                'en': 'English',
+                'both': '中英双语'
+            }[resource.language] || '';
+
+            return `
+                <div class="resource-card" data-type="${resource.type}" data-id="${resource.id}">
+                    <div class="card-header">
+                        <div class="card-icon">${icon}</div>
+                        <span class="card-type ${typeClass}">${typeLabel}</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">${resource.title}</h3>
+                        <div class="card-author">
+                            👤 ${resource.author}
+                            ${resource.institution ? ` | 🏛️ ${resource.institution}` : ''}
+                        </div>
+                        <p class="card-description">${resource.description}</p>
+                        <div class="card-tags">
+                            ${resource.tags.map(tag => `<span class="tag">#${tag}</span>`).join('')}
+                        </div>
+                        <div class="card-meta">
+                            <div class="card-meta-item">
+                                📅 ${resource.year}
+                            </div>
+                            <div class="card-meta-item">
+                                🌐 ${languageLabel}
+                            </div>
+                            <div class="card-meta-item">
+                                📄 ${resource.fileCount} 个文档
+                            </div>
+                        </div>
+                        <div class="card-files">
+                            ${resource.files.map(file => `
+                                <a href="${file.path}" class="file-link" target="_blank">
+                                    <span class="file-icon">📄</span>
+                                    <div class="file-info">
+                                        <div class="file-name">${file.name}</div>
+                                        <div class="file-desc">${file.description}</div>
+                                    </div>
+                                    <span class="file-lang lang-${file.language}">
+                                        ${file.language === 'cn' ? '中文' : 'EN'}
+                                    </span>
+                                </a>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setupEventListeners() {
+            const searchInput = document.getElementById('search-input');
+            searchInput.addEventListener('input', handleSearch);
+
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.dataset.filter;
+                    applyFilters();
+                });
+            });
+
+            const viewBtns = document.querySelectorAll('.view-btn');
+            viewBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    viewBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentView = this.dataset.view;
+                    applyViewMode();
+                });
+            });
+        }
+
+        function handleSearch(e) {
+            const query = e.target.value.toLowerCase();
+            const filtered = resources.filter(r => {
+                return r.title.toLowerCase().includes(query) ||
+                       r.author.toLowerCase().includes(query) ||
+                       r.description.toLowerCase().includes(query) ||
+                       r.tags.some(tag => tag.toLowerCase().includes(query));
+            });
+            renderResources(filtered);
+        }
+
+        function applyFilters() {
+            let filtered = resources;
+            
+            if (currentFilter !== 'all') {
+                filtered = resources.filter(r => {
+                    if (currentFilter === 'thesis') return r.type === 'thesis';
+                    if (currentFilter === 'algorithm') return r.type === 'algorithm';
+                    return r.type === currentFilter;
+                });
+            }
+
+            renderResources(filtered);
+        }
+
+        function applyViewMode() {
+            const content = document.getElementById('main-content');
+            if (currentView === 'list') {
+                content.classList.add('list-view');
+            } else {
+                content.classList.remove('list-view');
+            }
+        }
+
+        function updateLastUpdate() {
+            const now = new Date();
+            const formatted = now.toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            document.getElementById('last-update').textContent = formatted;
+        }
+    </script>
+</body>
+</html>

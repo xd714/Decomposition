@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 11: Summary and Additional Resources</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .content {
+            padding: 40px;
+        }
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #e1e8ed;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        .workflow-summary {
+            background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #4caf50;
+        }
+        .workflow-summary h4 {
+            color: #2e7d32;
+            margin-top: 0;
+        }
+        .code-snippet {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            border-left: 5px solid #667eea;
+        }
+        .resource-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .resource-card h4 {
+            color: #667eea;
+            margin-top: 0;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+        .comparison-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #2196f3;
+        }
+        .checklist {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .checklist h4 {
+            color: #856404;
+            margin-top: 0;
+        }
+        .troubleshooting-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Section 11: Summary and Additional Resources</h1>
+            <p>Complete Workflow Summary, Troubleshooting Guide, and Extended Learning Resources</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>11.1 Complete Analysis Workflow Summary</h2>
+                
+                <div class="workflow-summary">
+                    <h4>Standard RZooRoH Analysis Pipeline</h4>
+                    <div class="code-snippet"><pre><code> 
+# Complete RZooRoH workflow example
+library(RZooRoH)
+
+# Step 1: Load and prepare data
+file_path <- "your_genetic_data.txt"
+mydata <- zoodata(file_path, 
+                 zformat = "gt",           # or "gp", "pl", "ad", "vcf", "haps"
+                 supcol = 4,               # number of supplementary columns
+                 chrcol = 1,               # chromosome column
+                 poscol = 2,               # position column
+                 maf = 0.05)               # MAF threshold
+
+# Step 2: Define model
+mymodel <- zoomodel(K = 8)               # 8 HBD classes (recommended default)
+
+# Step 3: Run analysis
+results <- zoorun(mymodel, mydata, 
+                 localhbd = TRUE,         # calculate local HBD probabilities
+                 nT = 2)                  # use 2 threads
+
+# Step 4: Examine results
+print("Analysis completed successfully!")
+print(paste("Analyzed", results@nind, "individuals"))
+print(paste("Identified", nrow(results@hbdseg), "HBD segments"))
+
+# Step 5: Visualize results
+zooplot_prophbd(list(Population = results), style = "boxplot")
+zooplot_partitioning(list(Population = results), randomids = TRUE, nrandom = 15)
+zooplot_hbdseg(list(Population = results), chr = 1, coord = c(0, 100000000))
+
+# Step 6: Extract and save key results
+write.csv(results@realized, "inbreeding_coefficients.csv", row.names = FALSE)
+write.csv(results@hbdseg, "hbd_segments.csv", row.names = FALSE)
+save(results, file = "analysis_results.RData")
+                  </code></pre>  </div>
+                </div>
+
+                <h2>11.2 Decision Trees for Analysis Choices</h2>
+
+                <h3>11.2.1 Data Format Selection</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Data Type</th>
+                            <th>Recommended Format</th>
+                            <th>Key Parameters</th>
+                            <th>Special Considerations</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>High-quality SNP arrays</td>
+                            <td>GT</td>
+                            <td>Default settings</td>
+                            <td>Most straightforward analysis</td>
+                        </tr>
+                        <tr>
+                            <td>High-coverage WGS (>10x)</td>
+                            <td>GT or PL</td>
+                            <td>err=0.001</td>
+                            <td>Excellent data quality</td>
+                        </tr>
+                        <tr>
+                            <td>Low-coverage WGS (1-10x)</td>
+                            <td>GP or AD</td>
+                            <td>freqem=TRUE, err=0.01</td>
+                            <td>Handle uncertainty properly</td>
+                        </tr>
+                        <tr>
+                            <td>Imputed genotypes</td>
+                            <td>GP</td>
+                            <td>Filter by info score >0.3</td>
+                            <td>Account for imputation uncertainty</td>
+                        </tr>
+                        <tr>
+                            <td>Phased data</td>
+                            <td>VCF or HAPS</td>
+                            <td>Enable IBD analysis</td>
+                            <td>Additional IBD functionality</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>11.2.2 Model Selection Guide</h3>
+                <div class="workflow-summary">
+                    <h4>Choosing the Right Model</h4>
+                    <ul>
+                        <li><strong>First-time users:</strong> Start with default model <code>zoomodel()</code> (K=10)</li>
+                        <li><strong>Population comparisons:</strong> Use identical models across all populations</li>
+                        <li><strong>Limited computational resources:</strong> Reduce to K=5-8 classes</li>
+                        <li><strong>Research applications:</strong> Consider flexible models (predefined=FALSE)</li>
+                        <li><strong>Medical genetics:</strong> Focus on recent classes, K=3-5 may be sufficient</li>
+                        <li><strong>Conservation genetics:</strong> Standard K=8-10 classes for comprehensive assessment</li>
+                    </ul>
+                </div>
+
+                <h2>11.3 Comprehensive Troubleshooting Guide</h2>
+
+                <div class="troubleshooting-grid">
+                    <div class="resource-card">
+                        <h4>Data Loading Issues</h4>
+                        <ul>
+                            <li><strong>File not found:</strong> Check file path and working directory</li>
+                            <li><strong>Wrong format detected:</strong> Specify zformat explicitly</li>
+                            <li><strong>Column mismatch:</strong> Verify chrcol, poscol, supcol values</li>
+                            <li><strong>No SNPs retained:</strong> Check MAF threshold and data quality</li>
+                        </ul>
+                    </div>
+
+                    <div class="resource-card">
+                        <h4>Convergence Problems</h4>
+                        <ul>
+                            <li><strong>Max iterations reached:</strong> Increase maxiter</li>
+                            <li><strong>Boundary solution:</strong> Adjust minmix/maxr constraints</li>
+                            <li><strong>Optimization failed:</strong> Try optim_method="Nelder-Mead"</li>
+                            <li><strong>Singular matrix:</strong> Reduce number of classes or check data</li>
+                        </ul>
+                    </div>
+
+                    <div class="resource-card">
+                        <h4>Memory and Performance</h4>
+                        <ul>
+                            <li><strong>Out of memory:</strong> Process individuals in batches</li>
+                            <li><strong>Very slow analysis:</strong> Use fewer classes or parallel processing</li>
+                            <li><strong>Large datasets:</strong> Consider chromosome-wise analysis</li>
+                            <li><strong>System crashes:</strong> Reduce nT parameter</li>
+                        </ul>
+                    </div>
+
+                    <div class="resource-card">
+                        <h4>Results Interpretation</h4>
+                        <ul>
+                            <li><strong>Unrealistic inbreeding:</strong> Check data quality and model convergence</li>
+                            <li><strong>No segments found:</strong> Verify localhbd=TRUE and check thresholds</li>
+                            <li><strong>Plotting errors:</strong> Check result object structure</li>
+                            <li><strong>Unexpected patterns:</strong> Validate with known population history</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>11.3.1 Common Error Messages and Solutions</h3>
+                <div class="code-snippet"><pre><code> 
+# Common error scenarios and debugging approaches
+
+# Error: "subscript out of bounds"
+# Solution: Check data dimensions and individual IDs
+print(paste("Data has", mydata@nind, "individuals"))
+print(paste("Requesting analysis for individuals:", max(requested_ids)))
+# Make sure requested_ids <= mydata@nind
+
+# Error: "optimization failed"
+# Solution: Try different optimization method and parameters
+results <- zoorun(model, data, 
+                 optim_method = "Nelder-Mead",
+                 maxiter = 1000,
+                 minmix = 1e-10)
+
+# Error: "all frequencies are 0"
+# Solution: Check MAF filtering and data quality
+summary(mydata@freq)  # Check frequency distribution
+mydata_relaxed <- zoodata(file, maf = 0.01)  # Relax MAF threshold
+
+# Warning: "NaNs produced"
+# Solution: Check for missing data and extreme values
+sum(is.na(mydata@gp))  # Check for missing values
+</code></pre></div>
+
+                <h2>11.4 Performance Optimization Strategies</h2>
+
+                <h3>11.4.1 Computational Efficiency Guidelines</h3>
+                <div class="checklist">
+                    <h4>Performance Optimization Checklist:</h4>
+                    <ol>
+                        <li><strong>Data Preparation:</strong>
+                            <ul>
+                                <li>Apply appropriate MAF filtering (0.05 is usually good)</li>
+                                <li>Remove individuals with high missing data rates</li>
+                                <li>Consider LD pruning for very dense datasets</li>
+                            </ul>
+                        </li>
+                        <li><strong>Model Selection:</strong>
+                            <ul>
+                                <li>Start with K=8 classes, adjust based on needs</li>
+                                <li>Use pre-defined models when possible</li>
+                                <li>Avoid unnecessarily complex models</li>
+                            </ul>
+                        </li>
+                        <li><strong>Analysis Settings:</strong>
+                            <ul>
+                                <li>Use parallel processing (nT=2-4) for multi-individual analysis</li>
+                                <li>Set localhbd=TRUE only when needed</li>
+                                <li>Process large datasets in batches</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h3>11.4.2 Scaling for Large Datasets</h3>
+                <div class="workflow-summary">
+                    <h4>Large Dataset Strategy</h4>
+                    <div class="code-snippet"><pre><code> 
+# Strategy for datasets with >1000 individuals or >500K SNPs
+
+# Option 1: Batch processing by individuals
+batch_size <- 100
+n_batches <- ceiling(mydata@nind / batch_size)
+
+for(batch in 1:n_batches) {
+  start_id <- (batch - 1) * batch_size + 1
+  end_id <- min(batch * batch_size, mydata@nind)
+  
+  batch_results <- zoorun(mymodel, mydata, 
+                         ids = start_id:end_id,
+                         nT = 4)
+  
+  # Save batch results
+  save(batch_results, file = paste0("batch_", batch, "_results.RData"))
+}
+
+# Option 2: Reduced complexity analysis
+efficient_model <- zoomodel(K = 6)  # Fewer classes
+quick_results <- zoorun(efficient_model, mydata, nT = 4)
+
+# Option 3: Representative sampling
+sample_ids <- sample(1:mydata@nind, min(200, mydata@nind))
+sample_results <- zoorun(mymodel, mydata, ids = sample_ids)
+                   </code></pre> </div>
+                </div>
+
+                <h2>11.5 Best Practices Summary</h2>
+
+                <h3>11.5.1 Analysis Workflow Best Practices</h3>
+                <div class="highlight-box">
+                    <h4>Essential Best Practices:</h4>
+                    <ol>
+                        <li><strong>Data Quality First:</strong> Always examine your data before analysis</li>
+                        <li><strong>Start Simple:</strong> Begin with default parameters and standard models</li>
+                        <li><strong>Verify Convergence:</strong> Check optimization success before interpreting results</li>
+                        <li><strong>Validate Results:</strong> Compare with known population history or pedigree data</li>
+                        <li><strong>Document Everything:</strong> Record all parameters and decisions for reproducibility</li>
+                        <li><strong>Visualize Results:</strong> Use plotting functions to understand patterns</li>
+                        <li><strong>Consider Biology:</strong> Interpret results in biological and historical context</li>
+                        <li><strong>Seek Expertise:</strong> Consult with population genetics experts for complex analyses</li>
+                    </ol>
+                </div>
+
+                <h3>11.5.2 Publication Guidelines</h3>
+                <div class="workflow-summary">
+                    <h4>Reporting RZooRoH Results in Publications</h4>
+                    <ol>
+                        <li><strong>Methods Section:</strong>
+                            <ul>
+                                <li>Specify RZooRoH version used</li>
+                                <li>Detail data format and quality filters</li>
+                                <li>Report model parameters (K, rates, error rates)</li>
+                                <li>Mention convergence criteria and optimization method</li>
+                            </ul>
+                        </li>
+                        <li><strong>Results Presentation:</strong>
+                            <ul>
+                                <li>Report both global and local HBD statistics</li>
+                                <li>Include segment length distributions</li>
+                                <li>Provide population-level summaries</li>
+                                <li>Show convergence diagnostics</li>
+                            </ul>
+                        </li>
+                        <li><strong>Figures and Tables:</strong>
+                            <ul>
+                                <li>Use standardized color schemes</li>
+                                <li>Include clear legends and labels</li>
+                                <li>Provide supplementary data when appropriate</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h2>11.6 Extended Learning Resources</h2>
+
+                <h3>11.6.1 Theoretical Background</h3>
+                <div class="resource-card">
+                    <h4>Key Publications</h4>
+                    <ul>
+                        <li><strong>Original RZooRoH method:</strong> Bertrand et al. (2019) Methods in Ecology and Evolution</li>
+                        <li><strong>Hidden Markov Models:</strong> Rabiner (1989) Proceedings of the IEEE</li>
+                        <li><strong>Population genetics theory:</strong> Hartl & Clark (2007) Principles of Population Genetics</li>
+                        <li><strong>Inbreeding detection:</strong> Ceballos et al. (2018) Nature Reviews Genetics</li>
+                        <li><strong>HBD mapping applications:</strong> Kardos et al. (2016) Annual Review of Ecology</li>
+                    </ul>
+                </div>
+
+                <h3>11.6.2 Software Documentation and Tutorials</h3>
+                <div class="resource-card">
+                    <h4>Online Resources</h4>
+                    <ul>
+                        <li><strong>CRAN Package:</strong> https://cran.r-project.org/package=RZooRoH</li>
+                        <li><strong>Vignettes:</strong> Available through R help system</li>
+                        <li><strong>Example datasets:</strong> Included in package installation</li>
+                        <li><strong>R Documentation:</strong> Complete function reference with examples</li>
+                    </ul>
+                </div>
+
+                <h3>11.6.3 Related Software Tools</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Software</th>
+                            <th>Primary Use</th>
+                            <th>Strengths</th>
+                            <th>Comparison with RZooRoH</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>PLINK</strong></td>
+                            <td>Basic inbreeding coefficients</td>
+                            <td>Fast, widely used</td>
+                            <td>RZooRoH provides more detailed HBD characterization</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GERMLINE</strong></td>
+                            <td>IBD segment detection</td>
+                            <td>Population-scale IBD</td>
+                            <td>RZooRoH focuses on individual HBD patterns</td>
+                        </tr>
+                        <tr>
+                            <td><strong>BCFtools/RoH</strong></td>
+                            <td>Simple HBD detection</td>
+                            <td>Integrated with variant calling</td>
+                            <td>RZooRoH offers probabilistic modeling</td>
+                        </tr>
+                        <tr>
+                            <td><strong>BEAGLE</strong></td>
+                            <td>Phasing and imputation</td>
+                            <td>High-quality phasing</td>
+                            <td>Complementary - provides input for RZooRoH</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>11.7 Community and Support</h2>
+
+                <h3>11.7.1 Getting Help</h3>
+                <div class="checklist">
+                    <h4>Support Resources (in order of recommendation):</h4>
+                    <ol>
+                        <li><strong>Package Documentation:</strong> Use <code>?function_name</code> in R</li>
+                        <li><strong>Vignettes:</strong> <code>vignette("RZooRoH")</code></li>
+                        <li><strong>Example Code:</strong> Check included example datasets</li>
+                        <li><strong>R Help Lists:</strong> r-help@r-project.org</li>
+                        <li><strong>Bioconductor Support:</strong> For related packages</li>
+                        <li><strong>Author Contact:</strong> For specific method questions</li>
+                    </ol>
+                </div>
+
+                <h3>11.7.2 Contributing to the Community</h3>
+                <div class="workflow-summary">
+                    <h4>Ways to Contribute:</h4>
+                    <ul>
+                        <li><strong>Report Bugs:</strong> Document issues with reproducible examples</li>
+                        <li><strong>Share Experiences:</strong> Publish applications in diverse systems</li>
+                        <li><strong>Develop Extensions:</strong> Create complementary analysis tools</li>
+                        <li><strong>Education:</strong> Teach others and create tutorials</li>
+                        <li><strong>Validation:</strong> Compare results with other methods</li>
+                    </ul>
+                </div>
+
+                <h2>11.8 Future Developments and Trends</h2>
+
+                <h3>11.8.1 Methodological Advances</h3>
+                <div class="highlight-box">
+                    <h4>Emerging Trends in HBD Analysis:</h4>
+                    <ul>
+                        <li><strong>Integration with Machine Learning:</strong> AI-assisted pattern recognition</li>
+                        <li><strong>Multi-scale Analysis:</strong> From SNPs to structural variants</li>
+                        <li><strong>Real-time Analysis:</strong> Streaming analysis for large biobanks</li>
+                        <li><strong>Multi-species Models:</strong> Comparative genomics approaches</li>
+                        <li><strong>Uncertainty Quantification:</strong> Better error modeling and confidence intervals</li>
+                    </ul>
+                </div>
+
+                <h3>11.8.2 Application Domains</h3>
+                <div class="resource-card">
+                    <h4>Expanding Applications</h4>
+                    <ul>
+                        <li><strong>Precision Medicine:</strong> Personalized risk assessment</li>
+                        <li><strong>Conservation Genomics:</strong> Population management strategies</li>
+                        <li><strong>Agricultural Genomics:</strong> Breeding program optimization</li>
+                        <li><strong>Evolutionary Biology:</strong> Demographic history reconstruction</li>
+                        <li><strong>Forensic Genetics:</strong> Relationship inference</li>
+                    </ul>
+                </div>
+
+                <h2>11.9 Quick Reference</h2>
+
+                <h3>11.9.1 Essential Commands Cheat Sheet</h3>
+                <div class="code-snippet"><pre><code>
+# Quick reference for common RZooRoH commands
+
+# Load package
+library(RZooRoH)
+
+# Load data
+data <- zoodata("file.txt", zformat="gt", supcol=4, chrcol=1, poscol=2)
+
+# Create model
+model <- zoomodel(K=8)  # 8 HBD classes
+
+# Run analysis
+results <- zoorun(model, data, localhbd=TRUE, nT=2)
+
+# Basic plots
+zooplot_prophbd(list(Pop=results), style="boxplot")
+zooplot_partitioning(list(Pop=results), randomids=TRUE, nrandom=15)
+zooplot_hbdseg(list(Pop=results), chr=1, coord=c(0,50000000))
+
+# Access results
+results@realized      # Inbreeding by class
+results@hbdseg       # HBD segments
+results@modpar       # Model parameters
+results@loglik       # Log-likelihood
+
+# Save results
+save(results, file="analysis.RData")
+write.csv(results@realized, "inbreeding.csv")
+ </code></pre></div>
+
+                <h3>11.9.2 Parameter Quick Guide</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Function</th>
+                            <th>Key Parameters</th>
+                            <th>Default Values</th>
+                            <th>When to Modify</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>zoodata</strong></td>
+                            <td>zformat, maf, freqem</td>
+                            <td>"auto", 0.05, FALSE</td>
+                            <td>Match data type, adjust quality filters</td>
+                        </tr>
+                        <tr>
+                            <td><strong>zoomodel</strong></td>
+                            <td>K, predefined, err</td>
+                            <td>10, TRUE, 0.001</td>
+                            <td>Adjust complexity, error rates</td>
+                        </tr>
+                        <tr>
+                            <td><strong>zoorun</strong></td>
+                            <td>localhbd, nT, maxiter</td>
+                            <td>FALSE, 1, 500</td>
+                            <td>Enable detailed analysis, performance</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Plotting</strong></td>
+                            <td>style, randomids, nrandom</td>
+                            <td>"barplot", FALSE, 10</td>
+                            <td>Visualization preferences</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>11.10 Final Recommendations</h2>
+
+                <div class="highlight-box">
+                    <h4>Concluding Advice for RZooRoH Users:</h4>
+                    <p>RZooRoH is a powerful tool for understanding genomic patterns of homozygosity-by-descent. Success with the package requires understanding both the underlying population genetics theory and the specific computational implementation. Start with simple analyses, validate your results, and gradually explore more advanced features as you gain experience.</p>
+                    
+                    <p>Remember that HBD analysis provides insights into population history, breeding patterns, and genetic architecture. Always interpret results in the context of known biological and historical information about your study populations.</p>
+                    
+                    <p>The field of HBD analysis continues to evolve rapidly. Stay current with methodological developments, validate findings with complementary approaches, and consider the broader implications of your results for the populations you study.</p>
+                    
+                    <p><strong>Most importantly:</strong> RZooRoH is a tool to help answer biological questions. Focus on the biology, use the software appropriately, and contribute to our understanding of population genomics and evolutionary processes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

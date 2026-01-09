@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra-Detailed Technical Guide - Pook Thesis</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f4f8;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        h1 {
+            margin: 0 0 15px 0;
+            font-size: 2.5em;
+        }
+        .encouragement {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #ffc107;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+        .section {
+            background: white;
+            padding: 35px;
+            margin: 30px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .section-header h2 {
+            margin: 0;
+            font-size: 2em;
+        }
+        .subsection {
+            background: #f8f9fa;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .concept-intro {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #2196f3;
+        }
+        .simple-explanation {
+            background: #f1f8e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #8bc34a;
+        }
+        .simple-explanation h4 {
+            margin-top: 0;
+            color: #558b2f;
+        }
+        .detailed-example {
+            background: #fff8e1;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 2px solid #ffa000;
+        }
+        .detailed-example h4 {
+            margin-top: 0;
+            color: #f57f17;
+            font-size: 1.3em;
+        }
+        .step-box {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 1.2em;
+            float: left;
+        }
+        .visual-diagram {
+            background: #f5f5f5;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 3px dashed #9c27b0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+        .analogy-box {
+            background: #fce4ec;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 5px solid #e91e63;
+        }
+        .analogy-box h4 {
+            margin-top: 0;
+            color: #c2185b;
+        }
+        .why-this-matters {
+            background: #e8f5e9;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 5px solid #4caf50;
+        }
+        .why-this-matters::before {
+            content: "🎯 WHY THIS MATTERS: ";
+            font-weight: bold;
+            color: #2e7d32;
+            font-size: 1.1em;
+        }
+        .common-confusion {
+            background: #fff3e0;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 5px solid #ff9800;
+        }
+        .common-confusion::before {
+            content: "⚠️ COMMON CONFUSION: ";
+            font-weight: bold;
+            color: #e65100;
+            font-size: 1.1em;
+        }
+        .worked-example {
+            background: #f3e5f5;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 2px solid #9c27b0;
+        }
+        .worked-example h4 {
+            margin-top: 0;
+            color: #6a1b9a;
+        }
+        .formula-box {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 2px solid #9c27b0;
+            text-align: center;
+        }
+        .formula {
+            font-size: 1.3em;
+            font-family: 'Times New Roman', serif;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+        .formula-explain {
+            text-align: left;
+            margin-top: 15px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 5px;
+        }
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+        .code-comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        .self-check {
+            background: #e1f5fe;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 5px solid #0288d1;
+        }
+        .self-check h4 {
+            margin-top: 0;
+            color: #01579b;
+        }
+        .answer {
+            background: #f1f8e9;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #8bc34a;
+        }
+        .key-point {
+            background: #fff9c4;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 2px solid #fbc02d;
+            font-weight: 500;
+        }
+        .key-point::before {
+            content: "💡 KEY POINT: ";
+            font-weight: bold;
+            color: #f57f17;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .comparison-table tr:hover {
+            background: #f5f5f5;
+        }
+        ul, ol {
+            padding-left: 25px;
+        }
+        li {
+            margin: 10px 0;
+        }
+        .progress-indicator {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .recap-box {
+            background: #e8eaf6;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+            border-left: 5px solid #3f51b5;
+        }
+        .recap-box h4 {
+            margin-top: 0;
+            color: #1a237e;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🎓 Ultra-Detailed Technical Guide</h1>
+    <div style="font-size: 1.2em; opacity: 0.95; margin-top: 15px;">
+        Everything Explained Step-by-Step with Examples<br>
+        <em>From Complete Beginner to Deep Understanding</em>
+    </div>
+</div>
+
+<div class="encouragement">
+    <strong>📖 How to Use This Guide:</strong><br><br>
+    This guide assumes NO prior knowledge. Every concept is explained from scratch with multiple examples. 
+    Don't rush - take your time with each section. It's perfectly normal to need to read sections multiple times.
+    If something isn't clear, there are analogies, visual diagrams, and worked examples to help.
+    <br><br>
+    <strong>Learning is a process, not a race!</strong> Understanding these concepts deeply takes time for everyone.
+</div>
+
+<!-- ============================================== -->
+<!-- CHAPTER 1: ABSOLUTE BASICS -->
+<!-- ============================================== -->
+
+<div class="section">
+    <div class="section-header">
+        <h2>Chapter 1: Starting from the Very Beginning</h2>
+    </div>
+
+    <div class="subsection">
+        <h3>1.1 What is DNA and Why Do We Care About It?</h3>
+        
+        <div class="simple-explanation">
+            <h4>The Simplest Explanation:</h4>
+            <p>Think of DNA as an instruction manual for building and running an organism. It's written in a 4-letter alphabet: A, T, G, C.</p>
+            <p>Just like this sentence uses 26 letters (a-z) to convey meaning, DNA uses 4 letters (A,T,G,C) to encode instructions.</p>
+        </div>
+
+        <div class="analogy-box">
+            <h4>🌟 Helpful Analogy:</h4>
+            <p><strong>DNA is like a cookbook for making a living thing:</strong></p>
+            <ul>
+                <li><strong>The whole genome</strong> = The entire cookbook (all recipes combined)</li>
+                <li><strong>A chromosome</strong> = One chapter in the cookbook (e.g., "Desserts")</li>
+                <li><strong>A gene</strong> = One recipe (e.g., "chocolate cake recipe")</li>
+                <li><strong>A SNP (genetic marker)</strong> = A single letter in one recipe (like using "sugar" vs "honey")</li>
+            </ul>
+            <p>When we do genetic analysis, we're comparing how different copies of the cookbook differ - maybe your version says "2 cups sugar" while mine says "2 cups honey".</p>
+        </div>
+
+        <div class="detailed-example">
+            <h4>📝 Detailed Example: What is a SNP?</h4>
+            <p><strong>SNP = Single Nucleotide Polymorphism</strong> (sounds scary, but it's simple!)</p>
+            
+            <p><strong>Person 1's DNA at position 1,234:</strong></p>
+            <div class="visual-diagram">
+...ATCGATCG<span style="background: yellow; color: black;">A</span>GCTAGCT...
+            </div>
+            
+            <p><strong>Person 2's DNA at the same position:</strong></p>
+            <div class="visual-diagram">
+...ATCGATCG<span style="background: yellow; color: black;">G</span>GCTAGCT...
+            </div>
+            
+            <p><strong>What this means:</strong></p>
+            <ul>
+                <li>These two people have the SAME DNA sequence except at position 1,234</li>
+                <li>Person 1 has an "A" there</li>
+                <li>Person 2 has a "G" there</li>
+                <li>This one-letter difference is a SNP (pronounced "snip")</li>
+                <li>We can use these differences as "markers" to track inheritance</li>
+            </ul>
+        </div>
+
+        <div class="why-this-matters">
+            If we find 500,000 SNPs across the genome, we can use them like GPS coordinates to track which chunks of DNA came from which parent or grandparent. This is the foundation of everything in Pook's thesis.
+        </div>
+    </div>
+
+    <div class="subsection">
+        <h3>1.2 What Does "Genotyping" Mean?</h3>
+        
+        <div class="simple-explanation">
+            <h4>Simple Definition:</h4>
+            <p><strong>Genotyping</strong> = Reading the letters at specific positions in someone's DNA</p>
+            <p>Instead of reading ALL 3 billion letters (too expensive!), we read specific positions we care about (the SNPs).</p>
+        </div>
+
+        <div class="detailed-example">
+            <h4>📝 How Genotyping Works - Step by Step:</h4>
+            
+            <div class="step-box">
+                <span class="step-number">1</span>
+                <div style="margin-left: 60px;">
+                    <strong>Take a DNA sample</strong><br>
+                    Could be blood, saliva, hair, etc. All your cells have the same DNA.
+                </div>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">2</span>
+                <div style="margin-left: 60px;">
+                    <strong>Put it on a genotyping chip (microarray)</strong><br>
+                    This is a glass slide with thousands of tiny spots. Each spot is designed to detect one specific SNP.
+                    Think of it like a thousands-question multiple choice test, where each question asks "What letter is at position X?"
+                </div>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">3</span>
+                <div style="margin-left: 60px;">
+                    <strong>The chip reads the letters</strong><br>
+                    Through chemistry (fluorescent tags), the chip figures out which letter (A, T, G, or C) is at each position.
+                </div>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">4</span>
+                <div style="margin-left: 60px;">
+                    <strong>You get a data file</strong><br>
+                    The output looks like this:
+                    <div class="visual-diagram">
+SNP_1:    A/T    (you have A from mom, T from dad)
+SNP_2:    G/G    (you have G from both parents)
+SNP_3:    C/T    (you have C from mom, T from dad)
+...
+SNP_50000: A/G
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="common-confusion">
+            <strong>People often think:</strong> "Genotyping reads your entire DNA sequence"<br>
+            <strong>Reality:</strong> Genotyping only reads SPECIFIC positions (the SNPs on the chip). It's like reading only the page numbers in a book, not the whole book. That's why it's cheaper than full genome sequencing.
+        </div>
+    </div>
+
+    <div class="subsection">
+        <h3>1.3 What is a Haplotype? (This is CRITICAL for understanding HaploBlocker)</h3>
+        
+        <div class="concept-intro">
+            <p><strong>First, remember:</strong> You have TWO copies of each chromosome - one from mom, one from dad.</p>
+            <p>When genotyping tells you "A/T at position 100", it means you have both A and T, but it DOESN'T tell you which came from which parent.</p>
+        </div>
+
+        <div class="simple-explanation">
+            <h4>Simple Definition:</h4>
+            <p><strong>Haplotype</strong> = The sequence of letters on ONE copy of a chromosome</p>
+            <p>Think: "haplotype" = "single chromosome's pattern"</p>
+        </div>
+
+        <div class="detailed-example">
+            <h4>📝 Genotype vs. Haplotype - Visual Example:</h4>
+            
+            <p><strong>Your GENOTYPE at 5 SNPs:</strong> (what the chip tells you)</p>
+            <div class="visual-diagram">
+Position:  1    2    3    4    5
+Genotype:  A/T  G/C  T/T  A/G  C/C
+           ↑    ↑    ↑    ↑    ↑
+         Both  Both Same Both Same
+         differ differ letter differ letter
+            </div>
+            
+            <p><strong>But this could represent TWO different haplotype scenarios:</strong></p>
+            
+            <p><strong>Scenario 1:</strong></p>
+            <div class="visual-diagram">
+Mom's chromosome:    A - G - T - A - C
+Dad's chromosome:    T - C - T - G - C
+                     
+Your genotype:       A/T G/C T/T A/G C/C ✓ Matches!
+            </div>
+            
+            <p><strong>Scenario 2:</strong></p>
+            <div class="visual-diagram">
+Mom's chromosome:    A - C - T - G - C
+Dad's chromosome:    T - G - T - A - C
+                     
+Your genotype:       A/T G/C T/T A/G C/C ✓ Also matches!
+            </div>
+            
+            <p><strong>The problem:</strong> Genotyping can't tell you which scenario is correct!</p>
+            <p><strong>The solution:</strong> "Phasing" algorithms (like BEAGLE) figure out which scenario is most likely based on population patterns.</p>
+        </div>
+
+        <div class="why-this-matters">
+            HaploBlocker needs to know the actual haplotypes (which letters go together on the same chromosome) because it's looking for chromosome segments that are identical-by-descent. If the phasing is wrong, you're comparing sequences that never actually existed together!
+        </div>
+
+        <div class="self-check">
+            <h4>✅ Self-Check Question 1:</h4>
+            <p>You have genotype data: C/G at position 1 and A/T at position 2.</p>
+            <p>How many possible ways could these be phased into haplotypes?</p>
+            
+            <div class="answer">
+                <strong>Answer:</strong> 2 ways<br><br>
+                <strong>Option 1:</strong><br>
+                Haplotype 1 (mom): C - A<br>
+                Haplotype 2 (dad): G - T<br><br>
+                
+                <strong>Option 2:</strong><br>
+                Haplotype 1 (mom): C - T<br>
+                Haplotype 2 (dad): G - A<br><br>
+                
+                Both options give you the same genotype (C/G, A/T) but represent different actual chromosome sequences!
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================== -->
+<!-- CHAPTER 2: UNDERSTANDING LINKAGE -->
+<!-- ============================================== -->
+
+<div class="section">
+    <div class="section-header">
+        <h2>Chapter 2: Understanding Linkage Disequilibrium (LD) and Identity-by-Descent (IBD)</h2>
+    </div>
+
+    <div class="progress-indicator">📍 You're building foundational knowledge - doing great!</div>
+
+    <div class="subsection">
+        <h3>2.1 What is Linkage? (The Biology Part)</h3>
+        
+        <div class="simple-explanation">
+            <h4>The Biological Fact:</h4>
+            <p>SNPs that are close together on a chromosome tend to be inherited together.</p>
+            <p><strong>Why?</strong> Because chromosomes are physical strings of DNA, and they usually don't break between very close positions.</p>
+        </div>
+
+        <div class="analogy-box">
+            <h4>🌟 The Necklace Analogy:</h4>
+            <p>Imagine a chromosome as a necklace of beads (each bead = one SNP):</p>
+            <div class="visual-diagram">
+[A]=[T]=[G]=[C]=[A]=[T]=[G]=[C]  ← Chromosome
+ ↑   ↑   ↑   ↑   ↑   ↑   ↑   ↑
+Bead1  2   3   4   5   6   7   8  ← SNPs
+            </div>
+            <p><strong>When you inherit this chromosome:</strong></p>
+            <ul>
+                <li>Beads 1 and 2 will ALWAYS go together (they're close)</li>
+                <li>Beads 1 and 8 MIGHT separate (there's more chance of a break between them)</li>
+                <li>The breaking process is called "recombination"</li>
+            </ul>
+            <p><strong>Result:</strong> Close SNPs = linked (inherited together)<br>
+            Far SNPs = unlinked (can separate)</p>
+        </div>
+
+        <div class="detailed-example">
+            <h4>📝 How Recombination Works:</h4>
+            
+            <p><strong>Your mom has two chromosomes (one from grandma, one from grandpa):</strong></p>
+            <div class="visual-diagram">
+Grandma's:  [A]=[A]=[A]=[A]=[A]=[A]=[A]=[A]
+Grandpa's:  [G]=[G]=[G]=[G]=[G]=[G]=[G]=[G]
+            </div>
+            
+            <p><strong>When making an egg, recombination can happen (crossing over):</strong></p>
+            <div class="visual-diagram">
+Grandma's:  [A]=[A]=[A]=[A]───┐
+                                ×  (crossover point)
+Grandpa's:  [G]=[G]=[G]=[G]───┘=[G]=[G]=[G]=[G]
+
+Egg gets:   [A]=[A]=[A]=[A]=[G]=[G]=[G]=[G]
+            ↑                   ↑
+         From Grandma      From Grandpa
+            </div>
+            
+            <p><strong>What this means:</strong></p>
+            <ul>
+                <li>SNPs 1-4 came from grandma (they're "linked")</li>
+                <li>SNPs 5-8 came from grandpa (they're "linked")</li>
+                <li>SNPs 3 and 7 came from different grandparents (they're NOT linked in this egg)</li>
+            </ul>
+        </div>
+
+        <div class="key-point">
+            The closer two SNPs are, the less likely a recombination event happens between them. This is why nearby SNPs show "linkage disequilibrium" (LD).
+        </div>
+    </div>
+
+    <div class="subsection">
+        <h3>2.2 Linkage Disequilibrium (LD) - The Statistical Measure</h3>
+        
+        <div class="simple-explanation">
+            <h4>What LD Measures:</h4>
+            <p>LD measures whether two SNPs are associated MORE than you'd expect by chance.</p>
+            <p>If SNPs are inherited together (linked), they'll show patterns in the population.</p>
+        </div>
+
+        <div class="formula-box">
+            <div class="formula">
+                r² = (p<sub>AB</sub> - p<sub>A</sub> × p<sub>B</sub>)² / [p<sub>A</sub>(1-p<sub>A</sub>) × p<sub>B</sub>(1-p<sub>B</sub>)]
+            </div>
+            
+            <div class="formula-explain">
+                <strong>Don't panic! Let's break this down piece by piece:</strong>
+                <ul>
+                    <li><strong>p<sub>A</sub></strong> = how often allele A appears at SNP 1 (example: 50% of people have A)</li>
+                    <li><strong>p<sub>B</sub></strong> = how often allele B appears at SNP 2 (example: 30% of people have B)</li>
+                    <li><strong>p<sub>AB</sub></strong> = how often A and B appear TOGETHER on the same chromosome</li>
+                    <li><strong>r²</strong> = ranges from 0 to 1:
+                        <ul>
+                            <li>r² = 0 means SNPs are independent (not linked)</li>
+                            <li>r² = 1 means perfectly linked (always inherited together)</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="worked-example">
+            <h4>📊 Worked Example: Calculating r²</h4>
+            
+            <p><strong>Imagine we genotype 100 people at 2 SNPs:</strong></p>
+            
+            <p><strong>SNP 1 results:</strong></p>
+            <ul>
+                <li>60 people have A → p<sub>A</sub> = 0.6 (60%)</li>
+                <li>40 people have G → p<sub>G</sub> = 0.4 (40%)</li>
+            </ul>
+            
+            <p><strong>SNP 2 results:</strong></p>
+            <ul>
+                <li>50 people have T → p<sub>T</sub> = 0.5 (50%)</li>
+                <li>50 people have C → p<sub>C</sub> = 0.5 (50%)</li>
+            </ul>
+            
+            <p><strong>Now, if these were INDEPENDENT (not linked):</strong></p>
+            <p>Expected frequency of A and T together = 0.6 × 0.5 = 0.3 (30 people)</p>
+            
+            <p><strong>But let's say we actually observe:</strong></p>
+            <p>55 people have A and T together → p<sub>AT</sub> = 0.55 (55%)</p>
+            
+            <p><strong>Calculate r²:</strong></p>
+            <div class="visual-diagram">
+Observed - Expected = 0.55 - 0.30 = 0.25
+Square it: (0.25)² = 0.0625
+
+Denominator = 0.6 × 0.4 × 0.5 × 0.5 = 0.06
+
+r² = 0.0625 / 0.06 = 1.04... ≈ 1.0
+
+<strong>Conclusion: r² ≈ 1.0 means these SNPs are highly linked!</strong>
+            </div>
+        </div>
+
+        <div class="self-check">
+            <h4>✅ Self-Check Question 2:</h4>
+            <p>If two SNPs have r² = 0, what does that mean?</p>
+            
+            <div class="answer">
+                <strong>Answer:</strong> The SNPs are inherited independently - they're NOT linked.<br><br>
+                This could mean:
+                <ul>
+                    <li>They're far apart on the same chromosome (recombination breaks them up)</li>
+                    <li>They're on different chromosomes</li>
+                    <li>There's no consistent pattern in how they're inherited together</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="subsection">
+        <h3>2.3 The Critical Problem with LD (r²)</h3>
+        
+        <div class="common-confusion">
+            <strong>People assume:</strong> "If r² is high between two SNPs, they're inherited together"<br>
+            <strong>This is MOSTLY true, but there's a critical exception that Pook exploits!</strong>
+        </div>
+
+        <div class="detailed-example">
+            <h4>📝 The Famous Example Where r² = 0 Despite Perfect Structure</h4>
+            
+            <p><strong>Population with 4 haplotypes, each at 25% frequency:</strong></p>
+            <div class="visual-diagram">
+Haplotype 1 (25%):  1-1-1-1-1-1-1-1
+Haplotype 2 (25%):  1-0-1-0-1-0-1-0
+Haplotype 3 (25%):  0-1-0-1-0-1-0-1
+Haplotype 4 (25%):  0-0-0-0-0-0-0-0
+                    ↑ ↑ ↑ ↑ ↑ ↑ ↑ ↑
+                    Position 1 2 3 4 5 6 7 8
+            </div>
+            
+            <p><strong>Let's calculate r² between positions 1 and 2:</strong></p>
+            
+            <p><strong>Step 1: Count allele frequencies</strong></p>
+            <div class="visual-diagram">
+Position 1: "1" appears in haplotypes 1 & 2 → 50%
+Position 2: "1" appears in haplotypes 1 & 3 → 50%
+            </div>
+            
+            <p><strong>Step 2: Count joint frequency</strong></p>
+            <div class="visual-diagram">
+"1-1" together: Only haplotype 1 → 25%
+            </div>
+            
+            <p><strong>Step 3: Calculate r²</strong></p>
+            <div class="visual-diagram">
+Expected if independent: 0.5 × 0.5 = 0.25
+Observed: 0.25
+Difference: 0.25 - 0.25 = 0
+
+r² = 0 / [0.5 × 0.5 × 0.5 × 0.5] = 0 !
+            </div>
+            
+            <p><strong>BUT LOOK AT THE STRUCTURE:</strong></p>
+            <ul>
+                <li>If you know positions 1 and 2, you can predict ALL other positions perfectly!</li>
+                <li>There are ONLY 4 possible patterns, not random chaos</li>
+                <li>r² = 0 says "no structure" but there IS structure!</li>
+            </ul>
+        </div>
+
+        <div class="why-this-matters">
+            This is why Pook doesn't use r². In breeding populations with family structure, you have patterns like this where related individuals share long identical segments (IBD). r² misses these patterns because it's looking at population-wide averages, not subgroup-specific patterns.
+        </div>
+    </div>
+
+    <div class="subsection">
+        <h3>2.4 Identity-by-Descent (IBD) - The Better Approach</h3>
+        
+        <div class="simple-explanation">
+            <h4>The Core Idea:</h4>
+            <p><strong>IBD</strong> = Two individuals share a chromosome segment that came from a recent common ancestor <em>without any recombination breaking it up</em></p>
+            <p>Instead of asking "are these SNPs correlated in the population?", we ask "did these individuals inherit this exact chunk from the same ancestor?"</p>
+        </div>
+
+        <div class="analogy-box">
+            <h4>🌟 The Photocopy Analogy:</h4>
+            <p><strong>Imagine genes are like photocopied documents:</strong></p>
+            
+            <p><strong>IBD is like exact photocopies:</strong></p>
+            <ul>
+                <li>Grandpa has document A</li>
+                <li>He makes 2 photocopies and gives one to each child</li>
+                <li>Each child makes a photocopy for their kid (you and your cousin)</li>
+                <li>You and your cousin both have photocopies of grandpa's original document A</li>
+                <li>These are "identical-by-descent" - same document, same origin</li>
+            </ul>
+            
+            <p><strong>Non-IBD similarity is like two people independently writing "2+2=4":</strong></p>
+            <ul>
+                <li>You write "2+2=4" on your own</li>
+                <li>Your classmate writes "2+2=4" independently</li>
+                <li>The text looks identical, but it's NOT a photocopy relationship</li>
+                <li>This is called "identical-by-state" (IBS) - same sequence, but different origins</li>
+            </ul>
+        </div>
+
+        <div class="detailed-example">
+            <h4>📝 Real Example: IBD vs. IBS</h4>
+            
+            <p><strong>Scenario 1: IBD (Identical-by-Descent)</strong></p>
+            <div class="visual-diagram">
+Grandpa:     [A T G C C A T G] ← Original chromosome segment
+
+        → Child 1 gets: [A T G C C A T G]
+        → Child 2 gets: [A T G C C A T G]
+
+Child 1's son (you):      [A T G C C A T G]
+Child 2's daughter (cousin): [A T G C C A T G]
+
+<strong>Result: You and cousin share IDENTICAL segment from grandpa
+        This is IBD!</strong>
+            </div>
+            
+            <p><strong>Scenario 2: IBS (Identical-by-State, but NOT IBD)</strong></p>
+            <div class="visual-diagram">
+Person 1's sequence: [A T G C C A T G]
+Person 2's sequence: [A T G C C A T G]
+
+BUT they came from:
+Person 1: inherited from Norwegian ancestors
+Person 2: inherited from Japanese ancestors
+
+<strong>Result: Sequences match, but NOT from recent common ancestor
+        This is IBS but NOT IBD</strong>
+            </div>
+        </div>
+
+        <div class="why-this-matters">
+            HaploBlocker uses IBD, not LD, because:
+            <ul>
+                <li>IBD captures actual shared ancestry (family structure)</li>
+                <li>IBD segments can be MUCH longer than LD-based blocks</li>
+                <li>IBD is subgroup-specific (family-specific), not population-average</li>
+                <li>This is perfect for breeding populations where animals are related!</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="recap-box">
+        <h4>📚 Chapter 2 Recap - Make Sure You Understand:</h4>
+        <ol>
+            <li><strong>Linkage:</strong> Close SNPs are inherited together because recombination is rare between them</li>
+            <li><strong>LD (r²):</strong> Measures population-wide correlation between SNPs</li>
+            <li><strong>LD's limitation:</strong> Misses subgroup-specific patterns (like family structure)</li>
+            <li><strong>IBD:</strong> Identifies chromosome segments shared from recent common ancestor</li>
+            <li><strong>Why IBD is better:</strong> Captures true inheritance patterns, especially in related individuals</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================== -->
+<!-- CHAPTER 3: HAPLOBLOCKERIN ULTRA DETAIL -->
+<!-- ============================================== -->
+
+<div class="section">
+    <div class="section-header">
+        <h2>Chapter 3: HaploBlocker - Step-by-Step with Complete Examples</h2>
+    </div>
+
+    <div class="progress-indicator">📍 Now applying the concepts - you're doing great!</div>
+
+    <div class="subsection">
+        <h3>3.1 The Goal of HaploBlocker (Explained Simply)</h3>
+        
+        <div class="simple-explanation">
+            <h4>What HaploBlocker Does:</h4>
+            <p>Takes 500,000 SNPs and finds groups of adjacent SNPs that are inherited together as chunks. These chunks are called "haplotype blocks".</p>
+            
+            <p><strong>Example transformation:</strong></p>
+            <div class="visual-diagram">
+<strong>INPUT:</strong> 500,000 individual SNP values
+Individual 1: A T G C A T G C A T... (500,000 letters)
+Individual 2: A T G C A T G C A T...
+Individual 3: G C A T G C A T G C...
+
+<strong>OUTPUT:</strong> ~3,000 haplotype blocks
+Individual 1: Block1 Block2 Block3 Block4 ...
+Individual 2: Block1 Block2 Block3 Block4 ...
+Individual 3: Block5 Block6 Block3 Block7 ...
+            </div>
+        </div>
+
+        <div class="why-this-matters">
+            This dimension reduction (500K → 3K variables) makes analysis MUCH faster and often more accurate because blocks capture the natural structure of inheritance better than individual SNPs.
+        </div>
+    </div>
+
+    <div class="subsection">
+        <h3>3.2 Step 1: Cluster-Building (Breaking into Windows)</h3>
+        
+        <div class="simple-explanation">
+            <h4>What This Step Does:</h4>
+            <p>Divide the genome into small windows (default: 20 SNPs per window) and group similar sequences together.</p>
+        </div>
+
+        <div class="detailed-example">
+            <h4>📝 Complete Example with 5 SNPs and 4 Haplotypes:</h4>
+            
+            <p><strong>Our mini-genome (5 SNPs, 4 individuals):</strong></p>
+            <div class="visual-diagram">
+         SNP1 SNP2 SNP3 SNP4 SNP5
+Hap 1:    A    T    G    C    C
+Hap 2:    A    T    G    G    C
+Hap 3:    G    C    A    T    T
+Hap 4:    G    C    A    T    G
+            </div>
+            
+            <p><strong>Step 1A: Group similar sequences</strong></p>
+            
+            <p>Look at which haplotypes are similar (differ by ≤1 SNP):</p>
+            <div class="visual-diagram">
+Hap 1: A-T-G-C-C
+Hap 2: A-T-G-G-C  ← Differs from Hap1 by only 1 SNP (position 4)
+                     So Hap1 and Hap2 go in same group!
+
+Hap 3: G-C-A-T-T
+Hap 4: G-C-A-T-G  ← Differs from Hap3 by only 1 SNP (position 5)
+                     So Hap3 and Hap4 go in same group!
+            </div>
+            
+            <p><strong>Result: 2 Groups</strong></p>
+            <div class="visual-diagram">
+<strong>Group 1:</strong> Contains Hap1 and Hap2
+Consensus sequence: A-T-G-?-C
+(? means position 4 varies within group)
+Most common alleles: A-T-G-C-C
+
+<strong>Group 2:</strong> Contains Hap3 and Hap4
+Consensus sequence: G-C-A-T-?
+Most common alleles: G-C-A-T-T
+            </div>
+            
+            <p><strong>Step 1B: Create graph representation</strong></p>
+            <div class="visual-diagram">
+This window creates 2 NODES in our graph:
+
+Node 1: Represents pattern "ATGCC" (2 haplotypes)
+Node 2: Represents pattern "GCATT" (2 haplotypes)
+
+Later, we'll see how these nodes connect to next window...
+            </div>
+        </div>
+
+        <div class="key-point">
+            Allowing 1 mismatch per 20 SNPs (5% error) makes the algorithm robust to sequencing errors. If your data has 0.5% error rate, some "different" sequences are actually the same but with errors.
+        </div>
+
+        <div class="self-check">
+            <h4>✅ Self-Check Question 3:</h4>
+            <p>Why do we allow 1 mismatch when grouping sequences?</p>
+            
+            <div class="answer">
+                <strong>Answer:</strong> To handle errors!<br><br>
+                Real data has mistakes:
+                <ul>
+                    <li>Sequencing errors (~0.1-1%)</li>
+                    <li>SNP calling errors</li>
+                    <li>Mutations (rare, but real)</li>
+                </ul>
+                If we required PERFECT matches, we'd split haplotypes that are actually the same but have 1 error. Allowing 1 mismatch per 20 SNPs (5% tolerance) handles typical error rates while still grouping truly similar sequences.
+            </div>
+        </div>
+    </div>
+
+    <div class="subsection">
+        <h3>3.3 Connecting Windows: The Graph Structure</h3>
+        
+        <div class="simple-explanation">
+            <h4>What Happens Next:</h4>
+            <p>After grouping each window, we track which groups "transition" to which groups in the next window.</p>
+            <p>This creates a GRAPH where nodes = groups and edges = transitions between groups.</p>
+        </div>
+
+        <div class="detailed-example">
+            <h4>📝 Complete Example with 3 Windows:</h4>
+            
+            <p><strong>Window 1 (SNPs 1-5):</strong></p>
+            <div class="visual-diagram">
+Group A: Hap1, Hap2 (ATGCC pattern)
+Group B: Hap3, Hap4 (GCATT pattern)
+            </div>
+            
+            <p><strong>Window 2 (SNPs 6-10):</strong></p>
+            <div class="visual-diagram">
+Group C: Hap1, Hap3 (CGATG pattern)
+Group D: Hap2, Hap4 (CGATA pattern)
+            </div>
+            
+            <p><strong>Window 3 (SNPs 11-15):</strong></p>
+            <div class="visual-diagram">
+Group E: Hap1 (TTGCA pattern)
+Group F: Hap2, Hap3, Hap4 (TTGCG pattern)
+            </div>
+            
+            <p><strong>Now track which haplotypes transition where:</strong></p>
+            <div class="visual-diagram">
+<strong>From Window 1 to Window 2:</strong>
+- Hap1 goes from Group A → Group C
+- Hap2 goes from Group A → Group D
+- Hap3 goes from Group B → Group C
+- Hap4 goes from Group B → Group D
+
+<strong>Edges created:</strong>
+A → C (1 haplotype: Hap1)
+A → D (1 haplotype: Hap2)
+B → C (1 haplotype: Hap3)
+B → D (1 haplotype: Hap4)
+            </div>
+            
+            <p><strong>Visual representation of the graph:</strong></p>
+            <div class="visual-diagram">
+Window 1        Window 2        Window 3
+              
+   [A]───────→[C]───────→[E]
+    ↓    1hap   ↑  1hap    ↑
+    │          │          │
+    │     [D]←─┘          │
+    └──→    ↑            │
+      1hap  │1hap  3haps│
+            │            │
+   [B]──────┴────→[F]────┘
+      2haps
+
+Numbers on edges = how many haplotypes use that path
+            </div>
+        </div>
+
+        <div class="why-this-matters">
+            This graph structure is CRUCIAL because it captures which patterns follow which other patterns. When we look for "blocks", we're looking for PATHS through this graph where many haplotypes follow the same route without splitting up.
+        </div>
+    </div>
+
+    <div class="subsection">
+        <h3>3.4 Step 2: Block Extension (Finding Long Paths)</h3>
+        
+        <div class="simple-explanation">
+            <h4>The Goal:</h4>
+            <p>Find paths through the graph where ≥97.5% of haplotypes stay together (don't split up).</p>
+            <p>If 100 haplotypes start together, we'll keep extending as long as ≥97-98 of them keep going to the same next node.</p>
+        </div>
+
+        <div class="detailed-example">
+            <h4>📝 Step-by-Step Extension Example:</h4>
+            
+            <p><strong>Starting point: Group A in Window 1 has 100 haplotypes</strong></p>
+            
+            <div class="step-box">
+                <span class="step-number">1</span>
+                <div style="margin-left: 60px;">
+                    <strong>Check Window 2:</strong> Where do these 100 haplotypes go?
+                    <div class="visual-diagram">
+- 98 haplotypes → Group C
+- 2 haplotypes → Group D
+
+Percentage staying together: 98/100 = 98% ≥ 97.5% ✓
+<strong>Decision: Keep extending! Remove the 2 that diverged.</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">2</span>
+                <div style="margin-left: 60px;">
+                    <strong>Check Window 3:</strong> Where do the remaining 98 haplotypes go?
+                    <div class="visual-diagram">
+- 96 haplotypes → Group E
+- 2 haplotypes → Group F
+
+Percentage staying together: 96/98 = 97.96% ≥ 97.5% ✓
+<strong>Decision: Keep extending! Remove the 2 that diverged.</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">3</span>
+                <div style="margin-left: 60px;">
+                    <strong>Check Window 4:</strong> Where do the remaining 96 haplotypes go?
+                    <div class="visual-diagram">
+- 50 haplotypes → Group G
+- 46 haplotypes → Group H
+
+Percentage staying together: 50/96 = 52% < 97.5% ✗
+<strong>Decision: STOP extending here!</strong>
+                    </div>
+                </div>
+            </div>
+
+            <p><strong>Result: One haplotype block identified!</strong></p>
+            <div class="visual-diagram">
+<strong>Block #1:</strong>
+- Starts: Window 1, Group A
+- Ends: Window 3, Group E
+- Contains: 96 haplotypes
+- Covers: SNPs 1-15 (3 windows × 5 SNPs = 15 SNPs)
+- Length: 15 markers
+            </div>
+        </div>
+
+        <div class="common-confusion">
+            <strong>People wonder:</strong> "Why 97.5%? Why not 100%?"<br><br>
+            <strong>Answer:</strong> Real data has:
+            <ul>
+                <li>Sequencing errors (breaks perfect matches)</li>
+                <li>Rare recombination events (even close regions can break)</li>
+                <li>Mutations (changes one haplotype)</li>
+            </ul>
+            Requiring 100% would break blocks too early. 97.5% tolerates 2-3% noise while still ensuring blocks represent truly shared segments.
+        </div>
+    </div>
+
+    <div class="subsection">
+        <h3>3.5 Step 3: Block Rating and Selection</h3>
+        
+        <div class="simple-explanation">
+            <h4>The Problem:</h4>
+            <p>After extension, we might have 50,000 candidate blocks!</p>
+            <p>But many overlap. We need to choose the "best" subset that covers the genome well.</p>
+        </div>
+
+        <div class="formula-box">
+            <div class="formula">
+                Rating = (Block Length)<sup>w<sub>length</sub></sup> × (Number of Haplotypes)<sup>w<sub>haplotypes</sub></sup>
+            </div>
+            
+            <div class="formula-explain">
+                <strong>What this means in plain English:</strong>
+                <ul>
+                    <li>Longer blocks get higher scores (they cover more SNPs)</li>
+                    <li>Blocks with more haplotypes get higher scores (they're more common)</li>
+                    <li>The "w" values control how much we care about length vs. commonness</li>
+                    <li>Default: w<sub>length</sub> = 1, w<sub>haplotypes</sub> = 1 (equal weight)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="worked-example">
+            <h4>📊 Worked Example: Rating 3 Blocks</h4>
+            
+            <p><strong>Block A:</strong></p>
+            <ul>
+                <li>Length = 1000 SNPs</li>
+                <li>Haplotypes = 50</li>
+                <li>Rating = 1000¹ × 50¹ = 50,000</li>
+            </ul>
+            
+            <p><strong>Block B:</strong></p>
+            <ul>
+                <li>Length = 100 SNPs</li>
+                <li>Haplotypes = 200</li>
+                <li>Rating = 100¹ × 200¹ = 20,000</li>
+            </ul>
+            
+            <p><strong>Block C:</strong></p>
+            <ul>
+                <li>Length = 5000 SNPs</li>
+                <li>Haplotypes = 10</li>
+                <li>Rating = 5000¹ × 10¹ = 50,000</li>
+            </ul>
+            
+            <p><strong>Comparison:</strong></p>
+            <div class="visual-diagram">
+Block A: Rating = 50,000 (moderate length, moderate commonness)
+Block B: Rating = 20,000 (short but very common)
+Block C: Rating = 50,000 (very long but rare)
+
+<strong>A and C tie for best rating!</strong>
+If we must choose, we'd look at which one covers more "uncovered" genome regions.
+            </div>
+        </div>
+
+        <div class="detailed-example">
+            <h4>📝 The Selection Algorithm:</h4>
+            
+            <p><strong>Goal:</strong> Choose blocks so each one is "most relevant" for at least 5,000 cells of the data matrix</p>
+            
+            <div class="step-box">
+                <span class="step-number">1</span>
+                <div style="margin-left: 60px;">
+                    <strong>Create a big matrix:</strong>
+                    <div class="visual-diagram">
+Rows = Haplotypes (e.g., 500 individuals × 2 = 1000 haplotypes)
+Columns = SNPs (e.g., 500,000 SNPs)
+Each cell = one SNP on one haplotype
+Total cells = 1000 × 500,000 = 500 million cells!
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">2</span>
+                <div style="margin-left: 60px;">
+                    <strong>For each cell, determine which block has highest rating:</strong>
+                    <div class="visual-diagram">
+Cell (Haplotype 1, SNP 1000):
+- Covered by Block A (rating 50,000)
+- Covered by Block B (rating 20,000)
+- Covered by Block C (rating 50,000)
+
+Block A and C tie → Randomly pick Block A
+→ Mark this cell as "Block A is most relevant here"
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">3</span>
+                <div style="margin-left: 60px;">
+                    <strong>Count how many cells each block is "most relevant" for:</strong>
+                    <div class="visual-diagram">
+Block A: 12,000 cells where it's most relevant
+Block B: 500 cells where it's most relevant ← Too few!
+Block C: 8,000 cells where it's most relevant
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">4</span>
+                <div style="margin-left: 60px;">
+                    <strong>Remove blocks that don't meet threshold:</strong>
+                    <div class="visual-diagram">
+Threshold (MCMB) = 5,000 cells
+
+Block A: 12,000 ≥ 5,000 ✓ Keep
+Block B: 500 < 5,000 ✗ Remove
+Block C: 8,000 ≥ 5,000 ✓ Keep
+
+<strong>After removing Block B, reassign its cells to next-best blocks.</strong>
+Repeat until all remaining blocks meet threshold.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="why-this-matters">
+            This selection process ensures we keep IMPORTANT blocks (that cover lots of data) and remove REDUNDANT blocks (that overlap with better blocks). The result is a compact "haplotype library" of ~3,000 blocks that represents 94% of the 500K SNPs.
+        </div>
+    </div>
+
+    <div class="self-check">
+        <h4>✅ Self-Check Question 4:</h4>
+        <p>Why do we need a "rating" system? Can't we just keep all the blocks we found?</p>
+        
+        <div class="answer">
+            <strong>Answer:</strong> No, because of overlap and redundancy!<br><br>
+            Imagine Block A covers SNPs 1-100 with 50 haplotypes, and Block B covers SNPs 50-150 with 10 haplotypes. They both cover SNPs 50-100!<br><br>
+            <strong>Problems with keeping both:</strong>
+            <ul>
+                <li>Data redundancy (counting same region twice)</li>
+                <li>Computational cost (more variables in analysis)</li>
+                <li>Statistical issues (non-independence)</li>
+            </ul>
+            <strong>Solution:</strong> Rate them, and for the overlapping region 50-100, choose the better one (Block A with 50 haplotypes beats Block B with 10).
+        </div>
+    </div>
+
+    <div class="recap-box">
+        <h4>📚 HaploBlocker Complete Process Recap:</h4>
+        <ol>
+            <li><strong>Cluster-Building:</strong> Divide genome into 20-SNP windows, group similar sequences (allow 1 mismatch)</li>
+            <li><strong>Create Graph:</strong> Nodes = groups, edges = haplotype transitions between windows</li>
+            <li><strong>Block Extension:</strong> Find paths where ≥97.5% of haplotypes stay together</li>
+            <li><strong>Block Rating:</strong> Score blocks by (length × haplotypes)</li>
+            <li><strong>Block Selection:</strong> Keep blocks that are "most relevant" for ≥5,000 data cells</li>
+            <li><strong>Result:</strong> ~3,000 blocks representing 500K SNPs!</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================== -->
+<!-- CHAPTER 4: BEAGLE IMPUTATION ULTRA DETAIL -->
+<!-- ============================================== -->
+
+<div class="section">
+    <div class="section-header">
+        <h2>Chapter 4: BEAGLE Imputation - Understanding Every Parameter</h2>
+    </div>
+
+    <div class="progress-indicator">📍 Almost there! One more major concept to master.</div>
+
+    <div class="subsection">
+        <h3>4.1 What is Imputation? (From the Ground Up)</h3>
+        
+        <div class="simple-explanation">
+            <h4>The Problem Imputation Solves:</h4>
+            <p><strong>Scenario:</strong> You genotyped 1000 individuals with a cheap 50K SNP chip (costs $50 per sample = $50,000 total)</p>
+            <p><strong>But you need:</strong> Data for a 500K SNP chip for accurate analysis (costs $200 per sample = $200,000 total!!)</p>
+            <p><strong>Solution:</strong> Imputation! Use the 50K data + a reference panel to PREDICT the missing 450K SNPs</p>
+        </div>
+
+        <div class="analogy-box">
+            <h4>🌟 The Crossword Puzzle Analogy:</h4>
+            <p><strong>Imputation is like filling in a crossword puzzle:</strong></p>
+            <ul>
+                <li><strong>You have:</strong> Some letters filled in (your 50K SNPs)</li>
+                <li><strong>You need:</strong> All letters (the 500K SNPs)</li>
+                <li><strong>You use:</strong> A reference (dictionary of common words/patterns)</li>
+                <li><strong>Logic:</strong> "If these 3 letters spell 'app', the next letter is probably 'l' or 's' (apple or apps)"</li>
+            </ul>
+            <p><strong>Genetic imputation works the same way:</strong></p>
+            <ul>
+                <li>Known SNPs = filled-in letters</li>
+                <li>Missing SNPs = empty squares</li>
+                <li>Reference panel = dictionary of common haplotype patterns</li>
+                <li>Logic: "If these 5 SNPs match pattern X, the next SNP is probably A"</li>
+            </ul>
+        </div>
+
+        <div class="detailed-example">
+            <h4>📝 Visual Example of Imputation:</h4>
+            
+            <p><strong>Your low-density data (every 10th SNP):</strong></p>
+            <div class="visual-diagram">
+Position:  1    2    3    4    5    6    7    8    9   10
+Your DNA:  A    ?    ?    ?    ?    T    ?    ?    ?    C
+           ↑                        ↑                   ↑
+        Known                    Known               Known
+            </div>
+            
+            <p><strong>Reference panel (fully genotyped individuals):</strong></p>
+            <div class="visual-diagram">
+Person 1:  A    G    C    T    A    T    G    C    A    C
+Person 2:  A    G    C    T    A    T    G    C    A    C  ← Exact match!
+Person 3:  G    C    A    G    C    A    C    T    G    G
+Person 4:  A    G    C    T    G    T    A    G    T    C
+            </div>
+            
+            <p><strong>Imputation logic:</strong></p>
+            <div class="visual-diagram">
+Your pattern: A-?-?-?-?-T-?-?-?-C
+
+Looking at position 1 (A) and position 6 (T):
+- Person 1 and 2: Both have A at pos 1 and T at pos 6 ✓
+- Person 3: Has G at pos 1 ✗ (doesn't match)
+- Person 4: Has A at pos 1 and T at pos 6 ✓
+
+Most likely matches: Person 1, 2, or 4
+
+Person 1 and 2 are IDENTICAL and both have A-T pattern
+→ Impute missing positions using Person 1/2's sequence!
+
+<strong>Your imputed DNA:</strong>
+Position:  1    2    3    4    5    6    7    8    9   10
+Result:    A    G    C    T    A    T    G    C    A    C
+           ↑    ⬆    ⬆    ⬆    ⬆    ↑    ⬆    ⬆    ⬆    ↑
+        Known                    Known               Known
+              ← Imputed values (copied from best match)
+            </div>
+        </div>
+
+        <div class="why-this-matters">
+            Imputation lets you get high-density data at low-density cost! Instead of spending $200,000 to genotype 1000 individuals at 500K SNPs, you spend:
+            <ul>
+                <li>$50,000 to genotype all 1000 at 50K SNPs</li>
+                <li>$20,000 to genotype 100 "reference" individuals at 500K SNPs</li>
+                <li>$0 to impute the other 900 (just computer time!)</li>
+                <li><strong>Total: $70,000 instead of $200,000 (65% savings!)</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="subsection">
+        <h3>4.2 How BEAGLE Works: The Hidden Markov Model</h3>
+        
+        <div class="simple-explanation">
+            <h4>HMM = Hidden Markov Model:</h4>
+            <p>A statistical model that helps us figure out hidden patterns from observed data.</p>
+            <p><strong>Hidden:</strong> The full haplotype sequence (what we want to know)</p>
+            <p><strong>Observed:</strong> The SNPs we genotyped (what we have)</p>
+        </div>
+
+        <div class="analogy-box">
+            <h4>🌟 The Weather Analogy for HMM:</h4>
+            
+            <p><strong>Imagine you're locked in a room without windows:</strong></p>
+            <ul>
+                <li><strong>Hidden states:</strong> Actual weather (sunny, rainy, cloudy) - you can't see it</li>
+                <li><strong>Observations:</strong> What your friend tells you ("I'm carrying an umbrella")</li>
+                <li><strong>Goal:</strong> Figure out the weather from observations</li>
+            </ul>
+            
+            <p><strong>HMM logic:</strong></p>
+            <div class="visual-diagram">
+Day 1: Friend says "umbrella" → Probably rainy (80% chance)
+Day 2: Friend says "umbrella" → Still rainy? Or changed to sunny?
+       → Check: If yesterday was rainy, 70% chance still rainy
+       → Combined probability: Yesterday rainy (80%) × stays rainy (70%) = 56%
+       → Decide: Most likely still rainy
+            </div>
+            
+            <p><strong>BEAGLE uses same logic for imputation:</strong></p>
+            <ul>
+                <li><strong>Hidden states:</strong> Which reference haplotype you match (Person 1? Person 2?)</li>
+                <li><strong>Observations:</strong> Your known SNPs</li>
+                <li><strong>Transitions:</strong> Probability of switching from matching Person 1 to matching Person 2 (recombination!)</li>
+            </ul>
+        </div>
+
+        <div class="detailed-example">
+            <h4>📝 How BEAGLE's HMM Works - Step by Step:</h4>
+            
+            <div class="step-box">
+                <span class="step-number">1</span>
+                <div style="margin-left: 60px;">
+                    <strong>Create "States" from Reference Panel:</strong>
+                    <div class="visual-diagram">
+Instead of 10,000 reference haplotypes = 10,000 states (too many!),
+BEAGLE groups similar haplotypes into ~280 "clusters"
+Each cluster = 1 HMM state
+
+Example:
+State 1: Group of haplotypes with pattern A-G-C-T-A...
+State 2: Group of haplotypes with pattern G-C-A-T-G...
+State 3: Group of haplotypes with pattern A-G-T-A-C...
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">2</span>
+                <div style="margin-left: 60px;">
+                    <strong>Calculate Transition Probabilities:</strong>
+                    <div class="visual-diagram">
+At each SNP, calculate:
+"If I'm currently matching State 1, what's the probability 
+ I switch to State 2 at the next SNP?"
+
+This probability depends on:
+- Distance between SNPs (genetic distance in cM)
+- Effective population size (Ne parameter!)
+- Recombination rate
+
+<strong>Formula: P(switch) ≈ recombination_rate / (2 × Ne)</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">3</span>
+                <div style="margin-left: 60px;">
+                    <strong>Forward Algorithm (Going Left to Right):</strong>
+                    <div class="visual-diagram">
+For each SNP position, calculate:
+"What's the probability I'm in each state, given all SNPs up to this point?"
+
+SNP 1: Your observed genotype is A
+  State 1 (has A): Probability = 0.6
+  State 2 (has G): Probability = 0.1
+  State 3 (has A): Probability = 0.3
+
+SNP 2: Your observed genotype is T
+  Update probabilities considering:
+  - Previous probabilities (from SNP 1)
+  - Transition probabilities (might switch states)
+  - Emission probabilities (how likely each state has T)
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">4</span>
+                <div style="margin-left: 60px;">
+                    <strong>Backward Algorithm (Going Right to Left):</strong>
+                    <div class="visual-diagram">
+Same thing but starting from the end and working backward.
+This uses "future" information to refine probabilities.
+
+Combining forward and backward:
+→ More accurate probability estimates
+→ Uses information from BOTH sides of a missing SNP
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">5</span>
+                <div style="margin-left: 60px;">
+                    <strong>Impute Missing SNPs:</strong>
+                    <div class="visual-diagram">
+For each missing SNP:
+1. Look at probability of being in each state
+2. Each state has a consensus sequence
+3. Weight the possible alleles by state probabilities
+4. Choose most likely allele
+
+Example:
+Missing SNP at position 100:
+- State 1 (prob 0.6): has A
+- State 2 (prob 0.1): has G  
+- State 3 (prob 0.3): has A
+
+Weighted vote: A gets 0.6 + 0.3 = 0.9, G gets 0.1
+<strong>→ Impute as A (90% confidence)</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="key-point">
+            The HMM is doing sophisticated pattern matching across the whole genome, accounting for the fact that you might match different reference individuals in different regions (because of recombination in your ancestors).
+        </div>
+    </div>
+
+    <div class="subsection">
+        <h3>4.3 The "ne" Parameter - Why It's SO Important</h3>
+        
+        <div class="simple-explanation">
+            <h4>What "ne" Controls:</h4>
+            <p><strong>ne = effective population size</strong></p>
+            <p>It controls how often the HMM thinks you'll "switch" between matching different reference haplotypes.</p>
+        </div>
+
+        <div class="detailed-example">
+            <h4>📝 How ne Affects Imputation - Complete Example:</h4>
+            
+            <p><strong>Scenario: You're a cow, your DNA came from your parents</strong></p>
+            
+            <p><strong>Chromosome segment you inherited from Mom:</strong></p>
+            <div class="visual-diagram">
+Mom's chromosome came from Grandma cow (no recombination in that segment)
+Grandma's DNA came from Great-grandma cow
+...going back ~5 generations with minimal recombination
+            </div>
+            
+            <p><strong>What this means:</strong></p>
+            <ul>
+                <li>You have a LONG segment (millions of base pairs) that's identical to Grandma</li>
+                <li>If Grandma is in the reference panel, you should match her for millions of bp</li>
+                <li>You should NOT "switch" to matching a different cow every 10,000 bp!</li>
+            </ul>
+            
+            <p><strong>With HIGH ne (default = 1,000,000):</strong></p>
+            <div class="visual-diagram">
+ne = 1,000,000 → P(switch) is HIGH
+
+BEAGLE thinks: "Lots of recombination in population history,
+                people match different references frequently"
+
+Your imputation:
+Position 1-1000:   Match Cow #1 (Grandma)
+Position 1001-2000: Match Cow #7 (random) ← WRONG!
+Position 2001-3000: Match Cow #3 (random) ← WRONG!
+Position 3001-4000: Match Cow #12 (random) ← WRONG!
+
+<strong>Result: Switches too often, uses wrong references, HIGH ERROR!</strong>
+Error rate: 3.09%
+            </div>
+            
+            <p><strong>With LOW ne (optimal = 1,000):</strong></p>
+            <div class="visual-diagram">
+ne = 1,000 → P(switch) is LOW
+
+BEAGLE thinks: "Limited recombination, people match same
+                reference for long stretches (IBD segments)"
+
+Your imputation:
+Position 1-1000:    Match Cow #1 (Grandma)
+Position 1001-2000: Match Cow #1 (Grandma) ← Correct!
+Position 2001-3000: Match Cow #1 (Grandma) ← Correct!
+Position 3001-4000: Match Cow #1 (Grandma) ← Correct!
+
+<strong>Result: Stays with correct reference, LOW ERROR!</strong>
+Error rate: 0.088%
+
+<strong>Improvement: 97% error reduction!!! (from 3.09% to 0.088%)</strong>
+            </div>
+        </div>
+
+        <div class="formula-box">
+            <div class="formula">
+                P(switch between states) ≈ ρ / (2 × Ne)
+            </div>
+            
+            <div class="formula-explain">
+                <strong>Breaking down the formula:</strong>
+                <ul>
+                    <li><strong>ρ</strong> (rho) = recombination rate between adjacent SNPs
+                        <ul>
+                            <li>Depends on genetic distance (measured in centiMorgans, cM)</li>
+                            <li>Example: 0.01 cM apart = ρ = 0.0001 per generation</li>
+                        </ul>
+                    </li>
+                    <li><strong>Ne</strong> = effective population size
+                        <ul>
+                            <li>Roughly = number of breeding individuals</li>
+                            <li>Humans: Ne ≈ 10,000 - 1,000,000</li>
+                            <li>Livestock: Ne ≈ 100 - 1,000</li>
+                        </ul>
+                    </li>
+                    <li><strong>P(switch)</strong> = probability HMM switches to different reference haplotype</li>
+                </ul>
+                
+                <p><strong>Numerical examples:</strong></p>
+                <div class="visual-diagram">
+<strong>Human scenario:</strong>
+ρ = 0.0001, Ne = 1,000,000
+P(switch) = 0.0001 / (2 × 1,000,000) = 0.00000005 (very low)
+→ But wait, this seems wrong? Actually, for unrelated humans,
+  there ARE many recombinations in their ancestry!
+
+<strong>Livestock scenario:</strong>
+ρ = 0.0001, Ne = 1,000
+P(switch) = 0.0001 / (2 × 1,000) = 0.00000005 × 1000 times lower!
+→ With Ne=1000, switch probability is 1000× lower
+→ Matches reference haplotype 1000× longer
+→ MUCH better for related individuals with long IBD segments!
+                </div>
+            </div>
+        </div>
+
+        <div class="why-this-matters">
+            The ne parameter is not just "a number to tune" - it represents a fundamental assumption about your population structure:
+            <ul>
+                <li><strong>High Ne:</strong> "My samples are unrelated, like random humans"</li>
+                <li><strong>Low Ne:</strong> "My samples are related, like breeding population"</li>
+            </ul>
+            Using the WRONG assumption causes massive errors because you're either:
+            <ul>
+                <li>Switching too often (chopping up real IBD segments) → High error</li>
+                <li>OR switching too rarely (staying with wrong reference too long) → High error</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="self-check">
+        <h4>✅ Self-Check Question 5:</h4>
+        <p>You're imputing genotypes for pigs in a commercial breeding program. Should you use ne = 1,000,000 (default) or ne = 500?</p>
+        
+        <div class="answer">
+            <strong>Answer: ne = 500</strong><br><br>
+            <strong>Reasoning:</strong>
+            <ul>
+                <li>Commercial breeding programs have SMALL effective population sizes</li>
+                <li>Pigs are selected from limited parents (maybe 50 boars, 200 sows)</li>
+                <li>Pigs in the program share recent ancestors (within 5-10 generations)</li>
+                <li>They have LONG IBD segments (inherited from same grandparents)</li>
+                <li>Low Ne tells BEAGLE: "Don't switch references often, stay with best match"</li>
+            </ul>
+            <strong>If you used ne = 1,000,000:</strong> You'd get ~97% MORE errors because BEAGLE would switch references too frequently, breaking up the real IBD segments!
+        </div>
+    </div>
+
+    <div class="recap-box">
+        <h4>📚 BEAGLE Imputation Recap:</h4>
+        <ol>
+            <li><strong>Goal:</strong> Predict missing SNPs using reference panel + statistical model</li>
+            <li><strong>Method:</strong> Hidden Markov Model (HMM) with states = reference haplotype clusters</li>
+            <li><strong>Process:</strong> 
+                <ul>
+                    <li>Group reference haplotypes into ~280 states</li>
+                    <li>Calculate transition probabilities (how likely to switch states)</li>
+                    <li>Run forward-backward algorithm to find most likely state at each position</li>
+                    <li>Impute missing SNPs based on state probabilities</li>
+                </ul>
+            </li>
+            <li><strong>Critical parameter:</strong> ne (effective population size)
+                <ul>
+                    <li>Controls transition probabilities</li>
+                    <li>Humans: use ne = 1,000,000</li>
+                    <li>Livestock/crops: use ne = 100-1,000</li>
+                    <li>Wrong ne = 97% more errors!</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================== -->
+<!-- FINAL SUMMARY -->
+<!-- ============================================== -->
+
+<div class="section">
+    <div class="section-header">
+        <h2>🎯 Putting It All Together</h2>
+    </div>
+
+    <div class="subsection">
+        <h3>How Everything Connects</h3>
+        
+        <div class="visual-diagram">
+<strong>The Complete Pipeline:</strong>
+
+STEP 1: Raw Genotype Data
+        ↓
+   [Missing values, not phased]
+        ↓
+STEP 2: BEAGLE Imputation & Phasing
+        • Tune ne parameter (100-1,000 for livestock)
+        • Fill in missing data
+        • Determine phase (which alleles go together)
+        ↓
+   [Complete, phased haplotype data]
+        ↓
+STEP 3: HaploBlocker
+        • Build window clusters (20-SNP windows)
+        • Find long IBD segments (≥97.5% continuity)
+        • Select best blocks
+        ↓
+   [Haplotype blocks: 500K SNPs → 3K blocks]
+        ↓
+STEP 4: Analysis
+        • Genomic prediction (GBLUP with blocks)
+        • GWAS (association testing with blocks)
+        • OR simulate breeding programs (MoBPS)
+        </div>
+    </div>
+
+    <div class="subsection">
+        <h3>Key Insights You Should Remember</h3>
+        
+        <div class="key-point">
+            <strong>Insight #1:</strong> LD (r²) misses family structure. IBD captures it. That's why HaploBlocker works better than traditional methods for breeding populations.
+        </div>
+
+        <div class="key-point">
+            <strong>Insight #2:</strong> Phasing accuracy is CRITICAL. Wrong phase = wrong blocks = wrong predictions. Always validate phasing quality.
+        </div>
+
+        <div class="key-point">
+            <strong>Insight #3:</strong> The "ne" parameter isn't just a number - it's a statement about your population. Low diversity = low ne. Get this wrong and imputation fails.
+        </div>
+
+        <div class="key-point">
+            <strong>Insight #4:</strong> Dimension reduction (500K → 3K) isn't just for speed. It captures biological reality: inheritance happens in chunks (haplotype blocks), not single SNPs.
+        </div>
+
+        <div class="key-point">
+            <strong>Insight #5:</strong> Always validate! Use cross-validation, held-out data, and compare to expected values (heritability, LD patterns). If results seem weird, they probably are.
+        </div>
+    </div>
+
+    <div class="subsection">
+        <h3>Your Learning Path Forward</h3>
+        
+        <div class="step-box">
+            <span class="step-number">1</span>
+            <div style="margin-left: 60px;">
+                <strong>Practice with small examples:</strong><br>
+                Create toy datasets (10 individuals, 100 SNPs) and manually work through:
+                <ul>
+                    <li>Calculating LD between SNP pairs</li>
+                    <li>Phasing genotypes</li>
+                    <li>Identifying which haplotypes share IBD segments</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">2</span>
+            <div style="margin-left: 60px;">
+                <strong>Run the actual software:</strong><br>
+                Download public datasets and run:
+                <ul>
+                    <li>BEAGLE with different ne values → observe error rates</li>
+                    <li>HaploBlocker on phased data → visualize blocks</li>
+                    <li>Compare analysis with SNPs vs. with blocks</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">3</span>
+            <div style="margin-left: 60px;">
+                <strong>Read the papers critically:</strong><br>
+                Now that you understand the methods, read:
+                <ul>
+                    <li>Original BEAGLE paper (Browning & Browning 2007)</li>
+                    <li>HaploBlocker paper (Pook et al. 2019)</li>
+                    <li>Focus on: "Why did they make this choice?" "What assumptions are built in?"</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">4</span>
+            <div style="margin-left: 60px;">
+                <strong>Apply to your own data:</strong><br>
+                Start simple:
+                <ul>
+                    <li>One chromosome first, not whole genome</li>
+                    <li>Subset of individuals (100-500) before scaling to thousands</li>
+                    <li>Validate each step before moving to next</li>
+                    <li>Compare your results to expectations</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 50px; border-radius: 15px; margin-top: 50px; text-align: center;">
+    <h2 style="margin-top: 0; font-size: 2.2em;">🎓 You've Completed the Ultra-Detailed Guide!</h2>
+    
+    <p style="font-size: 1.3em; margin: 30px 0;">
+        You now understand:
+    </p>
+    
+    <div style="text-align: left; max-width: 800px; margin: 0 auto; font-size: 1.1em;">
+        ✅ What DNA, SNPs, genotypes, and haplotypes really are<br>
+        ✅ Why linkage happens and what LD measures<br>
+        ✅ The critical difference between LD and IBD<br>
+        ✅ How phasing works and why it matters<br>
+        ✅ Every step of the HaploBlocker algorithm<br>
+        ✅ How HMMs work for imputation<br>
+        ✅ Why the "ne" parameter is so important<br>
+        ✅ How to validate and troubleshoot your analyses
+    </div>
+    
+    <p style="font-size: 1.2em; margin: 30px 0;">
+        <strong>Remember:</strong> Understanding takes time. It's completely normal to need to re-read sections.<br>
+        Come back to this guide whenever you need a refresher.<br>
+        You've got this! 💪
+    </p>
+    
+    <p style="font-size: 1.1em; margin-top: 40px; opacity: 0.9;">
+        <em>"The only way to do great work is to love what you do, and learning is part of that journey."</em>
+    </p>
+</div>
+
+</body>
+</html>

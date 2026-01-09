@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMM Flow Diagram for Autozygosity Detection</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 20px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .flow-section {
+            margin: 30px 0;
+            padding: 25px;
+            border-radius: 12px;
+            position: relative;
+        }
+        
+        .step1 { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
+        .step2 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        .step3 { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+        .step4 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .step5 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+        .step6 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .step7 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #2c3e50;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .equation-box {
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #e74c3c;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .probability-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .prob-card {
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #3498db;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .algorithm-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .algorithm-box {
+            flex: 1;
+            min-width: 250px;
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .arrow {
+            font-size: 30px;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .state-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .state {
+            width: 120px;
+            height: 80px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .hbd-state { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .non-hbd-state { background: linear-gradient(135deg, #3498db, #2980b9); }
+        
+        .transition-arrow {
+            position: relative;
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            color: #2c3e50;
+        }
+        
+        .example-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(255,255,255,0.9);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .example-table th, .example-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .example-table th {
+            background: #34495e;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .example-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .highlight {
+            background: #f39c12;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .flow-arrow {
+            text-align: center;
+            font-size: 36px;
+            color: #e74c3c;
+            margin: 20px 0;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧬 Complete HMM Flow for Autozygosity Detection</h1>
+        
+        <!-- Step 1: Problem Setup -->
+        <div class="flow-section step1">
+            <div class="step-number">1</div>
+            <h2>🎯 Problem Setup</h2>
+            <p><strong>Goal:</strong> Identify HBD (Homozygous-by-Descent) segments in genomic data</p>
+            <p><strong>Challenge:</strong> We can observe genotypes (AA, AB, BB) but not the true ancestral origin</p>
+            
+            <div class="state-diagram">
+                <div class="state hbd-state">HBD State<br><small>Both chromosomes from same ancestor</small></div>
+                <div class="transition-arrow">
+                    ⟷<br><small>Hidden States</small>
+                </div>
+                <div class="state non-hbd-state">Non-HBD State<br><small>Chromosomes from different ancestors</small></div>
+            </div>
+        </div>
+
+        <div class="flow-arrow">⬇</div>
+
+        <!-- Step 2: Define States and Observations -->
+        <div class="flow-section step2">
+            <div class="step-number">2</div>
+            <h2>🏗️ Define HMM Components</h2>
+            
+            <h3>Hidden States (What we want to find):</h3>
+            <ul>
+                <li><span class="highlight">HBD Classes:</span> Recent (R=2), Intermediate (R=4), Distant (R=8)</li>
+                <li><span class="highlight">Non-HBD:</span> Normal inheritance</li>
+            </ul>
+            
+            <h3>Observations (What we can measure):</h3>
+            <ul>
+                <li><strong>AA/BB:</strong> Homozygous genotypes</li>
+                <li><strong>AB:</strong> Heterozygous genotypes</li>
+            </ul>
+        </div>
+
+        <div class="flow-arrow">⬇</div>
+
+        <!-- Step 3: Emission Probabilities -->
+        <div class="flow-section step3">
+            <div class="step-number">3</div>
+            <h2>📊 Calculate Emission Probabilities</h2>
+            <p><strong>Question:</strong> Given a hidden state, what's the probability of observing each genotype?</p>
+            
+            <div class="probability-grid">
+                <div class="prob-card">
+                    <h3>🔴 HBD Segments</h3>
+                    <div class="equation-box">
+                        <strong>P(AA | HBD) = f_A + ε(1-f_A)</strong><br>
+                        <small>f_A = allele frequency, ε = error rate</small><br><br>
+                        
+                        <strong>P(AB | HBD) = ε</strong><br>
+                        <small>Heterozygotes impossible in HBD (except errors)</small><br><br>
+                        
+                        <strong>P(BB | HBD) = f_B + ε(1-f_B)</strong>
+                    </div>
+                    <p><strong>Logic:</strong> In HBD, both chromosomes identical → homozygotes likely, heterozygotes only from errors</p>
+                </div>
+                
+                <div class="prob-card">
+                    <h3>🔵 Non-HBD Segments</h3>
+                    <div class="equation-box">
+                        <strong>P(AA | Non-HBD) = f_A² + ε(1-f_A²)</strong><br>
+                        <small>Independent inheritance: f_A × f_A</small><br><br>
+                        
+                        <strong>P(AB | Non-HBD) = 2f_A f_B + ε(1-2f_A f_B)</strong><br>
+                        <small>Two ways: A-then-B or B-then-A</small><br><br>
+                        
+                        <strong>P(BB | Non-HBD) = f_B² + ε(1-f_B²)</strong>
+                    </div>
+                    <p><strong>Logic:</strong> Independent chromosomes → Hardy-Weinberg equilibrium</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-arrow">⬇</div>
+
+        <!-- Step 4: Transition Probabilities -->
+        <div class="flow-section step4">
+            <div class="step-number">4</div>
+            <h2>🔄 Calculate Transition Probabilities</h2>
+            <p><strong>Question:</strong> What's the probability of staying in or switching between states?</p>
+            
+            <div class="equation-box">
+                <strong>P(continue HBD) = e^(-R×d)</strong><br>
+                <small>R = rate parameter (higher = shorter segments), d = genetic distance</small><br><br>
+                
+                <strong>P(switch state) = 1 - e^(-R×d)</strong><br>
+                <small>Complement of continuing</small>
+            </div>
+            
+            <p><strong>Biological meaning:</strong> Exponential decay models recombination breaking up HBD segments</p>
+            <ul>
+                <li>Close markers (small d) → high probability of staying HBD</li>
+                <li>Distant markers (large d) → low probability of staying HBD</li>
+                <li>Recent inbreeding (high R) → shorter segments</li>
+                <li>Ancient inbreeding (low R) → longer segments</li>
+            </ul>
+        </div>
+
+        <div class="flow-arrow">⬇</div>
+
+        <!-- Step 5: Forward Algorithm -->
+        <div class="flow-section step5">
+            <div class="step-number">5</div>
+            <h2>➡️ Forward Algorithm (α)</h2>
+            <p><strong>Computes:</strong> Probability of past observations + current state</p>
+            
+            <div class="equation-box">
+                <strong>α_t(i) = emission_prob(obs_t | state_i) × Σ[α_{t-1}(j) × transition_prob(j→i)]</strong>
+            </div>
+            
+            <h3>Step-by-step derivation:</h3>
+            <ol>
+                <li><strong>Goal:</strong> α_t(i) = P(obs₁...t, state_t = i)</li>
+                <li><strong>Chain rule:</strong> P(obs₁...t, state_t = i) = P(obs_t | obs₁...t₋₁, state_t = i) × P(obs₁...t₋₁, state_t = i)</li>
+                <li><strong>Markov property:</strong> P(obs_t | obs₁...t₋₁, state_t = i) = P(obs_t | state_t = i)</li>
+                <li><strong>Sum over previous states:</strong> P(obs₁...t₋₁, state_t = i) = Σⱼ P(obs₁...t₋₁, state_{t-1} = j) × P(state_t = i | state_{t-1} = j)</li>
+                <li><strong>Recognize components:</strong> α_{t-1}(j) and transition_prob(j→i)</li>
+            </ol>
+            
+            <p><strong>Intuition:</strong> "How did I get here?" - considers all possible paths to current state</p>
+        </div>
+
+        <div class="flow-arrow">⬇</div>
+
+        <!-- Step 6: Backward Algorithm -->
+        <div class="flow-section step6">
+            <div class="step-number">6</div>
+            <h2>⬅️ Backward Algorithm (β)</h2>
+            <p><strong>Computes:</strong> Probability of future observations given current state</p>
+            
+            <div class="equation-box">
+                <strong>β_t(i) = Σ[β_{t+1}(j) × transition_prob(i→j) × emission_prob(obs_{t+1} | state_j)]</strong>
+            </div>
+            
+            <h3>Step-by-step derivation:</h3>
+            <ol>
+                <li><strong>Goal:</strong> β_t(i) = P(obs_{t+1}...T | state_t = i)</li>
+                <li><strong>Sum over next states:</strong> Σⱼ P(obs_{t+1}...T, state_{t+1} = j | state_t = i)</li>
+                <li><strong>Break down:</strong> P(obs_{t+1}...T | state_{t+1} = j) × P(state_{t+1} = j | state_t = i)</li>
+                <li><strong>Markov property:</strong> Future only depends on next state</li>
+                <li><strong>Recognize components:</strong> β_{t+1}(j), transition_prob(i→j), emission_prob</li>
+            </ol>
+            
+            <p><strong>Intuition:</strong> "Where can I go from here?" - considers all possible future paths</p>
+        </div>
+
+        <div class="flow-arrow">⬇</div>
+
+        <!-- Step 7: Combine for Final Answer -->
+        <div class="flow-section step7">
+            <div class="step-number">7</div>
+            <h2>🎯 Combine: Posterior Probabilities (γ)</h2>
+            <p><strong>Final Answer:</strong> Probability of being in each state at each position</p>
+            
+            <div class="algorithm-flow">
+                <div class="algorithm-box">
+                    <h3>Forward (α)</h3>
+                    <p>Past + Current</p>
+                    <div style="font-size: 24px;">📈</div>
+                </div>
+                
+                <div class="arrow">×</div>
+                
+                <div class="algorithm-box">
+                    <h3>Backward (β)</h3>
+                    <p>Future | Current</p>
+                    <div style="font-size: 24px;">📉</div>
+                </div>
+                
+                <div class="arrow">=</div>
+                
+                <div class="algorithm-box">
+                    <h3>Posterior (γ)</h3>
+                    <p>Best Estimate</p>
+                    <div style="font-size: 24px;">🎯</div>
+                </div>
+            </div>
+            
+            <div class="equation-box">
+                <strong>γ_t(i) = [α_t(i) × β_t(i)] / Σ[α_t(j) × β_t(j)]</strong><br>
+                <small>Normalized to ensure probabilities sum to 1</small>
+            </div>
+            
+            <h3>🔍 Example Result:</h3>
+            <table class="example-table">
+                <tr>
+                    <th>Position</th>
+                    <th>Genotype</th>
+                    <th>P(HBD)</th>
+                    <th>P(Non-HBD)</th>
+                    <th>Prediction</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>AA</td>
+                    <td>0.92</td>
+                    <td>0.08</td>
+                    <td>HBD ✓</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>AA</td>
+                    <td>0.94</td>
+                    <td>0.06</td>
+                    <td>HBD ✓</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>AB</td>
+                    <td>0.03</td>
+                    <td>0.97</td>
+                    <td>Non-HBD ✓</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>AA</td>
+                    <td>0.89</td>
+                    <td>0.11</td>
+                    <td>HBD ✓</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>AA</td>
+                    <td>0.91</td>
+                    <td>0.09</td>
+                    <td>HBD ✓</td>
+                </tr>
+            </table>
+            
+            <p><strong>Interpretation:</strong> Positions 1-2 and 4-5 likely form HBD segments, with position 3 as a recombination breakpoint.</p>
+        </div>
+
+        <!-- Final Summary -->
+        <div class="flow-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h2>🏆 Why This Works So Well</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <h3>🧠 Uses All Information:</h3>
+                    <ul>
+                        <li>Allele frequencies</li>
+                        <li>Genetic distances</li>
+                        <li>Genotyping error rates</li>
+                        <li>Full genomic context</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>📊 Provides Uncertainty:</h3>
+                    <ul>
+                        <li>Probabilistic predictions</li>
+                        <li>Confidence intervals</li>
+                        <li>Multiple HBD classes</li>
+                        <li>Robust to noise</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px; font-size: 18px;">
+                <strong>The HMM considers the ENTIRE genomic context to make optimal predictions about each position!</strong>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

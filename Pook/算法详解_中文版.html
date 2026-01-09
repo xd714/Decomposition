@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>算法详解 - Pook博士论文方法</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+            line-height: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: #fafafa;
+            color: #333;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 500;
+        }
+        .subtitle {
+            font-size: 1.2em;
+            margin-top: 15px;
+            opacity: 0.95;
+        }
+        .section {
+            background: white;
+            padding: 40px;
+            margin: 40px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            font-size: 2em;
+            color: #2c3e50;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        .subsection {
+            margin: 35px 0;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 5px solid #667eea;
+        }
+        .subsection h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 1.6em;
+            font-weight: 500;
+        }
+        .concept-box {
+            background: #e3f2fd;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            border-left: 5px solid #2196f3;
+        }
+        .concept-box h4 {
+            margin-top: 0;
+            color: #1565c0;
+            font-size: 1.3em;
+        }
+        .algorithm-box {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-family: 'Courier New', 'Consolas', monospace;
+            font-size: 0.95em;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            line-height: 1.8;
+        }
+        .step-box {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 5px solid #e91e63;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .step-box h4 {
+            margin-top: 0;
+            color: #e91e63;
+            font-size: 1.3em;
+        }
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 1.3em;
+            float: left;
+        }
+        .example-box {
+            background: #fff8e1;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 8px;
+            border: 3px solid #ffa000;
+        }
+        .example-box h4 {
+            margin-top: 0;
+            color: #f57f17;
+            font-size: 1.4em;
+        }
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', 'Consolas', monospace;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            line-height: 1.8;
+        }
+        .visual-box {
+            background: #f5f5f5;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 3px dashed #9c27b0;
+            font-family: 'Courier New', 'Consolas', monospace;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+        .math-box {
+            background: #f3e5f5;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            border-left: 5px solid #9c27b0;
+        }
+        .math-box h4 {
+            margin-top: 0;
+            color: #6a1b9a;
+        }
+        .formula {
+            text-align: center;
+            font-family: 'Times New Roman', serif;
+            font-size: 1.3em;
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+        }
+        .key-point {
+            background: #fff9c4;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+            border: 3px solid #fbc02d;
+            font-weight: 500;
+            font-size: 1.05em;
+        }
+        .key-point::before {
+            content: "💡 核心要点：";
+            font-weight: bold;
+            color: #f57f17;
+            font-size: 1.2em;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .warning-box {
+            background: #ffebee;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+            border-left: 5px solid #f44336;
+        }
+        .warning-box::before {
+            content: "⚠️ 注意：";
+            font-weight: bold;
+            color: #c62828;
+            font-size: 1.1em;
+        }
+        .data-structure {
+            background: #f8f9fa;
+            border: 2px solid #6c757d;
+            padding: 25px;
+            margin: 20px 0;
+            font-family: 'Courier New', 'Consolas', monospace;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 500;
+        }
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        tr:hover {
+            background: #f5f5f5;
+        }
+        .toc {
+            background: #ecf0f1;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 10px;
+        }
+        .toc h2 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .toc li {
+            margin: 12px 0;
+            padding-left: 20px;
+        }
+        .toc a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-size: 1.05em;
+        }
+        .toc a:hover {
+            color: #667eea;
+            text-decoration: underline;
+        }
+        .explain-box {
+            background: #e8f5e9;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 5px solid #4caf50;
+        }
+        .explain-box h4 {
+            margin-top: 0;
+            color: #2e7d32;
+        }
+        ul, ol {
+            padding-left: 30px;
+        }
+        li {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🎓 算法详解（中文版）</h1>
+    <div class="subtitle">
+        Pook博士论文三大核心方法的详细解释<br>
+        HaploBlocker | BEAGLE优化 | MoBPS框架
+    </div>
+</div>
+
+<div class="toc">
+    <h2>目录</h2>
+    <ul>
+        <li><a href="#intro">前言：为什么这些算法重要</a></li>
+        <li><a href="#haploblockr">第一部分：HaploBlocker算法</a></li>
+        <ul>
+            <li><a href="#hb-goal">1.1 算法目标和问题定义</a></li>
+            <li><a href="#hb-step1">1.2 第一步：窗口聚类（Cluster-Building）</a></li>
+            <li><a href="#hb-step2">1.3 第二步：聚类合并（Cluster-Merging）</a></li>
+            <li><a href="#hb-step3">1.4 第三步：区块延伸（Block Extension）</a></li>
+            <li><a href="#hb-step4">1.5 第四步：区块筛选（Block Filtering）</a></li>
+            <li><a href="#hb-summary">1.6 完整流程总结</a></li>
+        </ul>
+        <li><a href="#beagle">第二部分：BEAGLE填补优化</a></li>
+        <ul>
+            <li><a href="#beagle-what">2.1 什么是基因型填补（Imputation）</a></li>
+            <li><a href="#beagle-hmm">2.2 隐马尔可夫模型（HMM）原理</a></li>
+            <li><a href="#beagle-ne">2.3 关键参数ne的作用</a></li>
+            <li><a href="#beagle-tuning">2.4 参数调优方法</a></li>
+        </ul>
+        <li><a href="#mobps">第三部分：MoBPS模拟框架</a></li>
+        <ul>
+            <li><a href="#mobps-design">3.1 模块化设计思想</a></li>
+            <li><a href="#mobps-storage">3.2 基因组压缩存储</a></li>
+            <li><a href="#mobps-meiosis">3.3 减数分裂模拟</a></li>
+            <li><a href="#mobps-selection">3.4 选择算法</a></li>
+        </ul>
+    </ul>
+</div>
+
+<!-- =================================================================================== -->
+<!-- 前言 -->
+<!-- =================================================================================== -->
+
+<div class="section" id="intro">
+    <h2 class="section-title">前言：为什么这些算法重要</h2>
+
+    <div class="concept-box">
+        <h4>三个算法解决的核心问题</h4>
+        
+        <p><strong>问题背景：</strong>现代基因组学研究面临"维度灾难"：</p>
+        <ul>
+            <li>一个个体有50万个SNP标记 → 数据量巨大</li>
+            <li>需要填补缺失的基因型 → 准确度要求高</li>
+            <li>需要模拟育种程序 → 计算量大</li>
+        </ul>
+
+        <p><strong>Pook的三个解决方案：</strong></p>
+        <ol>
+            <li><strong>HaploBlocker：</strong>把50万个SNP压缩成3000个单倍型区块 → 降维99%</li>
+            <li><strong>BEAGLE优化：</strong>通过调整参数把填补错误率从3%降到0.03% → 减少97%错误</li>
+            <li><strong>MoBPS：</strong>用压缩存储模拟大规模育种 → 节省内存50倍</li>
+        </ol>
+    </div>
+
+    <div class="key-point">
+        这三个方法的共同点是：<strong>在不损失太多信息的前提下，大幅提高效率</strong>。理解这些算法的关键是理解"取舍"的艺术。
+    </div>
+</div>
+
+<!-- =================================================================================== -->
+<!-- 第一部分：HaploBlocker -->
+<!-- =================================================================================== -->
+
+<div class="section" id="haploblockr">
+    <h2 class="section-title">第一部分：HaploBlocker算法详解</h2>
+
+    <div class="subsection" id="hb-goal">
+        <h3>1.1 算法目标和问题定义</h3>
+        
+        <div class="concept-box">
+            <h4>为什么需要HaploBlocker？</h4>
+            
+            <p><strong>传统问题：</strong></p>
+            <ul>
+                <li>每个个体有50万个SNP，1000个个体 = 5亿个数据点</li>
+                <li>运行基因组预测模型：计算量 = O(n²m)，其中n=个体数，m=标记数</li>
+                <li>对于n=1000, m=500,000：需要处理250万亿次运算！</li>
+            </ul>
+
+            <p><strong>HaploBlocker的解决方案：</strong></p>
+            <ul>
+                <li>找到一起遗传的SNP群组（单倍型区块）</li>
+                <li>用一个区块代替成百上千个SNP</li>
+                <li>把50万个SNP压缩成约3000个区块</li>
+                <li>降维后：计算量减少100-1000倍！</li>
+            </ul>
+        </div>
+
+        <div class="math-box">
+            <h4>数学表示</h4>
+            
+            <p><strong>输入：</strong></p>
+            <div class="formula">
+                H = n个单倍型 × m个SNP标记的矩阵
+            </div>
+            <p>例如：H[i,j] = 第i个单倍型在第j个位置的等位基因（0或1）</p>
+            
+            <p><strong>输出：</strong></p>
+            <div class="formula">
+                B = k个单倍型区块的集合，其中 k ≪ m
+            </div>
+            <p>例如：k = 3000, m = 500,000，降维 99.4%</p>
+            
+            <p><strong>约束条件：</strong></p>
+            <ul>
+                <li>每个区块必须是连续的基因组区域（不能跳着选）</li>
+                <li>区块内的单倍型必须真正共享祖先（IBD）</li>
+                <li>覆盖率要达到90%以上（不能丢失太多信息）</li>
+            </ul>
+        </div>
+
+        <div class="key-point">
+            HaploBlocker的核心创新是：<strong>不使用传统的LD（连锁不平衡），而是直接寻找IBD（同源一致）片段</strong>。这样能更准确地捕捉家系结构。
+        </div>
+    </div>
+
+    <div class="subsection" id="hb-step1">
+        <h3>1.2 第一步：窗口聚类（Cluster-Building）</h3>
+        
+        <div class="concept-box">
+            <h4>这一步在做什么？</h4>
+            <p>把基因组分成小窗口（每个20个SNP），然后在每个窗口内把相似的单倍型序列分组。</p>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">1</span>
+            <div style="margin-left: 70px;">
+                <h4>划分窗口</h4>
+                <p><strong>具体操作：</strong></p>
+                <ul>
+                    <li>假设有50万个SNP，每20个SNP为一个窗口</li>
+                    <li>总共有 500,000 / 20 = 25,000 个窗口</li>
+                    <li>窗口1：SNP 1-20</li>
+                    <li>窗口2：SNP 21-40</li>
+                    <li>窗口3：SNP 41-60</li>
+                    <li>...</li>
+                </ul>
+                
+                <div class="visual-box">
+染色体： |----窗口1----|----窗口2----|----窗口3----|...
+SNP位置：1    10   20  21   30   40  41   50   60
+         [20个SNP] [20个SNP] [20个SNP]
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">2</span>
+            <div style="margin-left: 70px;">
+                <h4>提取每个窗口的序列</h4>
+                <p>对于每个单倍型，提取它在这个窗口内的20个SNP组成的序列。</p>
+                
+                <div class="example-box">
+                    <h4>示例：窗口1（SNP 1-20）</h4>
+                    <pre>
+单倍型1： 0 0 0 1 1 1 0 0 1 1 0 0 1 1 1 0 0 0 1 1
+单倍型2： 0 0 0 1 1 1 0 0 1 1 0 0 1 1 1 0 0 0 1 1  （和单倍型1完全相同！）
+单倍型3： 0 0 0 1 1 1 0 0 1 0 0 0 1 1 1 0 0 0 1 1  （只有1个位置不同）
+单倍型4： 1 1 1 0 0 0 1 1 0 0 1 1 0 0 0 1 1 1 0 0  （差别很大）
+                    </pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">3</span>
+            <div style="margin-left: 70px;">
+                <h4>计算序列之间的距离（汉明距离）</h4>
+                
+                <div class="explain-box">
+                    <h4>什么是汉明距离？</h4>
+                    <p>两个序列在多少个位置上不同。</p>
+                    <p><strong>例子：</strong></p>
+                    <pre>
+序列A： 0 0 1 1 0
+序列B： 0 1 1 0 0
+        ↑ 相同
+          ↑ 不同（位置2）
+            ↑ 相同
+              ↑ 不同（位置4）
+                ↑ 相同
+                
+汉明距离 = 2（有2个位置不同）
+                    </pre>
+                </div>
+
+                <div class="code-block">
+函数 计算汉明距离(序列1, 序列2):
+    不同位置数 = 0
+    对于 i = 1 到 序列长度:
+        如果 序列1[i] ≠ 序列2[i]:
+            不同位置数 = 不同位置数 + 1
+    返回 不同位置数
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">4</span>
+            <div style="margin-left: 70px;">
+                <h4>分组：把相似的序列放在一起</h4>
+                
+                <p><strong>规则：</strong>如果两个序列的汉明距离 ≤ 1，就认为它们相似，放在同一组。</p>
+                
+                <div class="algorithm-box">
+算法 分组相似序列(窗口内的所有序列, 最大距离=1):
+    
+    1. 按出现频率从高到低排序所有独特序列
+    
+    2. 初始化 组列表 = 空
+    
+    3. 对于每个序列 seq:
+        已分配 = False
+        
+        对于每个 现有组 in 组列表:
+            如果 汉明距离(seq, 现有组.共识序列) <= 最大距离:
+                把seq加入这个组
+                更新组的共识序列
+                已分配 = True
+                跳出循环
+        
+        如果 已分配 == False:
+            创建新组，把seq作为第一个成员
+            组列表.添加(新组)
+    
+    4. 返回 组列表
+                </div>
+
+                <div class="example-box">
+                    <h4>完整示例：4个单倍型的分组过程</h4>
+                    <pre>
+<strong>输入序列（窗口内20个SNP）：</strong>
+单倍型1： 00011100110011100011
+单倍型2： 00011100110011100011  （和单倍型1完全一样）
+单倍型3： 00011100110011100010  （和单倍型1只差1个位置）
+单倍型4： 11100011001100011100  （差别很大）
+
+<strong>步骤1：统计独特序列</strong>
+序列A (00011100110011100011): 出现2次（单倍型1和2）
+序列B (00011100110011100010): 出现1次（单倍型3）
+序列C (11100011001100011100): 出现1次（单倍型4）
+
+<strong>步骤2：按频率排序</strong>
+1. 序列A（频率2）
+2. 序列B（频率1）  
+3. 序列C（频率1）
+
+<strong>步骤3：分组</strong>
+处理序列A：
+  - 没有现有组，创建组1
+  - 组1 = {序列A}，共识序列 = 00011100110011100011
+
+处理序列B：
+  - 计算与组1共识序列的距离
+  - 汉明距离(B, 组1共识) = 1 ≤ 1 ✓
+  - 把B加入组1
+  - 组1 = {序列A, 序列B}
+
+处理序列C：
+  - 计算与组1共识序列的距离
+  - 汉明距离(C, 组1共识) = 18 > 1 ✗
+  - 不能加入组1，创建新组2
+  - 组2 = {序列C}
+
+<strong>最终结果：</strong>
+组1：包含单倍型1, 2, 3（相似度高）
+组2：包含单倍型4（与其他不同）
+                    </pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">5</span>
+            <div style="margin-left: 70px;">
+                <h4>建立图结构：连接相邻窗口的组</h4>
+                
+                <div class="concept-box">
+                    <h4>为什么要建图？</h4>
+                    <p>我们需要知道：单倍型在窗口1属于组A，在窗口2会转移到哪个组？</p>
+                    <p>这样才能追踪单倍型在整个染色体上的路径。</p>
+                </div>
+
+                <div class="visual-box">
+图的结构：
+
+窗口1的组        窗口2的组        窗口3的组
+              
+  [组A] ────→ [组C] ────→ [组E]
+    ↓           ↗  ↓
+    |         /    |
+    |       /      ↓
+  [组B] ──→      [组D]
+
+每条边上标注：有多少个单倍型走这条路
+例如：组A → 组C 这条边，权重=50（50个单倍型走这条路）
+                </div>
+
+                <div class="algorithm-box">
+算法 添加边(前一窗口的组, 当前窗口的组):
+    
+    1. 建立映射：单倍型ID → 前一窗口的组
+    
+    2. 对于 当前窗口的每个组:
+        对于 该组内的每个单倍型:
+            找到该单倍型在前一窗口属于哪个组
+            
+            创建或更新边：
+              起点 = 前一窗口的组
+              终点 = 当前窗口的组
+              边的权重 += 1（表示又有一个单倍型走这条路）
+    
+    3. 返回 所有的边
+                </div>
+            </div>
+        </div>
+
+        <div class="key-point">
+            第一步的核心输出是：<strong>一个图（Graph）</strong>，其中：
+            <ul>
+                <li><strong>节点（Node）</strong>= 每个窗口中的每个组</li>
+                <li><strong>边（Edge）</strong>= 单倍型从一个组到另一个组的转移</li>
+                <li><strong>边的权重</strong>= 有多少个单倍型走这条路</li>
+            </ul>
+            这个图是后续所有步骤的基础！
+        </div>
+    </div>
+
+    <div class="subsection" id="hb-step2">
+        <h3>1.3 第二步：聚类合并（Cluster-Merging）</h3>
+        
+        <div class="concept-box">
+            <h4>为什么需要合并？</h4>
+            <p>第一步建立的图可能有很多冗余：</p>
+            <ul>
+                <li>有些节点应该合并（单倍型从不分开）</li>
+                <li>有些节点应该拆分（临时混在一起但后来又分开）</li>
+                <li>有些节点太小应该删除（噪音）</li>
+            </ul>
+            <p>这一步就是"清理"图，让结构更清晰。</p>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">1</span>
+            <div style="margin-left: 70px;">
+                <h4>操作一：简单合并（Simple Merge, SM）</h4>
+                
+                <div class="explain-box">
+                    <h4>什么时候合并？</h4>
+                    <p><strong>条件：</strong>如果一个组的所有单倍型都转移到同一个下游组，就合并它们。</p>
+                </div>
+
+                <div class="example-box">
+                    <h4>示例</h4>
+                    <div class="visual-box">
+<strong>合并前：</strong>
+窗口1    窗口2
+[组A] ───→ [组B]
+（组A的100个单倍型全部转移到组B）
+（没有其他组转移到组B）
+
+<strong>合并后：</strong>
+[组A+B]（合并成一个节点）
+
+<strong>原因：</strong>
+既然单倍型从来不分开，那就没必要分成两个组。
+                    </div>
+                </div>
+
+                <div class="algorithm-box">
+算法 简单合并(图G):
+    
+    改变次数 = 0
+    
+    对于 图中的每个节点v:
+        如果 v只有1条出边（所有单倍型去同一个地方）:
+            目标节点 = v的唯一出边指向的节点
+            
+            如果 目标节点只接收来自v的单倍型:
+                合并v和目标节点
+                改变次数 += 1
+    
+    返回 改变次数
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">2</span>
+            <div style="margin-left: 70px;">
+                <h4>操作二：拆分组（Split Groups, SG）</h4>
+                
+                <div class="explain-box">
+                    <h4>什么时候拆分？</h4>
+                    <p><strong>条件：</strong>如果来自不同来源的单倍型临时混在一个组里，但后来又分开了，就拆分这个组。</p>
+                </div>
+
+                <div class="example-box">
+                    <h4>示例</h4>
+                    <div class="visual-box">
+<strong>拆分前：</strong>
+窗口1      窗口2      窗口3
+[组A] ───→ [组C] ───→ [组E]
+             ↗    ↘
+[组B] ────→       ──→ [组F]
+
+组C同时接收来自A和B的单倍型
+但来自A的去E，来自B的去F
+
+<strong>拆分后：</strong>
+[组A] ───→ [组C1] ───→ [组E]
+
+[组B] ───→ [组C2] ───→ [组F]
+
+把组C拆成C1和C2，路径更清晰！
+                    </div>
+                </div>
+
+                <div class="algorithm-box">
+算法 拆分组(图G):
+    
+    改变次数 = 0
+    
+    对于 图中的每个节点v:
+        如果 v有多条入边 且 v有多条出边:
+            # 这意味着多个来源汇聚，又分散到多个去处
+            
+            建立映射：(来源节点, 目标节点) → 单倍型列表
+            
+            对于 v中的每个单倍型:
+                来源 = 该单倍型从哪个节点来
+                目标 = 该单倍型要去哪个节点
+                映射[(来源, 目标)].添加(单倍型)
+            
+            如果 映射有多个键（多条不同路径）:
+                把v拆分成多个节点，每个对应一条路径
+                改变次数 += (拆分出的节点数 - 1)
+    
+    返回 改变次数
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">3</span>
+            <div style="margin-left: 70px;">
+                <h4>操作三：忽略小节点（Neglect Nodes, NN）</h4>
+                
+                <div class="explain-box">
+                    <h4>为什么删除小节点？</h4>
+                    <p>只包含很少单倍型（<5个）的组通常是：</p>
+                    <ul>
+                        <li>测序错误</li>
+                        <li>罕见突变</li>
+                        <li>噪音</li>
+                    </ul>
+                    <p>删除它们不会损失重要的群体水平信息。</p>
+                </div>
+
+                <div class="algorithm-box">
+算法 忽略小节点(图G, 最小单倍型数=5):
+    
+    要删除的节点 = []
+    
+    对于 图中的每个节点v:
+        如果 v包含的单倍型数 < 最小单倍型数:
+            要删除的节点.添加(v)
+    
+    对于 节点 in 要删除的节点:
+        # 重新分配节点中的单倍型
+        对于 单倍型 in 节点.单倍型:
+            找到最相似的其他节点
+            把单倍型分配给该节点
+            更新相关的边
+        
+        从图中删除节点
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">4</span>
+            <div style="margin-left: 70px;">
+                <h4>迭代直到收敛</h4>
+                
+                <div class="algorithm-box">
+算法 聚类合并总流程(图G):
+    
+    收敛 = False
+    
+    当 收敛 == False:
+        总改变次数 = 0
+        
+        # 不断应用简单合并直到没有变化
+        重复:
+            改变 = 简单合并(G)
+            总改变次数 += 改变
+        直到 改变 == 0
+        
+        # 不断应用拆分组直到没有变化
+        重复:
+            改变 = 拆分组(G)
+            总改变次数 += 改变
+        直到 改变 == 0
+        
+        # 如果没有任何改变，说明已经收敛
+        如果 总改变次数 == 0:
+            收敛 = True
+    
+    # 最后清理小节点
+    忽略小节点(G, 最小单倍型数=5)
+    
+    # 再做一轮SM和SG
+    简单合并(G)
+    拆分组(G)
+    简单合并(G)
+    
+    返回 优化后的图G
+                </div>
+            </div>
+        </div>
+
+        <div class="key-point">
+            第二步的目标是：<strong>优化图的结构</strong>，让它更准确地反映单倍型的真实IBD路径。通过合并、拆分和删除操作，图变得更简洁、更有意义。
+        </div>
+    </div>
+
+    <div class="subsection" id="hb-step3">
+        <h3>1.4 第三步：区块延伸（Block Extension）</h3>
+        
+        <div class="concept-box">
+            <h4>这一步在做什么？</h4>
+            <p>在优化后的图上寻找"长路径"，这些长路径就是单倍型区块。</p>
+            <p><strong>关键问题：</strong>什么样的路径才算"好的区块"？</p>
+            <p><strong>答案：</strong>一群单倍型一直走在一起，很少有分叉的路径。</p>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">1</span>
+            <div style="margin-left: 70px;">
+                <h4>选择起点</h4>
+                <p>从图中的每个节点或每条边开始尝试延伸。</p>
+                
+                <div class="visual-box">
+可能的起点：
+
+1. 从节点[A]开始
+2. 从节点[B]开始
+3. 从边[A→C]开始
+4. 从边[B→C]开始
+...
+
+每个起点都尝试延伸，最后选出最好的区块
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">2</span>
+            <div style="margin-left: 70px;">
+                <h4>贪心延伸：不断向前走</h4>
+                
+                <div class="explain-box">
+                    <h4>延伸规则</h4>
+                    <p><strong>连续性阈值 θ = 0.975（默认值）</strong></p>
+                    <p>意思是：如果当前有100个单倍型在一起，那么下一步至少要有97-98个继续走同一条路，才继续延伸。</p>
+                    <p>如果分叉太多（<97.5%走同一条路），就停止延伸。</p>
+                </div>
+
+                <div class="algorithm-box">
+算法 延伸区块(起点, 图G, 连续性阈值=0.975):
+    
+    当前单倍型集合 = 起点包含的单倍型
+    当前节点 = 起点节点
+    路径 = [起点节点]
+    
+    循环:
+        如果 当前节点没有出边:
+            跳出循环  # 到达染色体末端
+        
+        # 统计当前单倍型去向
+        转移计数 = {}
+        对于 单倍型 in 当前单倍型集合:
+            下一个节点 = 单倍型要去的节点
+            转移计数[下一个节点] = 转移计数.get(下一个节点, 0) + 1
+        
+        # 找到最多单倍型去的节点
+        最佳目标节点 = 转移计数中计数最大的节点
+        最佳计数 = 转移计数[最佳目标节点]
+        
+        # 计算连续性
+        连续性 = 最佳计数 / len(当前单倍型集合)
+        
+        如果 连续性 >= 连续性阈值:
+            # 足够多的单倍型继续在一起
+            路径.添加(最佳目标节点)
+            
+            # 移除分叉的单倍型
+            当前单倍型集合 = 去最佳目标节点的单倍型
+            当前节点 = 最佳目标节点
+        否则:
+            # 分叉太多，停止延伸
+            跳出循环
+    
+    如果 路径长度 >= 2:
+        创建区块(路径, 当前单倍型集合)
+        返回 区块
+    否则:
+        返回 空（区块太短，不要）
+                </div>
+
+                <div class="example-box">
+                    <h4>完整延伸示例</h4>
+                    <pre>
+<strong>起点：</strong>节点A，包含100个单倍型
+
+<strong>第1步：</strong>
+查看从A出发的边：
+  - 98个单倍型 → 节点B
+  - 2个单倍型 → 节点C
+
+连续性 = 98/100 = 0.98 ≥ 0.975 ✓
+决定：延伸到B，丢弃2个分叉的单倍型
+当前：98个单倍型
+
+<strong>第2步：</strong>
+查看从B出发的边：
+  - 96个单倍型 → 节点D
+  - 2个单倍型 → 节点E
+
+连续性 = 96/98 = 0.9796 ≥ 0.975 ✓
+决定：延伸到D，丢弃2个分叉的单倍型
+当前：96个单倍型
+
+<strong>第3步：</strong>
+查看从D出发的边：
+  - 50个单倍型 → 节点F
+  - 46个单倍型 → 节点G
+
+连续性 = 50/96 = 0.521 < 0.975 ✗
+决定：停止延伸（分叉太多）
+
+<strong>最终区块：</strong>
+路径：A → B → D
+单倍型数：96个
+覆盖范围：假设每个节点=1个窗口=20个SNP
+          3个节点 = 60个SNP
+                    </pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">3</span>
+            <div style="margin-left: 70px;">
+                <h4>重新接纳单倍型（Rejoin）</h4>
+                
+                <div class="explain-box">
+                    <h4>为什么要重新接纳？</h4>
+                    <p>有些单倍型因为一两个测序错误被排除了，但它们实际上和区块非常相似。</p>
+                    <p>这一步允许它们"重新加入"区块。</p>
+                </div>
+
+                <div class="algorithm-box">
+算法 重新接纳单倍型(区块, 图G, 相似度阈值=0.99):
+    
+    区块共识序列 = 区块的"理想"序列（最常见的等位基因）
+    
+    对于 所有单倍型:
+        如果 该单倍型已经在区块中:
+            继续下一个
+        
+        # 提取该单倍型在区块范围内的序列
+        单倍型序列 = 提取序列(单倍型, 区块起始, 区块结束)
+        
+        # 计算与共识序列的相似度
+        匹配位置数 = 0
+        总位置数 = 序列长度
+        
+        对于 i = 1 到 总位置数:
+            如果 单倍型序列[i] == 区块共识序列[i]:
+                匹配位置数 += 1
+        
+        相似度 = 匹配位置数 / 总位置数
+        
+        如果 相似度 >= 相似度阈值:
+            区块.添加单倍型(单倍型)
+    
+    返回 更新后的区块
+                </div>
+
+                <div class="example-box">
+                    <h4>重新接纳示例</h4>
+                    <pre>
+<strong>区块共识序列（60个SNP）：</strong>
+0001110011001110001100111000110011100011001100111000110011
+
+<strong>单倍型X（在第2步被排除）：</strong>
+0001110011001110001100111000110011100011001100111000110010
+                                                          ↑
+                                                    只有1个位置不同
+
+<strong>计算相似度：</strong>
+匹配数 = 59
+总数 = 60
+相似度 = 59/60 = 0.9833 < 0.99
+
+决定：不重新接纳（相似度不够）
+
+<strong>单倍型Y（在第1步被排除）：</strong>
+0001110011001110001100111000110011100011001100111000110011
+                                                          ↑
+                                                    完全相同！
+
+<strong>计算相似度：</strong>
+匹配数 = 60
+总数 = 60
+相似度 = 60/60 = 1.0 ≥ 0.99
+
+决定：重新接纳！（很可能是测序错误导致被排除）
+                    </pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            为什么重新接纳的阈值（0.99）比延伸的阈值（0.975）更严格？<br><br>
+            <strong>原因：</strong>
+            <ul>
+                <li>延伸时：单倍型在图上移动，边的转移可能有噪音</li>
+                <li>重新接纳时：直接比较最终序列，噪音较少</li>
+                <li>更严格的阈值防止错误地把不相关的单倍型加入区块</li>
+            </ul>
+        </div>
+
+        <div class="key-point">
+            第三步产生了<strong>成千上万个候选区块</strong>（从每个可能的起点延伸）。但这些区块会有很多重叠，所以需要第四步来筛选。
+        </div>
+    </div>
+
+    <div class="subsection" id="hb-step4">
+        <h3>1.5 第四步：区块筛选（Block Filtering）</h3>
+        
+        <div class="concept-box">
+            <h4>为什么需要筛选？</h4>
+            <p>第三步可能产生了50,000个候选区块，但：</p>
+            <ul>
+                <li>很多区块相互重叠（覆盖同样的SNP和单倍型）</li>
+                <li>我们需要选出最好的约3000个区块</li>
+                <li>目标：覆盖尽可能多的基因组，同时避免冗余</li>
+            </ul>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">1</span>
+            <div style="margin-left: 70px;">
+                <h4>给每个区块打分</h4>
+                
+                <div class="math-box">
+                    <h4>评分公式</h4>
+                    <div class="formula">
+                        评分 = (区块长度)<sup>w<sub>l</sub></sup> × (单倍型数量)<sup>w<sub>n</sub></sup>
+                    </div>
+                    
+                    <p><strong>默认权重：</strong>w<sub>l</sub> = 1, w<sub>n</sub> = 1</p>
+                    
+                    <p><strong>含义：</strong></p>
+                    <ul>
+                        <li>更长的区块 → 更高的分数（覆盖更多SNP）</li>
+                        <li>更多单倍型 → 更高的分数（代表更多个体）</li>
+                        <li>权重相等 → 长度和数量同等重要</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <h4>评分示例</h4>
+                    <table>
+                        <tr>
+                            <th>区块</th>
+                            <th>长度（SNP数）</th>
+                            <th>单倍型数</th>
+                            <th>评分</th>
+                            <th>特点</th>
+                        </tr>
+                        <tr>
+                            <td>区块A</td>
+                            <td>1,000</td>
+                            <td>50</td>
+                            <td>50,000</td>
+                            <td>中等长度，中等频率</td>
+                        </tr>
+                        <tr>
+                            <td>区块B</td>
+                            <td>5,000</td>
+                            <td>10</td>
+                            <td>50,000</td>
+                            <td>很长但罕见</td>
+                        </tr>
+                        <tr>
+                            <td>区块C</td>
+                            <td>100</td>
+                            <td>200</td>
+                            <td>20,000</td>
+                            <td>很短但很常见</td>
+                        </tr>
+                        <tr>
+                            <td>区块D</td>
+                            <td>2,500</td>
+                            <td>80</td>
+                            <td>200,000</td>
+                            <td>平衡最好 ✓</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">2</span>
+            <div style="margin-left: 70px;">
+                <h4>建立"相关性矩阵"</h4>
+                
+                <div class="concept-box">
+                    <h4>什么是相关性矩阵？</h4>
+                    <p>一个大矩阵，行=单倍型，列=SNP位置</p>
+                    <p>每个格子记录：哪个区块对这个（单倍型，SNP）最"相关"？</p>
+                    <p>"相关" = 该区块覆盖这个格子，且在所有覆盖这个格子的区块中评分最高</p>
+                </div>
+
+                <div class="visual-box">
+相关性矩阵示例：
+
+          SNP1  SNP2  SNP3  SNP4  SNP5  ...
+单倍型1    A     A     B     B     B    ...
+单倍型2    A     A     A     C     C    ...
+单倍型3    D     D     D     D     E    ...
+...
+
+A, B, C, D, E = 不同区块的ID
+表示：该位置最相关的是哪个区块
+                </div>
+
+                <div class="algorithm-box">
+算法 建立相关性矩阵(所有候选区块, 单倍型数n, SNP数m):
+    
+    矩阵R = 创建空矩阵(n行, m列)
+    
+    对于 i = 1 到 n:  # 每个单倍型
+        对于 j = 1 到 m:  # 每个SNP
+            
+            # 找到所有覆盖该格子的区块
+            覆盖区块 = []
+            对于 区块 in 所有候选区块:
+                如果 区块包含单倍型i 且 区块覆盖SNPj:
+                    覆盖区块.添加(区块)
+            
+            如果 覆盖区块不为空:
+                # 选择评分最高的区块
+                最佳区块 = max(覆盖区块, key=lambda b: b.评分)
+                矩阵R[i, j] = 最佳区块
+            否则:
+                矩阵R[i, j] = 空
+    
+    返回 矩阵R
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">3</span>
+            <div style="margin-left: 70px;">
+                <h4>迭代删除：保留重要的区块</h4>
+                
+                <div class="concept-box">
+                    <h4>MCMB参数</h4>
+                    <p><strong>MCMB = Minimum Cells as Most relevant Block</strong></p>
+                    <p>= 最小格子数（作为最相关区块）</p>
+                    <p>默认：5,000格子</p>
+                    <p>意思：一个区块必须在至少5,000个格子中是"最相关"的，才能被保留</p>
+                </div>
+
+                <div class="algorithm-box">
+算法 迭代筛选(所有候选区块, 相关性矩阵R, MCMB=5000):
+    
+    循环:
+        # 统计每个区块在多少格子中是最相关的
+        格子计数 = {}
+        对于 区块 in 所有候选区块:
+            格子计数[区块] = 统计R中值为区块的格子数
+        
+        # 找到格子数最少的区块
+        最小区块 = min(格子计数, key=格子计数.get)
+        最小计数 = 格子计数[最小区块]
+        
+        如果 最小计数 >= MCMB:
+            # 所有剩余区块都满足阈值
+            跳出循环
+        
+        # 删除最小区块
+        所有候选区块.移除(最小区块)
+        
+        # 更新相关性矩阵：重新分配原来属于最小区块的格子
+        对于 R中每个值为最小区块的格子(i, j):
+            # 找到覆盖该格子的其他区块
+            覆盖区块 = [b for b in 所有候选区块 
+                       if b包含单倍型i 且 b覆盖SNPj]
+            
+            如果 覆盖区块不为空:
+                # 分配给评分次高的区块
+                R[i, j] = max(覆盖区块, key=lambda b: b.评分)
+            否则:
+                R[i, j] = 空
+    
+    返回 剩余的区块（最终区块库）
+                </div>
+
+                <div class="example-box">
+                    <h4>迭代删除示例</h4>
+                    <pre>
+<strong>初始状态：</strong>50,000个候选区块
+
+<strong>第1轮迭代：</strong>
+统计格子计数：
+  区块1: 12,000格子 ✓
+  区块2: 50格子 ✗ （太少！）
+  区块3: 8,000格子 ✓
+  ...
+  区块50000: 6,500格子 ✓
+
+最小计数 = 50 < 5,000
+删除区块2
+重新分配区块2的50个格子给其他区块
+
+<strong>第2轮迭代：</strong>
+重新统计：
+  区块1: 12,050格子 ✓
+  区块3: 8,000格子 ✓
+  区块37: 200格子 ✗ （太少！）
+  ...
+
+删除区块37...
+
+<strong>继续迭代，直到：</strong>
+最小计数 = 5,001 ≥ 5,000
+
+<strong>最终结果：</strong>
+剩余2,991个区块
+每个区块至少在5,000个格子中是最相关的
+这2,991个区块覆盖了94%的基因组
+                    </pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="key-point">
+            第四步的核心思想是：<strong>贪心删除</strong>。每次删除"最不重要"的区块（最少格子数），直到所有剩余区块都足够重要。这样保证了最终的区块库既高质量又不冗余。
+        </div>
+    </div>
+
+    <div class="subsection" id="hb-summary">
+        <h3>1.6 HaploBlocker完整流程总结</h3>
+        
+        <div class="visual-box">
+<strong>输入：</strong>
+- 1,002个单倍型（501个个体 × 2）
+- 501,124个SNP标记
+
+<strong>第1步：窗口聚类</strong>
+- 分成25,056个窗口（每个20个SNP）
+- 每个窗口内分组相似序列
+- 建立图：约250,000个节点，500,000条边
+↓
+
+<strong>第2步：聚类合并</strong>
+- 应用SM（简单合并）
+- 应用SG（拆分组）
+- 应用NN（忽略小节点）
+- 优化后：约200,000个节点
+↓
+
+<strong>第3步：区块延伸</strong>
+- 从每个节点/边尝试延伸
+- 使用97.5%连续性阈值
+- 产生约50,000个候选区块
+↓
+
+<strong>第4步：区块筛选</strong>
+- 给区块评分（长度 × 单倍型数）
+- 建立相关性矩阵
+- 迭代删除不重要的区块
+- MCMB阈值：5,000格子
+↓
+
+<strong>输出：</strong>
+- 2,991个最终区块
+- 覆盖率：94%
+- 平均区块长度：2,685个SNP
+- 降维：99.4%（501,124 → 2,991）
+- 计算时间：55秒（单核）
+        </div>
+
+        <div class="key-point">
+            <strong>HaploBlocker成功的关键：</strong>
+            <ol>
+                <li><strong>基于IBD而非LD：</strong>捕捉真实的共同祖先关系</li>
+                <li><strong>图结构：</strong>明确表示单倍型的转移路径</li>
+                <li><strong>贪心延伸：</strong>找到长的连续区段</li>
+                <li><strong>智能筛选：</strong>平衡覆盖率和冗余度</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<!-- =================================================================================== -->
+<!-- 第二部分：BEAGLE -->
+<!-- =================================================================================== -->
+
+<div class="section" id="beagle">
+    <h2 class="section-title">第二部分：BEAGLE填补优化详解</h2>
+
+    <div class="subsection" id="beagle-what">
+        <h3>2.1 什么是基因型填补（Imputation）</h3>
+        
+        <div class="concept-box">
+            <h4>问题场景</h4>
+            <p>你有1000个个体，你想用50万个SNP芯片对它们进行基因分型。</p>
+            
+            <p><strong>成本计算：</strong></p>
+            <ul>
+                <li>50k芯片（5万个SNP）：每个样本$50</li>
+                <li>500k芯片（50万个SNP）：每个样本$200</li>
+            </ul>
+            
+            <p><strong>预算对比：</strong></p>
+            <ul>
+                <li>全用50k芯片：1000 × $50 = $50,000</li>
+                <li>全用500k芯片：1000 × $200 = $200,000</li>
+            </ul>
+            
+            <p><strong>填补方案：</strong></p>
+            <ul>
+                <li>1000个个体用50k芯片：$50,000</li>
+                <li>100个参考个体用500k芯片：$20,000</li>
+                <li>用100个参考个体的数据，填补其他900个个体缺失的SNP</li>
+                <li><strong>总成本：$70,000（节省65%！）</strong></li>
+            </ul>
+        </div>
+
+        <div class="explain-box">
+            <h4>填补的原理</h4>
+            <p><strong>核心思想：</strong>利用连锁不平衡（LD）和单倍型模式</p>
+            
+            <div class="visual-box">
+<strong>你的数据（50k芯片）：</strong>
+位置：  1    2    3    4    5    6    7    8    9   10
+       A    ?    ?    ?    ?    T    ?    ?    ?    C
+       ↑                        ↑                   ↑
+     已知                     已知                已知
+
+<strong>参考面板（500k芯片，完整数据）：</strong>
+个体1： A    G    C    T    A    T    G    C    A    C
+个体2： A    G    C    T    A    T    G    C    A    C  ← 完全匹配！
+个体3： G    C    A    G    C    A    C    T    G    G
+个体4： A    G    C    T    G    T    A    G    T    C
+
+<strong>填补逻辑：</strong>
+你的模式：A-?-?-?-?-T-?-?-?-C
+
+个体1和2：都有A在位置1，T在位置6，C在位置10
+→ 你很可能和他们有相同的单倍型
+→ 用他们的数据填补你缺失的位置
+
+<strong>填补结果：</strong>
+       A    G    C    T    A    T    G    C    A    C
+       ↑    ⬆    ⬆    ⬆    ⬆    ↑    ⬆    ⬆    ⬆    ↑
+     原有                     原有                原有
+          ←────── 填补的 ──────→
+            </div>
+        </div>
+    </div>
+
+    <div class="subsection" id="beagle-hmm">
+        <h3>2.2 隐马尔可夫模型（HMM）原理</h3>
+        
+        <div class="concept-box">
+            <h4>什么是HMM？</h4>
+            <p>隐马尔可夫模型是一个统计模型，有两层：</p>
+            <ul>
+                <li><strong>隐藏层：</strong>你看不到的真实状态（完整的单倍型）</li>
+                <li><strong>观察层：</strong>你能看到的数据（你的50k芯片数据）</li>
+            </ul>
+            <p>HMM的工作：根据观察到的数据，推断最可能的隐藏状态。</p>
+        </div>
+
+        <div class="explain-box">
+            <h4>天气类比</h4>
+            
+            <div class="visual-box">
+<strong>情景：</strong>你被锁在没有窗户的房间里
+
+<strong>隐藏状态（看不到）：</strong>外面的真实天气
+  - 状态1：晴天
+  - 状态2：雨天
+  - 状态3：多云
+
+<strong>观察（能看到）：</strong>你朋友带的东西
+  - 带雨伞 → 可能下雨
+  - 穿短袖 → 可能晴天
+  - 戴帽子 → 不确定
+
+<strong>HMM推理：</strong>
+第1天：朋友带雨伞
+  → 推测：80%可能下雨，20%可能多云
+
+第2天：朋友还带雨伞
+  → 考虑天气转变：如果昨天下雨，今天70%继续下雨
+  → 综合推测：85%可能下雨
+
+<strong>对应到基因型填补：</strong>
+隐藏状态 = 你匹配哪个参考单倍型（个体1？个体2？）
+观察 = 你已知的SNP
+推理 = 最可能匹配的是谁 → 用他的数据填补
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">1</span>
+            <div style="margin-left: 70px;">
+                <h4>BEAGLE的HMM结构</h4>
+                
+                <div class="data-structure">
+<strong>状态（State）：</strong>
+不是单个参考单倍型，而是单倍型的"聚类"
+
+例如：
+状态1 = {参考单倍型1, 2, 5, 7, 9}（相似的一组）
+状态2 = {参考单倍型3, 4, 6}（另一组）
+状态3 = {参考单倍型8, 10, 11, 12}（又一组）
+...
+
+<strong>为什么聚类？</strong>
+- 如果有10,000个参考单倍型 → 10,000个状态 = 太多！
+- 聚类成~280个组 → 280个状态 = 可计算
+- 每个组有一个"共识序列"代表整组
+                </div>
+
+                <div class="visual-box">
+<strong>HMM在基因组上移动：</strong>
+
+位置：  1    2    3    4    5    6    7    8
+状态：  S1 → S1 → S2 → S2 → S2 → S3 → S3 → S3
+
+S1, S2, S3 = 不同的单倍型聚类
+意思：
+- 位置1-2匹配聚类S1
+- 位置3-5匹配聚类S2（发生了转换！）
+- 位置6-8匹配聚类S3（又转换了！）
+
+转换的原因：重组（recombination）
+你的单倍型在位置3从一个祖先切换到另一个祖先
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">2</span>
+            <div style="margin-left: 70px;">
+                <h4>前向-后向算法</h4>
+                
+                <div class="algorithm-box">
+算法 BEAGLE填补(你的基因型, 参考面板, 参数):
+    
+    # 步骤1：建立单倍型聚类HMM
+    HMM = 建立聚类(参考面板, 参数)
+    
+    # 步骤2：前向算法
+    # 从左到右扫描基因组，计算到达每个状态的概率
+    前向概率 = []
+    对于 每个SNP位置t:
+        对于 每个状态s:
+            # P(在位置t处于状态s | 观察到的SNP 1到t)
+            前向概率[t][s] = 计算概率(...)
+    
+    # 步骤3：后向算法
+    # 从右到左扫描，利用"未来"信息
+    后向概率 = []
+    对于 每个SNP位置t（从右到左）:
+        对于 每个状态s:
+            # P(观察到的SNP t+1到末尾 | 在位置t处于状态s)
+            后向概率[t][s] = 计算概率(...)
+    
+    # 步骤4：结合前向和后向
+    对于 每个位置t:
+        对于 每个状态s:
+            后验概率[t][s] = 前向概率[t][s] × 后向概率[t][s]
+        
+        # 归一化
+        总和 = sum(后验概率[t])
+        后验概率[t] = 后验概率[t] / 总和
+    
+    # 步骤5：填补缺失SNP
+    对于 每个缺失的SNP位置t:
+        # 根据状态概率加权平均
+        填补值 = 0
+        对于 每个状态s:
+            状态共识等位基因 = HMM状态s在位置t的等位基因
+            填补值 += 后验概率[t][s] × 状态共识等位基因
+        
+        你的基因型[t] = round(填补值)
+    
+    返回 填补后的基因型
+                </div>
+            </div>
+        </div>
+
+        <div class="key-point">
+            HMM的强大之处在于：它同时利用了SNP"左边"和"右边"的信息来填补中间的缺失。前向算法利用过去，后向算法利用未来，结合起来得到最准确的估计。
+        </div>
+    </div>
+
+    <div class="subsection" id="beagle-ne">
+        <h3>2.3 关键参数ne的作用</h3>
+        
+        <div class="concept-box">
+            <h4>ne是什么？</h4>
+            <p><strong>ne = 有效群体大小（Effective Population Size）</strong></p>
+            <p>它控制HMM在状态之间转换的频率。</p>
+        </div>
+
+        <div class="math-box">
+            <h4>转换概率公式</h4>
+            <div class="formula">
+                P(转换到不同状态) ≈ r / (2 × Ne)
+            </div>
+            
+            <p><strong>其中：</strong></p>
+            <ul>
+                <li>r = 重组率（从遗传图谱获得，单位：厘摩根cM）</li>
+                <li>Ne = 有效群体大小参数</li>
+            </ul>
+            
+            <p><strong>直观解释：</strong></p>
+            <ul>
+                <li>Ne很大 → P(转换)很高 → HMM频繁切换状态</li>
+                <li>Ne很小 → P(转换)很低 → HMM长时间保持在同一状态</li>
+            </ul>
+        </div>
+
+        <div class="example-box">
+            <h4>数值示例：Ne的巨大影响</h4>
+            
+            <table>
+                <tr>
+                    <th>情景</th>
+                    <th>Ne值</th>
+                    <th>遗传距离</th>
+                    <th>重组率r</th>
+                    <th>P(转换)</th>
+                    <th>行为</th>
+                </tr>
+                <tr>
+                    <td>人类（默认）</td>
+                    <td>1,000,000</td>
+                    <td>0.1 cM</td>
+                    <td>0.001</td>
+                    <td>5×10⁻⁷</td>
+                    <td>每约50个标记转换一次</td>
+                </tr>
+                <tr>
+                    <td>家畜</td>
+                    <td>1,000</td>
+                    <td>0.1 cM</td>
+                    <td>0.001</td>
+                    <td>5×10⁻⁴</td>
+                    <td>每约50,000个标记转换一次</td>
+                </tr>
+                <tr>
+                    <td>近交系</td>
+                    <td>100</td>
+                    <td>0.1 cM</td>
+                    <td>0.001</td>
+                    <td>5×10⁻³</td>
+                    <td>很少转换</td>
+                </tr>
+            </table>
+            
+            <div class="visual-box">
+<strong>为什么Ne=1,000,000对家畜是错误的？</strong>
+
+想象你在填补一头奶牛的基因型：
+
+<strong>用Ne=1,000,000（错误）：</strong>
+位置1-100：   匹配参考牛#1
+位置101-200： 匹配参考牛#7  ← 错误切换！
+位置201-300： 匹配参考牛#3  ← 又切换！
+位置301-400： 匹配参考牛#12 ← 又切换！
+
+结果：频繁切换 → 使用错误的参考 → 高错误率
+
+<strong>用Ne=1,000（正确）：</strong>
+位置1-50000： 匹配参考牛#1（奶牛的祖母）
+位置50001-100000：可能切换到牛#2
+
+结果：保持匹配正确的亲缘个体 → 低错误率
+
+<strong>Pook的发现：</strong>
+单单调整ne从1,000,000到1,000：
+错误率从3.09%降到0.088%
+减少了97%的错误！
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>常见错误：</strong>使用默认ne值<br><br>
+            BEAGLE的默认ne=1,000,000是为人类设计的。对于家畜和作物：
+            <ul>
+                <li>育种群体很小（几百到几千个个体）</li>
+                <li>个体之间有亲缘关系（共享最近的祖先）</li>
+                <li>有长的IBD片段（几百万碱基对）</li>
+            </ul>
+            使用默认值会导致HMM过早切换，打断真实的IBD片段。
+        </div>
+    </div>
+
+    <div class="subsection" id="beagle-tuning">
+        <h3>2.4 参数调优方法</h3>
+        
+        <div class="concept-box">
+            <h4>系统化调优策略</h4>
+            <p>Pook发现：参数之间有交互作用，需要按顺序调优。</p>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">1</span>
+            <div style="margin-left: 70px;">
+                <h4>准备验证数据集</h4>
+                
+                <div class="algorithm-box">
+步骤 准备验证集:
+    
+    1. 选择一部分已知完整基因型的个体
+    
+    2. 随机遮盖10%的基因型
+       例如：有1000个SNP已知，随机遮盖100个
+    
+    3. 用BEAGLE填补这100个遮盖的SNP
+    
+    4. 比较填补值和真实值
+    
+    5. 计算错误率 = 错误数 / 总数
+                </div>
+
+                <div class="example-box">
+                    <h4>示例</h4>
+                    <pre>
+<strong>真实基因型：</strong>
+SNP1: AA, SNP2: AT, SNP3: TT, SNP4: AG, SNP5: GG, ...
+
+<strong>遮盖后：</strong>
+SNP1: AA, SNP2: ??, SNP3: TT, SNP4: ??, SNP5: GG, ...
+            ↑ 遮盖                ↑ 遮盖
+
+<strong>BEAGLE填补：</strong>
+SNP1: AA, SNP2: AT, SNP3: TT, SNP4: AA, SNP5: GG, ...
+                  ↑ 填补正确        ↑ 填补错误！
+
+<strong>计算：</strong>
+遮盖了2个位置
+正确填补：1个（SNP2）
+错误填补：1个（SNP4）
+错误率 = 1/2 = 50%（这个例子中）
+                    </pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">2</span>
+            <div style="margin-left: 70px;">
+                <h4>阶段1：调优ne（最关键）</h4>
+                
+                <div class="algorithm-box">
+算法 调优ne参数:
+    
+    测试值 = [100, 300, 500, 1000, 3000, 10000]
+    
+    对于 ne in 测试值:
+        错误率[ne] = 交叉验证(数据, ne)
+    
+    最佳ne = argmin(错误率)
+    
+    返回 最佳ne
+                </div>
+
+                <div class="example-box">
+                    <h4>Pook的玉米数据结果</h4>
+                    <table>
+                        <tr>
+                            <th>ne值</th>
+                            <th>错误率</th>
+                            <th>相对改进</th>
+                        </tr>
+                        <tr>
+                            <td>1,000,000（默认）</td>
+                            <td>3.09%</td>
+                            <td>基线</td>
+                        </tr>
+                        <tr>
+                            <td>10,000</td>
+                            <td>0.45%</td>
+                            <td>↓ 85%</td>
+                        </tr>
+                        <tr>
+                            <td>3,000</td>
+                            <td>0.15%</td>
+                            <td>↓ 95%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1,000 ✓</strong></td>
+                            <td><strong>0.088%</strong></td>
+                            <td><strong>↓ 97%</strong></td>
+                        </tr>
+                        <tr>
+                            <td>500</td>
+                            <td>0.095%</td>
+                            <td>↓ 97%</td>
+                        </tr>
+                        <tr>
+                            <td>100</td>
+                            <td>0.12%</td>
+                            <td>↓ 96%</td>
+                        </tr>
+                    </table>
+                    <p><strong>结论：</strong>ne=1,000是最优值</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">3</span>
+            <div style="margin-left: 70px;">
+                <h4>阶段2-4：调优其他参数</h4>
+                
+                <div class="visual-box">
+<strong>调优顺序（重要性递减）：</strong>
+
+1. ne（最重要）→ 97%的改进来自这里
+   ↓
+2. window, phase-states（中等重要）→ 额外1-2%改进
+   ↓
+3. phase-segment, err（微调）→ 额外0.5%改进
+   ↓
+4. iterations（通常不需要改）
+
+<strong>为什么这个顺序？</strong>
+- ne影响全局行为（转换频率）
+- window和phase-states影响局部结构（状态空间）
+- 其他参数只是微调
+                </div>
+
+                <div class="example-box">
+                    <h4>完整调优路径（Pook的结果）</h4>
+                    <table>
+                        <tr>
+                            <th>步骤</th>
+                            <th>参数</th>
+                            <th>值</th>
+                            <th>错误率</th>
+                            <th>改进</th>
+                        </tr>
+                        <tr>
+                            <td>0</td>
+                            <td>默认</td>
+                            <td>全部默认</td>
+                            <td>3.09%</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>ne</td>
+                            <td>1,000</td>
+                            <td>0.088%</td>
+                            <td>↓97.2%</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>+ buildwindow</td>
+                            <td>1.5</td>
+                            <td>0.044%</td>
+                            <td>↓49.8%</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>+ phase-states</td>
+                            <td>200</td>
+                            <td>0.040%</td>
+                            <td>↓9.5%</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>+ phase-segment</td>
+                            <td>20</td>
+                            <td>0.038%</td>
+                            <td>↓5.8%</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>+ window</td>
+                            <td>100</td>
+                            <td>0.036%</td>
+                            <td>↓3.7%</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>+ err</td>
+                            <td>0.00005</td>
+                            <td><strong>0.036%</strong></td>
+                            <td>↓1.1%</td>
+                        </tr>
+                    </table>
+                    <p><strong>总改进：从3.09%到0.036% = 减少98.85%的错误！</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="key-point">
+            BEAGLE调优的关键教训：
+            <ol>
+                <li><strong>ne参数是核心：</strong>占了97%的改进</li>
+                <li><strong>系统化测试：</strong>不能随便试，要按顺序</li>
+                <li><strong>验证至关重要：</strong>必须用遮盖法测试真实性能</li>
+                <li><strong>一次调一个：</strong>避免参数交互混淆</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<!-- =================================================================================== -->
+<!-- 第三部分：MoBPS -->
+<!-- =================================================================================== -->
+
+<div class="section" id="mobps">
+    <h2 class="section-title">第三部分：MoBPS模拟框架详解</h2>
+
+    <div class="subsection" id="mobps-design">
+        <h3>3.1 模块化设计思想</h3>
+        
+        <div class="concept-box">
+            <h4>为什么需要MoBPS？</h4>
+            <p>育种学家需要测试不同的育种策略：</p>
+            <ul>
+                <li>应该选多少个个体做父母？</li>
+                <li>应该用什么选择方法（截断选择、最优贡献等）？</li>
+                <li>应该允许近交到什么程度？</li>
+                <li>基因编辑应该编辑几个基因？</li>
+            </ul>
+            <p>在真实动物上试验成本太高、时间太长。解决方案：<strong>计算机模拟</strong>。</p>
+        </div>
+
+        <div class="explain-box">
+            <h4>MoBPS的设计哲学</h4>
+            <p><strong>核心思想：模块化</strong></p>
+            
+            <div class="visual-box">
+<strong>传统模拟器（不灵活）：</strong>
+┌────────────────────────────┐
+│  一个巨大的程序            │
+│  - 选择方法写死在代码里     │
+│  - 想改就得重写整个程序     │
+│  - 不同项目不能共用         │
+└────────────────────────────┘
+
+<strong>MoBPS（模块化）：</strong>
+┌───────┐   ┌───────┐   ┌───────┐
+│ 群体  │→  │ 选择  │→  │ 交配  │
+│ 模块  │   │ 模块  │   │ 模块  │
+└───────┘   └───────┘   └───────┘
+   ↕           ↕           ↕
+可替换      可替换      可替换
+
+想换选择方法？只换"选择模块"！
+想换交配设计？只换"交配模块"！
+            </div>
+        </div>
+
+        <div class="data-structure">
+<strong>MoBPS的五大模块：</strong>
+
+模块1：群体管理
+├── 个体存储
+├── 系谱追踪
+├── 表型记录
+└── 基因型查询
+
+模块2：基因组操作
+├── 减数分裂模拟
+├── 突变生成
+├── 重组模拟
+└── 单倍型重建
+
+模块3：选择方法
+├── 截断选择
+├── GBLUP
+├── 最优贡献（OGC）
+└── 自定义函数 ← 用户可以插入自己的代码！
+
+模块4：交配设计
+├── 随机交配
+├── 同型交配
+├── 最小血缘系数
+└── 自定义设计
+
+模块5：表型模拟
+├── 性状模拟
+├── 环境效应
+├── G×E互作
+└── 复杂性状
+        </data-structure>
+    </div>
+
+    <div class="subsection" id="mobps-storage">
+        <h3>3.2 基因组压缩存储</h3>
+        
+        <div class="concept-box">
+            <h4>存储难题</h4>
+            <p>模拟100代育种，每代1000个个体，每个50万个SNP：</p>
+            <ul>
+                <li>总个体数：100 × 1,000 = 100,000</li>
+                <li>如果每个个体存完整基因组：100,000 × 500,000 × 2单倍型 × 1字节 = <strong>100 GB！</strong></li>
+            </ul>
+            <p>普通电脑无法运行。</p>
+        </div>
+
+        <div class="explain-box">
+            <h4>MoBPS的聪明方法</h4>
+            <p><strong>核心思想：</strong>不存完整基因组，只存"怎么来的"</p>
+            
+            <div class="visual-box">
+<strong>传统方法（占用巨大）：</strong>
+对于每个个体，存储：
+单倍型1： 001100110011... (500,000个数字)
+单倍型2： 110011001100... (500,000个数字)
+
+<strong>MoBPS方法（压缩）：</strong>
+只存储：
+1. 创始者的完整基因组（20个个体 × 50万SNP）
+2. 每次减数分裂的重组点（每个个体约50个点）
+3. 每次发生的突变（每个个体约30个突变）
+
+需要时：从创始者开始，应用重组和突变，重建基因组
+            </div>
+        </div>
+
+        <div class="algorithm-box">
+算法 重建基因组(个体ID):
+    
+    如果 个体是创始者:
+        返回 存储的完整基因组
+    
+    # 递归：先重建父母的基因组
+    母亲基因组 = 重建基因组(个体.母亲ID)
+    父亲基因组 = 重建基因组(个体.父亲ID)
+    
+    # 应用母系减数分裂的重组
+    母系单倍型 = 应用重组(
+        母亲基因组,
+        个体.母系重组点
+    )
+    
+    # 应用父系减数分裂的重组
+    父系单倍型 = 应用重组(
+        父亲基因组,
+        个体.父系重组点
+    )
+    
+    # 应用突变
+    母系单倍型 = 应用突变(母系单倍型, 个体.母系突变)
+    父系单倍型 = 应用突变(父系单倍型, 个体.父系突变)
+    
+    返回 (母系单倍型, 父系单倍型)
+        </div>
+
+        <div class="example-box">
+            <h4>内存对比</h4>
+            
+            <table>
+                <tr>
+                    <th>方法</th>
+                    <th>存储内容</th>
+                    <th>内存占用</th>
+                </tr>
+                <tr>
+                    <td><strong>传统</strong></td>
+                    <td>100,000个完整基因组</td>
+                    <td>100 GB</td>
+                </tr>
+                <tr>
+                    <td><strong>MoBPS</strong></td>
+                    <td>20个创始者基因组<br>+ 100,000组重组点<br>+ 100,000组突变</td>
+                    <td>约2 GB</td>
+                </tr>
+            </table>
+            
+            <p><strong>压缩比：50倍！</strong></p>
+            
+            <p><strong>代价：</strong>需要时重建（计算时间），但可以用缓存优化。</p>
+        </div>
+    </div>
+
+    <div class="subsection" id="mobps-meiosis">
+        <h3>3.3 减数分裂模拟</h3>
+        
+        <div class="concept-box">
+            <h4>生物学背景</h4>
+            <p>减数分裂是生成配子（精子/卵子）的过程。关键事件：</p>
+            <ul>
+                <li><strong>重组（交换）：</strong>母系和父系染色体交换片段</li>
+                <li><strong>突变：</strong>随机发生的DNA改变</li>
+            </ul>
+        </div>
+
+        <div class="visual-box">
+<strong>减数分裂示意：</strong>
+
+父母个体有2条染色体（母系1条，父系1条）：
+母系染色体： 000000000000000
+父系染色体： 111111111111111
+
+<strong>减数分裂过程：</strong>
+1. 决定交换次数（泊松分布）
+   假设：2次交换
+
+2. 随机放置交换点
+   位置：5 和 10
+
+3. 从母系开始，交替取片段
+   配子： 00000 11111 00000
+          ↑     ↑     ↑
+        母系  父系  母系
+        (0-5) (5-10) (10-15)
+
+4. 添加随机突变
+   位置8：1 → 0（突变！）
+   最终配子： 00000 11011 00000
+        </div>
+
+        <div class="algorithm-box">
+算法 模拟减数分裂(父母个体, 遗传图谱):
+    
+    配子 = 初始化空配子()
+    
+    对于 每条染色体:
+        # 1. 模拟交换次数（泊松分布）
+        长度_摩根 = 染色体.长度_厘摩根 / 100
+        交换次数 = 泊松采样(λ = 长度_摩根)
+        
+        # 2. 随机放置交换点
+        交换位置 = 均匀采样(0, 染色体.长度, 交换次数)
+        交换位置.排序()
+        
+        # 3. 构建配子：交替取母系/父系片段
+        当前来源 = 随机选择(母系, 父系)
+        当前位置 = 0
+        
+        对于 交换点 in 交换位置:
+            片段 = 片段(当前位置, 交换点, 当前来源)
+            配子.添加片段(染色体, 片段)
+            
+            当前来源 = 切换(当前来源)  # 母系↔父系
+            当前位置 = 交换点
+        
+        # 添加最后一个片段
+        最后片段 = 片段(当前位置, 染色体.长度, 当前来源)
+        配子.添加片段(染色体, 最后片段)
+    
+    # 4. 模拟突变
+    突变率 = 1e-8  # 每碱基每代
+    总碱基数 = 基因组长度
+    期望突变数 = 总碱基数 × 突变率
+    实际突变数 = 泊松采样(λ = 期望突变数)
+    
+    对于 i = 1 到 实际突变数:
+        染色体 = 按长度比例随机选染色体()
+        位置 = 均匀采样(0, 染色体.长度)
+        单倍型 = 随机(母系, 父系)
+        新等位基因 = 随机(0, 1)
+        
+        配子.添加突变(染色体, 单倍型, 位置, 新等位基因)
+    
+    返回 配子
+        </div>
+
+        <div class="example-box">
+            <h4>完整数值示例</h4>
+            <pre>
+<strong>输入：</strong>
+染色体长度：150 cM = 1.5摩根
+父母单倍型（简化为100个SNP）：
+  母系： 0000000000 1111111111 0000000000 ... (100个)
+  父系： 1111111111 0000000000 1111111111 ... (100个)
+
+<strong>步骤1：交换次数</strong>
+从泊松(λ=1.5)采样 → 得到 2
+
+<strong>步骤2：交换位置</strong>
+从[0, 100]均匀采样2个数 → 得到 25, 75
+
+<strong>步骤3：构建配子</strong>
+随机起始：选母系
+位置0-25：   取母系 → 0000000000 1111111111 00000
+交换点25
+位置25-75：  取父系 → 11111 0000000000 1111111111 00000
+交换点75
+位置75-100： 取母系 → 11111 0000000000 1111111111
+
+<strong>配子单倍型：</strong>
+0000000000 1111111111 00000 11111 0000000000 1111111111 00000 11111 0000000000 1111111111
+
+<strong>步骤4：突变</strong>
+基因组3×10⁹碱基，突变率1e-8
+期望突变：30个
+从泊松(30)采样 → 得到 28个突变
+随机放置28个突变...
+
+<strong>最终配子：</strong>
+重组点：2个（位置25, 75）
+突变：28个（随机位置）
+            </pre>
+        </div>
+    </div>
+
+    <div class="subsection" id="mobps-selection">
+        <h3>3.4 选择算法</h3>
+        
+        <div class="concept-box">
+            <h4>育种中的选择</h4>
+            <p>从当前一代中，选择"最好的"个体作为下一代的父母。</p>
+            <p><strong>关键问题：</strong>什么是"最好"？</p>
+            <ul>
+                <li>育种值最高？</li>
+                <li>遗传多样性最大？</li>
+                <li>近交系数最低？</li>
+                <li>多个目标的平衡？</li>
+            </ul>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">1</span>
+            <div style="margin-left: 70px;">
+                <h4>截断选择（最简单）</h4>
+                
+                <div class="algorithm-box">
+算法 截断选择(群体, 选择数量, 性状):
+    
+    # 获取所有个体的育种值
+    育种值 = []
+    对于 个体 in 群体:
+        bv = 个体.育种值[性状]
+        育种值.添加((个体ID, bv))
+    
+    # 按育种值排序（降序）
+    育种值.排序(key=育种值, 降序=True)
+    
+    # 选择前N个
+    选中ID = 育种值[:选择数量]
+    
+    返回 选中ID
+                </div>
+
+                <div class="example-box">
+                    <h4>示例</h4>
+                    <pre>
+<strong>群体：</strong>100头奶牛，需要选20头作母牛
+
+<strong>育种值（产奶量）：</strong>
+奶牛1： 8500 kg
+奶牛2： 9200 kg ← 排名第3
+奶牛3： 8800 kg
+...
+奶牛50：9500 kg ← 排名第1
+...
+奶牛100：7200 kg
+
+<strong>截断选择：</strong>
+选择育种值最高的20头
+选中：奶牛50, 奶牛37, 奶牛2, ...（前20名）
+
+<strong>优点：</strong>简单，遗传进展快
+<strong>缺点：</strong>可能导致近交增加（如果前20名都是亲戚）
+                    </pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">2</span>
+            <div style="margin-left: 70px;">
+                <h4>基因组BLUP（GBLUP）</h4>
+                
+                <div class="explain-box">
+                    <h4>什么是GBLUP？</h4>
+                    <p>用基因组标记数据估计育种值。</p>
+                    <p><strong>比传统方法好：</strong>不需要等到个体有表型（比如产奶量），在幼年就能估计！</p>
+                </div>
+
+                <div class="math-box">
+                    <h4>GBLUP模型</h4>
+                    <div class="formula">
+                        y = Xβ + Zu + e
+                    </div>
+                    
+                    <p><strong>其中：</strong></p>
+                    <ul>
+                        <li>y = 表型向量（观察到的产奶量等）</li>
+                        <li>β = 固定效应（环境等）</li>
+                        <li>u = 随机遗传效应（育种值）~ N(0, Gσ²<sub>u</sub>)</li>
+                        <li>G = 基因组关系矩阵</li>
+                        <li>e = 残差 ~ N(0, Iσ²<sub>e</sub>)</li>
+                    </ul>
+                    
+                    <p><strong>基因组关系矩阵G：</strong></p>
+                    <div class="formula">
+                        G = MM' / (2 Σ p<sub>j</sub>(1 - p<sub>j</sub>))
+                    </div>
+                    <p>M = 中心化和标准化的标记矩阵</p>
+                </div>
+
+                <div class="algorithm-box">
+算法 GBLUP选择(群体, 性状, 遗传力):
+    
+    # 1. 构建标记矩阵M
+    n = 群体大小
+    m = 标记数
+    M = 矩阵(n, m)
+    
+    对于 i = 1 到 n:
+        基因型 = 群体[i].获取基因型()
+        对于 j = 1 到 m:
+            M[i,j] = 基因型[j]  # 0, 1, 或2
+    
+    # 2. 中心化和标准化M
+    对于 j = 1 到 m:
+        p_j = mean(M[:, j]) / 2  # 等位基因频率
+        对于 i = 1 到 n:
+            M[i,j] = (M[i,j] - 2×p_j) / sqrt(2×p_j×(1-p_j))
+    
+    # 3. 计算G矩阵
+    G = (M × M转置) / m
+    
+    # 4. 获取表型
+    y = 向量([个体.表型[性状] for 个体 in 群体])
+    
+    # 5. 求解混合模型方程
+    λ = (1 - 遗传力) / 遗传力
+    G逆 = G + 单位矩阵(n) × λ
+    u = 求解线性系统(G逆, y)  # u = 基因组估计育种值
+    
+    # 6. 选择u值最高的个体
+    排序索引 = argsort(u, 降序=True)
+    选中 = 排序索引[:选择数量]
+    
+    返回 选中
+                </div>
+
+                <div class="example-box">
+                    <h4>GBLUP的优势</h4>
+                    <pre>
+<strong>传统方法：</strong>
+小牛出生 → 等2年 → 开始产奶 → 记录产量 → 计算育种值 → 选择
+时间：2-3年才能选择
+
+<strong>GBLUP方法：</strong>
+小牛出生 → 采血样 → 基因分型 → 立即估计育种值 → 选择
+时间：几个月！
+
+<strong>加速育种：</strong>
+每年可以选择和繁殖，而不是每2-3年
+遗传进展速度：2-3倍提升
+                    </pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <span class="step-number">3</span>
+            <div style="margin-left: 70px;">
+                <h4>用户自定义选择（MoBPS的灵活性）</h4>
+                
+                <div class="concept-box">
+                    <h4>MoBPS的强大之处</h4>
+                    <p>研究者可以用自己的R代码编写任何选择方法！</p>
+                </div>
+
+                <div class="code-block">
+# 示例：多性状加权选择
+我的选择函数 <- function(群体, 权重) {
+    
+    # 获取多个性状的育种值
+    产奶量 <- get.bv(群体, trait = "milk")
+    繁殖力 <- get.bv(群体, trait = "fertility")  
+    健康   <- get.bv(群体, trait = "health")
+    
+    # 标准化
+    产奶量 <- scale(产奶量)
+    繁殖力 <- scale(繁殖力)
+    健康   <- scale(健康)
+    
+    # 计算综合指数
+    指数 <- 权重[1] * 产奶量 + 
+            权重[2] * 繁殖力 + 
+            权重[3] * 健康
+    
+    # 添加约束：排除高近交个体
+    近交系数 <- get.inbreeding(群体)
+    指数[近交系数 > 0.25] <- -Inf  # 排除
+    
+    # 选择指数最高的
+    选中 <- order(指数, decreasing=TRUE)[1:选择数量]
+    
+    return(选中)
+}
+
+# 在MoBPS中使用
+群体 <- breeding.diploid(
+    群体,
+    selection.f = 我的选择函数,
+    selection.params = list(权重 = c(0.5, 0.3, 0.2))
+)
+                </div>
+
+                <div class="key-point">
+                    这就是MoBPS的核心优势：<strong>完全的灵活性</strong>。研究者可以测试任何想法，不受软件限制。
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =================================================================================== -->
+<!-- 总结 -->
+<!-- =================================================================================== -->
+
+<div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 50px; margin-top: 50px; border-radius: 10px;">
+    <h2 style="margin-top: 0; font-size: 2.2em;">📊 三大算法总结对比</h2>
+    
+    <div style="margin: 30px 0; background: rgba(255,255,255,0.1); padding: 25px; border-radius: 8px;">
+        <h3 style="margin-top: 0;">HaploBlocker</h3>
+        <ul style="font-size: 1.05em; line-height: 2;">
+            <li><strong>核心问题：</strong>50万个SNP太多，计算慢</li>
+            <li><strong>解决方案：</strong>找到一起遗传的SNP群组（单倍型区块）</li>
+            <li><strong>关键创新：</strong>基于IBD而非LD，捕捉真实家系结构</li>
+            <li><strong>主要步骤：</strong>窗口聚类 → 合并优化 → 贪心延伸 → 迭代筛选</li>
+            <li><strong>最终效果：</strong>降维99.4%，保留94%信息</li>
+        </ul>
+    </div>
+    
+    <div style="margin: 30px 0; background: rgba(255,255,255,0.1); padding: 25px; border-radius: 8px;">
+        <h3 style="margin-top: 0;">BEAGLE优化</h3>
+        <ul style="font-size: 1.05em; line-height: 2;">
+            <li><strong>核心问题：</strong>基因型填补在家畜/作物上错误率太高</li>
+            <li><strong>解决方案：</strong>系统调整HMM参数，尤其是ne</li>
+            <li><strong>关键发现：</strong>ne参数控制状态转换频率，必须匹配群体结构</li>
+            <li><strong>调优策略：</strong>先调ne（最关键），再调聚类参数，最后微调</li>
+            <li><strong>最终效果：</strong>错误率从3.09%降到0.036%（减少98.85%）</li>
+        </ul>
+    </div>
+    
+    <div style="margin: 30px 0; background: rgba(255,255,255,0.1); padding: 25px; border-radius: 8px;">
+        <h3 style="margin-top: 0;">MoBPS</h3>
+        <ul style="font-size: 1.05em; line-height: 2;">
+            <li><strong>核心问题：</strong>模拟大规模长期育种程序内存不够</li>
+            <li><strong>解决方案：</strong>压缩存储（只存重组点和突变）+ 模块化设计</li>
+            <li><strong>关键创新：</strong>按需重建基因组，用户可插入自定义函数</li>
+            <li><strong>设计模式：</strong>5大模块独立，任意组合和替换</li>
+            <li><strong>最终效果：</strong>内存减少50倍，完全灵活可扩展</li>
+        </ul>
+    </div>
+    
+    <div style="margin-top: 40px; padding: 25px; background: rgba(255,255,255,0.15); border-radius: 8px; text-align: center;">
+        <p style="font-size: 1.3em; margin: 0; line-height: 1.8;">
+            <strong>三个算法的共同智慧：</strong><br>
+            在精度和效率之间找到最佳平衡点<br>
+            用聪明的数据结构和算法突破计算瓶颈<br>
+            让计算机为育种学家服务，而不是限制他们
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

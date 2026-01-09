@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 3: The Multiple HBD Classes Model</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .content {
+            padding: 40px;
+        }
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #e1e8ed;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        .formula-box {
+            background: #fff3e0;
+            border: 2px solid #ff9800;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #2196f3;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+        .comparison-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .comparison-table tr:hover {
+            background-color: #e3f2fd;
+        }
+        .algorithm-box {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            border: 2px solid #9c27b0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .model-diagram {
+            background: #f8f9fa;
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Section 3: The Multiple HBD Classes Model</h1>
+            <p>Understanding Hidden Markov Models for Homozygosity-by-Descent Analysis</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>3.1 Hidden Markov Model with Two Classes (HBD vs non-HBD)</h2>
+                <p>The basic Hidden Markov Model (HMM) describes the genome as a succession of HBD (Homozygosity-by-Descent) and non-HBD segments. At each genomic position, the model determines whether that position belongs to an HBD segment or a non-HBD segment.</p>
+                
+                <div class="highlight-box">
+                    <h4>Key Concept:</h4>
+                    <p>The two-class model assumes that any genomic position can be in one of two states:</p>
+                    <ul>
+                        <li><strong>HBD State:</strong> Position is homozygous due to inheritance from a common ancestor</li>
+                        <li><strong>non-HBD State:</strong> Position is homozygous by chance or heterozygous</li>
+                    </ul>
+                </div>
+
+                <h2>3.2 Extension to Multiple HBD Classes</h2>
+                <p>The multiple HBD classes model extends the basic two-class model by recognizing that HBD segments can originate from different time periods in the past. Each HBD class represents inbreeding from a specific range of generations ago.</p>
+
+                <div class="model-diagram">
+                    <h4>Model Structure</h4>
+                    <p><strong>K HBD Classes + 1 non-HBD Class</strong></p>
+                    <p>Each HBD class k has a rate parameter R<sub>k</sub> that determines the expected length of segments</p>
+                </div>
+
+                <h3>3.2.1 Rate Parameters (R<sub>k</sub>)</h3>
+                <p>Each HBD class k is characterized by a rate parameter R<sub>k</sub> that determines:</p>
+                <ul>
+                    <li>The expected length of HBD segments in that class</li>
+                    <li>The approximate number of generations back to the common ancestor</li>
+                    <li>The transition probabilities between states</li>
+                </ul>
+
+                <div class="formula-box">
+                    Expected segment length ≈ 100/R<sub>k</sub> cM<br>
+                    Approximate generations ≈ R<sub>k</sub>/2
+                </div>
+
+                <h3>3.2.2 Mixing Coefficients</h3>
+                <p>Each HBD class k has a mixing coefficient that represents the proportion of the genome expected to belong to that class. These coefficients reflect:</p>
+                <ul>
+                    <li>The demographic history of the population</li>
+                    <li>The intensity of inbreeding at different time periods</li>
+                    <li>Population bottlenecks and founder effects</li>
+                </ul>
+
+                <h2>3.3 Biological Interpretation of HBD Classes</h2>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Rate (R<sub>k</sub>)</th>
+                            <th>Expected Length</th>
+                            <th>Approximate Generations</th>
+                            <th>Biological Interpretation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2</td>
+                            <td>50 cM</td>
+                            <td>1 generation</td>
+                            <td>Selfing, parent-offspring mating</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>10 cM</td>
+                            <td>5 generations</td>
+                            <td>Close relatives (cousins)</td>
+                        </tr>
+                        <tr>
+                            <td>50</td>
+                            <td>2 cM</td>
+                            <td>25 generations</td>
+                            <td>Population bottleneck effects</td>
+                        </tr>
+                        <tr>
+                            <td>100</td>
+                            <td>1 cM</td>
+                            <td>50 generations</td>
+                            <td>Ancient population structure</td>
+                        </tr>
+                        <tr>
+                            <td>500</td>
+                            <td>0.2 cM</td>
+                            <td>250 generations</td>
+                            <td>Very ancient inbreeding</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>3.4 Model Advantages</h2>
+                
+                <div class="algorithm-box">
+                    <h4>Why Use Multiple HBD Classes?</h4>
+                    <ol>
+                        <li><strong>Historical Resolution:</strong> Distinguishes between recent and ancient inbreeding events</li>
+                        <li><strong>Demographic Inference:</strong> Provides insights into population history and bottlenecks</li>
+                        <li><strong>Improved Accuracy:</strong> Better fits complex patterns of homozygosity</li>
+                        <li><strong>Segment Classification:</strong> Identifies the likely origin time of each HBD segment</li>
+                    </ol>
+                </div>
+
+                <h3>3.4.1 Transition Probabilities</h3>
+                <p>The model uses transition probabilities between states that depend on:</p>
+                <ul>
+                    <li>Genetic distance between adjacent markers</li>
+                    <li>Rate parameters of each HBD class</li>
+                    <li>Mixing coefficients of each class</li>
+                </ul>
+
+                <h3>3.4.2 Emission Probabilities</h3>
+                <p>For each genomic position, the model calculates the probability of observing the genotype data given each possible state (HBD class or non-HBD). These probabilities account for:</p>
+                <ul>
+                    <li>Allele frequencies in the population</li>
+                    <li>Genotyping or sequencing errors</li>
+                    <li>Data quality and uncertainty</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h4>Model Selection Considerations:</h4>
+                    <p>The number of HBD classes (K) should be chosen based on:</p>
+                    <ul>
+                        <li>The complexity of the population's demographic history</li>
+                        <li>The density of genetic markers available</li>
+                        <li>The trade-off between model complexity and interpretability</li>
+                        <li>Computational resources and analysis goals</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

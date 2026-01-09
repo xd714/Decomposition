@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 10: Advanced Features and Applications</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .content {
+            padding: 40px;
+        }
+        .section h2 {
+            color: #ff6b6b;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #e1e8ed;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            color: #4ecdc4;
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ffe0e0 0%, #e0f7fa 100%);
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        .code-snippet {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            border-left: 5px solid #ff6b6b;
+        }
+        .feature-card {
+            background: linear-gradient(135deg, #fff9c4 0%, #f0f4c3 100%);
+            border: 2px solid #ffeb3b;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .feature-card h4 {
+            color: #ff8f00;
+            margin-top: 0;
+            border-bottom: 2px solid #ffcc02;
+            padding-bottom: 10px;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .comparison-table th {
+            background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+        .comparison-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #2196f3;
+        }
+        .application-box {
+            background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 5px solid #4caf50;
+        }
+        .application-box h4 {
+            color: #2e7d32;
+            margin-top: 0;
+        }
+        .warning-box {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border: 2px solid #f44336;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Section 10: Advanced Features and Applications</h1>
+            <p>Specialized Analyses and Extended Functionality</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>10.1 Identity-by-Descent (IBD) Analysis</h2>
+                <p>For phased genetic data, RZooRoH can perform Identity-by-Descent analysis to identify genomic regions shared between specific pairs of haplotypes.</p>
+
+                <div class="feature-card">
+                    <h4>IBD vs HBD Analysis</h4>
+                    <ul>
+                        <li><strong>HBD (Homozygosity-by-Descent):</strong> Regions where both haplotypes in an individual are identical</li>
+                        <li><strong>IBD (Identity-by-Descent):</strong> Regions where haplotypes from different individuals (or different haplotypes from the same individual) are identical</li>
+                        <li><strong>Requirements:</strong> Phased genetic data (VCF or HAPS format)</li>
+                        <li><strong>Applications:</strong> Relationship inference, population structure, admixture mapping</li>
+                    </ul>
+                </div>
+
+                <h3>10.1.1 Setting Up IBD Analysis</h3>
+               <div class="code-snippet"><pre><code> 
+phased_file <- system.file("exdata","TAF_phased_ex.vcf", package="RZooRoH")
+phased_data <- zoodata(phased_file, zformat="vcf")
+
+# Define model for IBD analysis (typically simpler models)
+ibd_model <- zoomodel(K=2, base_rate=10)  # Two HBD classes
+
+# Define haplotype pairs for comparison
+# Format: [individual1, haplotype1, individual2, haplotype2]
+IBD_pairs <- matrix(c(
+  1, 1, 2, 1,    # Individual 1 hap 1 vs Individual 2 hap 1
+  1, 2, 2, 1,    # Individual 1 hap 2 vs Individual 2 hap 1
+  1, 1, 1, 2,    # Individual 1 hap 1 vs Individual 1 hap 2 (HBD)
+  2, 1, 3, 2     # Individual 2 hap 1 vs Individual 3 hap 2
+), nrow = 4, byrow = TRUE)
+
+# Run IBD analysis
+ibd_results <- zoorun(ibd_model, phased_data, 
+                     ibd = TRUE, 
+                     ibdpairs = IBD_pairs)
+</code></pre>
+# Prepare phased data</div>
+
+                <h3>10.1.2 Haploid IBD Analysis</h3>
+               <div class="code-snippet"><pre><code>
+# For haploid organisms (each individual has one haplotype)
+haploid_file <- system.file("exdata","Ref22_EX.haps", package="RZooRoH")
+haploid_data <- zoodata(haploid_file, zformat="haps", haploid=TRUE)
+
+# Define pairs of haploid individuals
+haploid_pairs <- matrix(c(
+  1, 21,    # Individual 1 vs Individual 21
+  3, 5,     # Individual 3 vs Individual 5
+  7, 10,    # Individual 7 vs Individual 10
+  22, 15    # Individual 22 vs Individual 15
+), nrow = 4, byrow = TRUE)
+
+# Run haploid IBD analysis
+haploid_ibd <- zoorun(ibd_model, haploid_data,
+                     ibd = TRUE,
+                     ibdpairs = haploid_pairs,
+                     haploid = TRUE)
+ </code></pre></div>
+
+                <h2>10.2 Accessor Functions for Detailed Analysis</h2>
+
+                <h3>10.2.1 Kinship Coefficient Estimation</h3>
+                <div class="feature-card">
+                    <h4>The `kinship` Function</h4>
+                    <p>Estimates kinship coefficients between individuals based on HBD segment sharing patterns.</p>
+                   <div class="code-snippet"><pre><code> 
+# Estimate kinship coefficients from HBD results
+# Requires results with localhbd=TRUE
+detailed_results <- zoorun(model, data, localhbd=TRUE)
+
+# Calculate kinship matrix
+kinship_matrix <- kinship(detailed_results)
+
+# Access kinship between specific individuals
+kinship_ind1_ind2 <- kinship_matrix[1, 2]
+print(paste("Kinship between ind 1 and 2:", round(kinship_ind1_ind2, 4)))
+
+# Create kinship heatmap
+library(pheatmap)
+pheatmap(kinship_matrix, 
+         main = "Kinship Coefficient Matrix",
+         color = colorRampPalette(c("white", "red"))(100))
+</code></pre></div>
+                </div>
+
+                <h3>10.2.2 Local HBD Probability Extraction</h3>
+               <div class="code-snippet"><pre><code> 
+# Extract local HBD probabilities for specific regions
+# Function: predhbd (similar to probhbd)
+
+# Define region of interest
+chromosome <- 1
+start_pos <- 1000000
+end_pos <- 5000000
+
+# Extract HBD probabilities for the region
+region_probs <- predhbd(detailed_results, 
+                       zooin = data,
+                       chrom = chromosome, 
+                       num = 1,  # Individual number
+                       startPos = start_pos, 
+                       endPos = end_pos)
+
+# Plot regional HBD probabilities
+plot(region_probs$position, region_probs$HBD_prob, 
+     type = "l", 
+     xlab = "Position (bp)", 
+     ylab = "HBD Probability",
+     main = paste("HBD Probability - Chr", chromosome))
+</code></pre></div>
+
+                <h2>10.3 Model Comparison and Selection</h2>
+
+                <h3>10.3.1 Likelihood-Based Model Comparison</h3>
+                <div class="application-box">
+                    <h4>Comparing Different Models</h4>
+                   <div class="code-snippet"><pre><code> 
+# Compare models with different numbers of classes
+models_to_compare <- list(
+  K3 = zoomodel(K=3),
+  K5 = zoomodel(K=5),
+  K8 = zoomodel(K=8),
+  K10 = zoomodel(K=10),
+  K15 = zoomodel(K=15)
+)
+
+# Run analysis for each model
+results_comparison <- list()
+for(i in 1:length(models_to_compare)) {
+  model_name <- names(models_to_compare)[i]
+  cat("Running model:", model_name, "\n")
+  
+  results_comparison[[model_name]] <- zoorun(models_to_compare[[i]], 
+                                           data, 
+                                           ids = c(1))  # Test on one individual
+}
+
+# Compare log-likelihoods
+loglik_comparison <- sapply(results_comparison, function(x) x@loglik)
+print("Log-likelihood comparison:")
+print(loglik_comparison)
+
+# Calculate AIC for model selection
+n_params <- c(3, 5, 8, 10, 15)  # Number of HBD classes (approximate)
+aic_values <- -2 * loglik_comparison + 2 * n_params
+names(aic_values) <- names(loglik_comparison)
+print("AIC comparison (lower is better):")
+print(aic_values)
+
+# Best model
+best_model <- names(aic_values)[which.min(aic_values)]
+print(paste("Best model by AIC:", best_model))
+</code></pre></div>
+                </div>
+
+                <h3>10.3.2 Cross-Validation Approach</h3>
+               <div class="code-snippet"><pre><code> 
+# Cross-validation for model selection
+# Split data by chromosomes for validation
+
+perform_cv_analysis <- function(model, data, fold_chromosomes) {
+  # Training data (exclude validation chromosomes)
+  train_markers <- !data@chr %in% fold_chromosomes
+  # Note: This requires custom data subsetting - simplified example
+  
+  # Validation approach: compare predictive performance
+  # This is a conceptual framework - actual implementation may vary
+  
+  cv_results <- list(
+    model = model,
+    training_loglik = NA,  # Would calculate from training data
+    validation_loglik = NA  # Would calculate predictive likelihood
+  )
+  
+  return(cv_results)
+}
+
+# Example CV setup (conceptual)
+cv_folds <- list(
+  fold1 = c(1, 5, 10),      # Chromosomes for validation
+  fold2 = c(2, 7, 12), 
+  fold3 = c(3, 8, 15),
+  fold4 = c(4, 9, 18)
+)
+</code></pre></div>
+
+                <h2>10.4 Population Genomics Applications</h2>
+
+                <h3>10.4.1 Demographic History Inference</h3>
+                <div class="application-box">
+                    <h4>Inferring Population Bottlenecks</h4>
+                   <div class="code-snippet"><pre><code> 
+# Analyze demographic events from HBD patterns
+analyze_demography <- function(results) {
+  realized <- results@realized
+  
+  # Calculate mean proportion in each class
+  class_means <- colMeans(realized[, 1:(ncol(realized)-1)])
+  
+  # Identify potential bottleneck signals
+  # High proportions in middle classes suggest bottlenecks
+  bottleneck_classes <- which(class_means > 0.05)  # Threshold
+  
+  if(length(bottleneck_classes) > 0) {
+    # Estimate timing of bottlenecks
+    class_rates <- c(2, 4, 8, 16, 32, 64, 128, 256, 512, 1024)
+    bottleneck_times <- class_rates[bottleneck_classes] / 2  # Approximate generations
+    
+    demographic_summary <- data.frame(
+      HBD_Class = bottleneck_classes,
+      Rate = class_rates[bottleneck_classes],
+      Approximate_Generations = bottleneck_times,
+      Mean_Proportion = class_means[bottleneck_classes]
+    )
+  } else {
+    demographic_summary <- data.frame(
+      Message = "No clear bottleneck signal detected"
+    )
+  }
+  
+  return(demographic_summary)
+}
+
+# Apply to results
+demo_analysis <- analyze_demography(results)
+print("Demographic analysis:")
+print(demo_analysis)
+</code></pre></div>
+                </div>
+
+                <h3>10.4.2 Population Structure Analysis</h3>
+               <div class="code-snippet"><pre><code> 
+# Compare HBD patterns between populations to infer structure
+compare_populations <- function(pop1_results, pop2_results, pop3_results = NULL) {
+  
+  # Extract realized inbreeding
+  pop1_realized <- colMeans(pop1_results@realized[, 1:10])
+  pop2_realized <- colMeans(pop2_results@realized[, 1:10])
+  
+  # Create comparison matrix
+  if(!is.null(pop3_results)) {
+    pop3_realized <- colMeans(pop3_results@realized[, 1:10])
+    comparison <- rbind(
+      Population1 = pop1_realized,
+      Population2 = pop2_realized,
+      Population3 = pop3_realized
+    )
+  } else {
+    comparison <- rbind(
+      Population1 = pop1_realized,
+      Population2 = pop2_realized
+    )
+  }
+  
+  # Calculate population distances
+  pop_distances <- dist(comparison)
+  
+  # Perform hierarchical clustering
+  pop_clustering <- hclust(pop_distances)
+  
+  return(list(
+    comparison_matrix = comparison,
+    distances = pop_distances,
+    clustering = pop_clustering
+  ))
+}
+
+# Example usage (requires multiple population results)
+# pop_structure <- compare_populations(soay_results, wiltshire_results, rasa_results)
+# plot(pop_structure$clustering, main = "Population Clustering Based on HBD Patterns")
+</code></pre></div>
+
+                <h2>10.5 Medical and Conservation Genetics Applications</h2>
+
+                <h3>10.5.1 Consanguinity Detection</h3>
+                <div class="application-box">
+                    <h4>Medical Genetics Applications</h4>
+                   <div class="code-snippet"><pre><code> 
+# Detect recent consanguinity (medical applications)
+detect_consanguinity <- function(results, threshold = 

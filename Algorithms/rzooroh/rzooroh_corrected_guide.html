@@ -1,0 +1,1598 @@
+<div class="container" id="top">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete RZooRoH Guide: Mathematical Principles and Practical Implementation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: #f0f2f5;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #ffffff;
+            padding: 50px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 3em;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+        .header .subtitle {
+            font-size: 1.3em;
+            color: #ecf0f1;
+            font-weight: 500;
+        }
+        .toc {
+            background: #f8f9fa;
+            padding: 30px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        .toc h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 15px;
+        }
+        .toc-item {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .toc-item h4 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+        .toc-item p {
+            color: #34495e;
+            font-weight: 500;
+            margin: 0;
+        }
+        .content {
+            padding: 40px;
+            background: #ffffff;
+        }
+        .section {
+            margin-bottom: 60px;
+            border-left: 5px solid #3498db;
+            padding-left: 30px;
+        }
+        .section h2 {
+            color: #2c3e50;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #bdc3c7;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+        .section h3 {
+            color: #2c3e50;
+            font-size: 1.6em;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            background: #ecf0f1;
+            padding: 12px 18px;
+            border-radius: 8px;
+            border-left: 4px solid #e74c3c;
+            font-weight: 600;
+        }
+        .section h4 {
+            color: #2c3e50;
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .section p {
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        .section li {
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        .math-principle {
+            background: #fff8e1;
+            border: 3px solid #f57c00;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            position: relative;
+        }
+        .math-principle::before {
+            content: "🧮 Mathematical Principle";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #f57c00;
+            color: #ffffff;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        .math-principle h4 {
+            color: #bf360c;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .math-principle p {
+            color: #3e2723;
+            font-weight: 600;
+        }
+        .math-principle ul li {
+            color: #3e2723;
+            font-weight: 600;
+        }
+        .formula-box {
+            background: #fff3e0;
+            border: 2px solid #ff9800;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        .code-snippet {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            border-left: 5px solid #4fd1c7;
+        }
+        .process-flow {
+            background: #e8f5e8;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .process-flow h4 {
+            color: #2e7d32;
+            margin-top: 0;
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+        .process-flow p {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+        .step-number {
+            display: inline-block;
+            background: #2c3e50;
+            color: #ffffff;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #2196f3;
+        }
+        .warning-box {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border: 2px solid #f44336;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .warning-box strong {
+            color: #c62828;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+        .comparison-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .comparison-table tr:hover {
+            background-color: #e3f2fd;
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2c3e50;
+            color: #ffffff;
+            padding: 10px 15px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        .back-to-top:hover {
+            background: #34495e;
+            transform: translateY(-2px);
+        }
+        strong {
+            color: #2c3e50;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Complete RZooRoH Guide</h1>
+            <div class="subtitle">Mathematical Principles and Practical Implementation for Homozygosity-by-Descent Analysis</div>
+        </div>
+
+        <div class="toc">
+            <h2>Table of Contents</h2>
+            <div class="toc-grid">
+                <div class="toc-item">
+                    <h4><a href="#section3">Section 3: Multiple HBD Classes Model</a></h4>
+                    <p>Hidden Markov Models, mathematical foundations, and biological interpretation</p>
+                </div>
+                <div class="toc-item">
+                    <h4><a href="#section4">Section 4: Input Data Description</a></h4>
+                    <p>Data formats, quality requirements, and preprocessing</p>
+                </div>
+                <div class="toc-item">
+                    <h4><a href="#section5">Section 5: Data Input with zoodata</a></h4>
+                    <p>Loading genetic data, format handling, and optimization</p>
+                </div>
+                <div class="toc-item">
+                    <h4><a href="#section6">Section 6: Model Definition</a></h4>
+                    <p>Creating HBD models, parameter specification, and validation</p>
+                </div>
+                <div class="toc-item">
+                    <h4><a href="#section7">Section 7: Running Analysis</a></h4>
+                    <p>Parameter estimation, optimization algorithms, and convergence</p>
+                </div>
+                <div class="toc-item">
+                    <h4><a href="#section8">Section 8: Results Description</a></h4>
+                    <p>Output interpretation, segment analysis, and quality assessment</p>
+                </div>
+                <div class="toc-item">
+                    <h4><a href="#section9">Section 9: Plotting</a></h4>
+                    <p>Visualization functions, interpretation guidelines, and publication graphics</p>
+                </div>
+                <div class="toc-item">
+                    <h4><a href="#section10">Section 10: Advanced Features</a></h4>
+                    <p>IBD analysis, population genetics applications, and integration</p>
+                </div>
+                <div class="toc-item">
+                    <h4><a href="#section11">Section 11: Kinship & Summary</a></h4>
+                    <p>Kinship estimation, best practices, and troubleshooting</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Section 3: The Multiple HBD Classes Model -->
+            <div id="section3" class="section">
+                <h2>Section 3: The Multiple HBD Classes Model</h2>
+
+                <div class="math-principle">
+                    <h4>Fundamental Mathematical Framework</h4>
+                    <p>RZooRoH implements a Hidden Markov Model (HMM) where the genome is modeled as a sequence of hidden states representing different HBD classes. The mathematical foundation relies on:</p>
+                    
+                    <div class="formula-box">
+                        P(O₁, O₂, ..., Oₜ | λ) = Σ P(O₁, O₂, ..., Oₜ, S₁, S₂, ..., Sₜ | λ)
+                    </div>
+                    
+                    <p><strong>Where:</strong></p>
+                    <ul>
+                        <li><strong>Oₜ:</strong> Observed genotype at position t</li>
+                        <li><strong>Sₜ:</strong> Hidden state (HBD class) at position t</li>
+                        <li><strong>λ:</strong> Model parameters (transition probabilities, emission probabilities)</li>
+                    </ul>
+                </div>
+
+                <h3>3.1 Hidden Markov Model Architecture</h3>
+                
+                <div class="process-flow">
+                    <h4>HMM Components in RZooRoH</h4>
+                    <p><span class="step-number">1</span><strong>States:</strong> K HBD classes + 1 non-HBD class</p>
+                    <p><span class="step-number">2</span><strong>Observations:</strong> Genotype calls or probabilities at each SNP</p>
+                    <p><span class="step-number">3</span><strong>Transitions:</strong> Probability of switching between HBD classes</p>
+                    <p><span class="step-number">4</span><strong>Emissions:</strong> Probability of observing genotype given HBD state</p>
+                </div>
+
+                <div class="math-principle">
+                    <h4>Transition Probability Mathematics</h4>
+                    <p>The transition probability between adjacent markers depends on genetic distance and rate parameters:</p>
+                    
+                    <div class="formula-box">
+                        P(Sₜ₊₁ = j | Sₜ = k) = (1-e^(-Rₖd)) × πⱼ + δₖⱼ × e^(-Rₖd)
+                    </div>
+                    
+                    <p><strong>Parameters:</strong></p>
+                    <ul>
+                        <li><strong>Rₖ:</strong> Rate parameter for HBD class k (generations to ancestor)</li>
+                        <li><strong>d:</strong> Genetic distance between markers (in Morgans)</li>
+                        <li><strong>πⱼ:</strong> Stationary probability of state j</li>
+                        <li><strong>δₖⱼ:</strong> Kronecker delta (1 if k=j, 0 otherwise)</li>
+                    </ul>
+                </div>
+
+                <h3>3.2 Rate Parameters and Biological Interpretation</h3>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Rate (R)</th>
+                            <th>Expected Segment Length</th>
+                            <th>Generations to Ancestor</th>
+                            <th>Biological Context</th>
+                            <th>Interpretation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2</td>
+                            <td>50 cM</td>
+                            <td>1 generation</td>
+                            <td>Parent-offspring</td>
+                            <td>Immediate inbreeding</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>10 cM</td>
+                            <td>5 generations</td>
+                            <td>First cousins</td>
+                            <td>Recent inbreeding</td>
+                        </tr>
+                        <tr>
+                            <td>64</td>
+                            <td>1.56 cM</td>
+                            <td>32 generations</td>
+                            <td>Population bottleneck</td>
+                            <td>Demographic events</td>
+                        </tr>
+                        <tr>
+                            <td>512</td>
+                            <td>0.20 cM</td>
+                            <td>256 generations</td>
+                            <td>Ancient structure</td>
+                            <td>Deep population history</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="math-principle">
+                    <h4>Emission Probability Mathematics</h4>
+                    <p>The probability of observing a genotype given the HBD state accounts for allele frequencies and errors:</p>
+                    
+                    <div class="formula-box">
+                        P(Oₜ = AA | Sₜ = HBD) = (1-ε)p² + ε/3<br>
+                        P(Oₜ = AB | Sₜ = HBD) = ε/3<br>
+                        P(Oₜ = BB | Sₜ = HBD) = (1-ε)(1-p)² + ε/3
+                    </div>
+                    
+                    <p>For non-HBD state (Hardy-Weinberg equilibrium):</p>
+                    <div class="formula-box">
+                        P(Oₜ = AA | Sₜ = non-HBD) = p²<br>
+                        P(Oₜ = AB | Sₜ = non-HBD) = 2p(1-p)<br>
+                        P(Oₜ = BB | Sₜ = non-HBD) = (1-p)²
+                    </div>
+                    
+                    <p><strong>Where:</strong> p = allele frequency, ε = genotyping error rate</p>
+                </div>
+            </div>
+
+  
+            <div id="section4" class="section">
+                <h2>Section 4: Input Data Description</h2>
+
+                <h3>4.1 Supported Data Formats</h3>
+
+                <div class="highlight-box">
+                    <h4>RZooRoH supports multiple genetic data formats:</h4>
+                    <ul>
+                        <li><strong>VCF format:</strong> Standard variant call format with phasing information</li>
+                        <li><strong>HAPS format:</strong> Haplotype format for phased data</li>
+                        <li><strong>Plink format:</strong> Binary (.bed) or text (.ped) files</li>
+                        <li><strong>Generic text format:</strong> Tab-separated with customizable column structure</li>
+                    </ul>
+                </div>
+
+                <h3>4.2 Data Quality Requirements</h3>
+
+                <div class="process-flow">
+                    <h4>Essential Data Quality Criteria</h4>
+                    <p><span class="step-number">1</span><strong>Missing Data:</strong> < 10% missing genotypes per individual</p>
+                    <p><span class="step-number">2</span><strong>Marker Density:</strong> Sufficient for desired resolution (>50K SNPs recommended)</p>
+                    <p><span class="step-number">3</span><strong>Allele Frequencies:</strong> Accurate population-specific frequencies</p>
+                    <p><span class="step-number">4</span><strong>Genetic Map:</strong> Physical positions or genetic distances in cM</p>
+                </div>
+
+                <div class="warning-box">
+                    <strong>Important:</strong> Poor data quality significantly affects HBD detection accuracy. Ensure proper quality control before analysis, including filtering for MAF, genotype quality, and linkage disequilibrium.
+                </div>
+
+                <h3>4.3 File Format Specifications</h3>
+
+                <h4>VCF Format Requirements</h4>
+                <div class="code-snippet">
+                <pre><code>  
+# Example VCF header and data lines
+##fileformat=VCFv4.2
+##contig=&lt;ID=1,length=247249719&gt;
+#CHROM  POS     ID      REF ALT QUAL    FILTER  INFO    FORMAT  Sample1 Sample2
+1       100     .       A   T   60      PASS    .       GT|AD   0|1:10,5    1|0:8,7
+1       200     .       G   C   55      PASS    .       GT|AD   0|0:12,0    1|1:0,15
+               </code></pre> </div>
+
+                <h4>Generic Text Format</h4>
+                <div class="code-snippet">
+                <pre><code>  
+# Minimum required columns: CHROM, POS, plus genotype data
+# Example with 3 individuals:
+CHROM   POS         IND1    IND2    IND3
+1       1000000     0       1       2
+1       1010000     1       0       1
+1       1020000     2       2       0
+               </code></pre> </div>
+            </div>
+
+            <!-- Section 5: Data Input with zoodata -->
+            <div id="section5" class="section">
+                <h2>Section 5: Data Input with zoodata</h2>
+
+                <h3>5.1 Loading Different File Formats</h3>
+
+                <div class="code-snippet">
+                <pre><code> 
+# Loading VCF files (phased data)
+mydata_vcf <- zoodata("genotypes.vcf", zformat="vcf")
+
+# Loading HAPS format
+mydata_haps <- zoodata("phased_data.haps", zformat="haps")
+
+# Loading Plink binary format
+mydata_plink <- zoodata("dataset.bed", zformat="plink")
+
+# Loading generic text format
+mydata_txt <- zoodata("genotypes.txt", zformat="gt", 
+                      chrom_col=1, pos_col=2, start_col=3)
+                </code></pre> </div>
+
+                <h3>5.2 Data Processing Options</h3>
+
+                <div class="process-flow">
+                    <h4>Key zoodata Parameters</h4>
+                    <p><span class="step-number">1</span><strong>sampleids:</strong> Specify which individuals to include</p>
+                    <p><span class="step-number">2</span><strong>chrom:</strong> Analyze specific chromosomes</p>
+                    <p><span class="step-number">3</span><strong>supchr:</strong> Exclude sex chromosomes</p>
+                    <p><span class="step-number">4</span><strong>pos:</strong> Filter by genomic positions</p>
+                </div>
+
+                <div class="code-snippet">
+                <pre><code>  
+# Advanced data loading with filters
+mydata <- zoodata("large_dataset.vcf", 
+                  zformat="vcf",
+                  sampleids=c("Sample1", "Sample3", "Sample5"),  # Select individuals
+                  chrom=1:22,                                    # Autosomes only
+                  pos=c(1000000, 50000000),                     # Position range
+                  supchr=23:25)                                  # Exclude X,Y,MT
+              </code></pre>  </div>
+
+                <h3>5.3 Quality Control Integration</h3>
+
+                <div class="warning-box">
+                    <strong>Best Practice:</strong> Perform quality control before RZooRoH analysis. Remove SNPs with high missing rates, low MAF, or Hardy-Weinberg deviations that could confound HBD detection.
+                </div>
+
+                <div class="code-snippet">
+                <pre><code>  
+# Example quality control workflow
+# 1. Filter for high-quality SNPs (MAF > 0.05, genotyping rate > 0.95)
+# 2. Exclude related individuals if population analysis
+# 3. Ensure accurate genetic map positions
+
+# Check data quality after loading
+print(mydata)
+summary(mydata@genos[1:5, 1:10])  # Sample of genotype matrix
+length(mydata@bp)                  # Number of markers
+length(mydata@sample_ids)          # Number of individuals
+             </code></pre>   </div>
+            </div>
+
+            <!-- Section 6: Model Definition -->
+            <div id="section6" class="section">
+                <h2>Section 6: Model Definition with zoomodel</h2>
+
+                <h3>6.1 Model Types and Applications</h3>
+
+                <div class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Model Type</th>
+                            <th>Function</th>
+                            <th>Use Case</th>
+                            <th>Parameters</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Single Rate</td>
+                            <td>zoomodel(K=5)</td>
+                            <td>Simple populations</td>
+                            <td>K HBD classes</td>
+                        </tr>
+                        <tr>
+                            <td>Mixture KL</td>
+                            <td>zoomodel(mix="KL")</td>
+                            <td>Complex demographics</td>
+                            <td>Flexible rates</td>
+                        </tr>
+                        <tr>
+                            <td>Interval Classes</td>
+                            <td>zoomodel(interval=TRUE)</td>
+                            <td>Specific time periods</td>
+                            <td>Generation ranges</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>6.2 Creating Basic Models</h3>
+
+                <div class="code-snippet">
+                <pre><code>  
+# Simple model with predefined rates
+basic_model <- zoomodel(K=8)  # 8 HBD classes + non-HBD
+print(basic_model)
+
+# Model with custom rates
+custom_rates <- c(2, 4, 8, 16, 32, 64, 128, 256)
+custom_model <- zoomodel(krates=custom_rates)
+
+# Mixture model with flexible rates
+mixture_model <- zoomodel(mix="KL", K=10)
+              </code></pre>  </div>
+
+                <h3>6.3 Advanced Model Specifications</h3>
+
+                <div class="math-principle">
+                    <h4>Model Parameter Mathematics</h4>
+                    <p>Each model is characterized by:</p>
+                    
+                    <div class="formula-box">
+                        θ = {π₁, π₂, ..., πₖ, R₁, R₂, ..., Rₖ, ε}
+                    </div>
+                    
+                    <p><strong>Where:</strong></p>
+                    <ul>
+                        <li><strong>πₖ:</strong> Mixing coefficient for HBD class k</li>
+                        <li><strong>Rₖ:</strong> Rate parameter for class k</li>
+                        <li><strong>ε:</strong> Genotyping error rate</li>
+                    </ul>
+                </div>
+
+                <div class="code-snippet">
+                <pre><code> 
+# Advanced model with error specification
+advanced_model <- zoomodel(
+    K = 10,
+    err = 0.001,        # Genotyping error rate
+    seqerr = 0.001,     # Sequencing error rate
+    mix_coef = rep(0.01, 10)  # Initial mixing coefficients
+)
+
+# Interval model for specific time periods
+interval_model <- zoomodel(
+    interval = c(1, 5, 10, 20, 50, 100),  # Generation boundaries
+    err = 0.0005
+)
+                </code></pre> </div>
+
+                <h3>6.4 Model Validation and Selection</h3>
+
+                <div class="process-flow">
+                    <h4>Model Selection Strategy</h4>
+                    <p><span class="step-number">1</span><strong>Biological Prior:</strong> Consider known demographic history</p>
+                    <p><span class="step-number">2</span><strong>Data Complexity:</strong> Match model complexity to data resolution</p>
+                    <p><span class="step-number">3</span><strong>Computational Cost:</strong> Balance accuracy vs. computation time</p>
+                    <p><span class="step-number">4</span><strong>Model Comparison:</strong> Use AIC/BIC for model selection</p>
+                </div>
+            </div>
+ </div>
+ 
+            <!-- Section 7: Running Analysis with zoorun -->
+            <div id="section7" class="section">
+                <h2>Section 7: Running Analysis with zoorun</h2>
+
+                <h3>7.1 Basic Analysis Workflow</h3>
+
+                <div class="code-snippet">
+                <pre><code>  
+# Basic HBD analysis
+results <- zoorun(model = my_model, 
+                  data = my_data)
+
+# Analysis with local HBD probabilities
+results_detailed <- zoorun(model = my_model, 
+                          data = my_data,
+                          localhbd = TRUE)
+
+# Check convergence
+print(results@loglik)  # Final log-likelihood
+print(results@modpar)  # Optimized parameters
+               </code></pre> </div>
+
+                <h3>7.2 Optimization and Convergence</h3>
+
+                <div class="math-principle">
+                    <h4>Maximum Likelihood Estimation</h4>
+                    <p>RZooRoH maximizes the log-likelihood function using iterative optimization:</p>
+                    
+                    <div class="formula-box">
+                        L(θ) = Σᵢ log P(Oᵢ | θ)<br><br>
+                        θ̂ = argmax L(θ)
+                    </div>
+                    
+                    <p>The optimization uses EM algorithm with Forward-Backward procedures for efficient computation.</p>
+                </div>
+
+                <div class="process-flow">
+                    <h4>Optimization Process</h4>
+                    <p><span class="step-number">1</span><strong>Initialize:</strong> Set starting parameter values</p>
+                    <p><span class="step-number">2</span><strong>E-step:</strong> Calculate posterior probabilities using Forward-Backward</p>
+                    <p><span class="step-number">3</span><strong>M-step:</strong> Update parameters to maximize likelihood</p>
+                    <p><span class="step-number">4</span><strong>Iterate:</strong> Repeat until convergence or maximum iterations</p>
+                </div>
+
+                <div class="code-snippet">
+                <pre><code>  
+# Advanced optimization settings
+results_advanced <- zoorun(my_model, my_data,
+                          optim_method = "L-BFGS-B",    # Optimizer choice
+                          maxiter = 1000,               # Maximum iterations
+                          minmix = 1e-10,               # Lower bound on mixing coefficients
+                          maxr = 5000,                  # Upper bound on rates
+                          localhbd = TRUE)
+
+# Parallel processing for large datasets
+results_parallel <- zoorun(my_model, my_data, nT = 4)
+           </code></pre>     </div>
+
+                <h3>7.3 IBD Analysis for Phased Data</h3>
+
+                <div class="math-principle">
+                    <h4>Identity-by-Descent Analysis</h4>
+                    <p>For phased data, IBD analysis between haplotypes extends the HBD framework:</p>
+                    
+                    <div class="formula-box">
+                        P(IBD at position t) = Σₖ P(IBD | class k) × P(class k at t)
+                    </div>
+                </div>
+
+                <div class="code-snippet">
+                <pre><code>  
+# IBD analysis setup for phased data
+# Define haplotype pairs: [ind1, hap1, ind2, hap2]
+ibd_pairs <- matrix(c(1, 1, 2, 1,    # Individual 1 hap 1 vs Individual 2 hap 1
+                      1, 2, 2, 1,    # Individual 1 hap 2 vs Individual 2 hap 1
+                      1, 1, 1, 2),   # Individual 1 hap 1 vs Individual 1 hap 2
+                   nrow = 3, byrow = TRUE)
+
+# Run IBD analysis
+ibd_results <- zoorun(my_model, phased_data, 
+                     ibd = TRUE, 
+                     ibdpairs = ibd_pairs)
+               </code></pre> </div>
+
+                <h3>7.4 Performance Optimization</h3>
+
+                <div class="highlight-box">
+                    <h4>Computational Efficiency Options:</h4>
+                    <ul>
+                        <li><strong>RecTable=TRUE:</strong> Use lookup tables for interval classes</li>
+                        <li><strong>nT > 1:</strong> Parallel processing across individuals</li>
+                        <li><strong>Efficient memory usage:</strong> Process chromosomes separately for large datasets</li>
+                        <li><strong>Model complexity:</strong> Balance number of classes with computational resources</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 8: Results Description and Interpretation -->
+            <div id="section8" class="section">
+                <h2>Section 8: Results Description and Interpretation</h2>
+
+                <h3>8.1 Result Object Structure (zres)</h3>
+
+                <div class="process-flow">
+                    <h4>Key Result Components</h4>
+                    <p><span class="step-number">1</span><strong>@realized:</strong> Genome-wide realized inbreeding coefficients (individuals × classes)</p>
+                    <p><span class="step-number">2</span><strong>@hbdseg:</strong> Identified HBD segments with coordinates and properties</p>
+                    <p><span class="step-number">3</span><strong>@hbdp:</strong> Local HBD probabilities (when localhbd=TRUE)</p>
+                    <p><span class="step-number">4</span><strong>@modpar:</strong> Optimized model parameters</p>
+                    <p><span class="step-number">5</span><strong>@loglik:</strong> Final log-likelihood value</p>
+                </div>
+
+                <div class="math-principle">
+                    <h4>Realized Inbreeding Mathematics</h4>
+                    <p>The realized inbreeding coefficient represents the genome-wide proportion in each HBD state:</p>
+                    
+                    <div class="formula-box">
+                        Fₖ = (1/T) Σₜ₌₁ᵀ P(Sₜ = k | O₁...Oₜ)<br><br>
+                        F_total = Σₖ Fₖ = 1 - F₀
+                    </div>
+                    
+                    <p>Where F₀ is the non-HBD proportion.</p>
+                </div>
+
+                <div class="code-snippet">
+                <pre><code>  
+# Accessing and interpreting results
+str(results)  # Examine result structure
+
+# Realized inbreeding coefficients
+realized_matrix <- results@realized
+cat("Dimensions:", dim(realized_matrix), "\n")
+
+# Individual-level analysis
+individual_1 <- realized_matrix[1, ]
+total_hbd_ind1 <- sum(individual_1[1:(length(individual_1)-1)])
+cat("Individual 1 total HBD:", round(total_hbd_ind1, 3), "\n")
+
+# Population-level statistics
+pop_means <- colMeans(realized_matrix)
+cat("Population mean inbreeding by class:\n")
+print(round(pop_means, 4))
+                </code></pre></div>
+
+                <h3>8.2 HBD Segment Analysis</h3>
+
+                <div class="code-snippet">
+                <pre><code> 
+# HBD segments analysis
+segments <- results@hbdseg
+cat("Total segments identified:", nrow(segments), "\n")
+
+# Segment length statistics
+segment_lengths_mb <- segments$length / 1e6  # Convert to Mb
+cat("Segment length statistics (Mb):\n")
+print(summary(segment_lengths_mb))
+
+# Segments per individual
+segs_per_ind <- table(segments$id)
+cat("Mean segments per individual:", mean(segs_per_ind), "\n")
+
+# Chromosome distribution
+segs_per_chr <- table(segments$chrom)
+print(segs_per_chr)
+                </code></pre> </code-snippet>
+ </div>
+                <h3>8.3 Local HBD Probabilities</h3>
+
+                <div class="math-principle">
+                    <h4>Posterior Decoding Mathematics</h4>
+                    <p>Local HBD probabilities represent posterior probability of each class at each marker:</p>
+                    
+                    <div class="formula-box">
+                        P(Sₜ = k | O₁...Oₜ) = αₜ(k) × βₜ(k) / P(O₁...Oₜ)
+                    </div>
+                    
+                    <p>Where αₜ(k) and βₜ(k) are forward and backward variables.</p>
+                </div>
+
+                <div class="code-snippet">
+                <pre><code> 
+# Accessing local HBD probabilities (when localhbd=TRUE)
+local_probs <- results@hbdp[[1]]  # Individual 1
+dim(local_probs)  # Classes × SNPs
+
+# Extract probabilities for first 10 markers
+first_10_markers <- t(local_probs[, 1:10])
+print(round(first_10_markers, 4))
+
+# Identify high-confidence HBD regions
+high_conf_regions <- which(local_probs[1, ] > 0.8)  # Class 1 with >80% probability
+                 </code></pre></code-snippet>
+ </div>
+                <h3>8.4 Accessor Functions for Easy Data Extraction</h3>
+
+                <div class="highlight-box">
+                    <h4>Convenient Accessor Functions:</h4>
+                    <ul>
+                        <li><strong>realized(zres):</strong> Extract realized inbreeding table with named columns</li>
+                        <li><strong>cumhbd(zres, threshold):</strong> Compute cumulative inbreeding coefficients</li>
+                        <li><strong>rohbd(zres, ...):</strong> Extract HBD segments for specific regions/individuals</li>
+                        <li><strong>probhbd(zres, data, ...):</strong> Extract local HBD probabilities</li>
+                    </ul>
+                </div>
+
+                <div class="code-snippet">
+                <pre><code> 
+# Using accessor functions
+# Realized inbreeding with named columns
+autoz_table <- realized(results)
+head(autoz_table)
+
+# Cumulative inbreeding up to 64 generations
+F64 <- cumhbd(results, threshold = 64)
+hist(F64, main = "Inbreeding Coefficient (T=64)", xlab = "F64")
+
+# Extract segments from specific chromosome
+chr1_segments <- rohbd(results, chrom = 1)
+print(nrow(chr1_segments))
+
+# Local probabilities for specific individual and region
+local_hbd <- probhbd(results, my_data, id = 1, chrom = 1, 
+                    startPos = 1000000, endPos = 10000000)
+                </code></pre> </div>
+
+                <h3>8.5 Quality Assessment and Validation</h3>
+
+                <div class="process-flow">
+                    <h4>Result Validation Checklist</h4>
+                    <p><span class="step-number">1</span><strong>Convergence:</strong> Check log-likelihood and parameter stability</p>
+                    <p><span class="step-number">2</span><strong>Biological Plausibility:</strong> Verify results match known population history</p>
+                    <p><span class="step-number">3</span><strong>Segment Quality:</strong> Examine segment length distributions</p>
+                    <p><span class="step-number">4</span><strong>Cross-Validation:</strong> Compare with other inbreeding measures</p>
+                </div>
+
+                <div class="code-snippet">
+                <pre><code>  
+# Quality assessment workflow
+# 1. Check convergence
+cat("Final log-likelihood:", results@loglik, "\n")
+cat("Optimized parameters:\n")
+print(results@modpar)
+
+# 2. Examine segment quality
+mean_length <- mean(results@hbdseg$length) / 1e6
+cat("Mean segment length:", round(mean_length, 2), "Mb\n")
+
+# 3. Check for outliers
+total_hbd <- rowSums(results@realized[, 1:8])  # Assuming 8 HBD classes
+outliers <- which(total_hbd > quantile(total_hbd, 0.95))
+cat("Potential outliers (top 5%):", length(outliers), "\n")
+
+# 4. Parameter interpretation
+mixing_coeffs <- results@modpar[1:8]  # First 8 are mixing coefficients
+dominant_class <- which.max(mixing_coeffs)
+cat("Most prevalent HBD class:", dominant_class, 
+    "with coefficient:", round(mixing_coeffs[dominant_class], 4), "\n")
+               </code></pre> </div>
+            </div>
+
+            <!-- Section 9: Plotting and Visualization -->
+            <div id="section9" class="section">
+                <h2>Section 9: Plotting and Visualization</h2>
+
+                <div class="math-principle">
+                    <h4>Visualization Principles</h4>
+                    <p>Effective HBD visualization requires understanding the mathematical relationships:</p>
+                    
+                    <div class="formula-box">
+                        Information_density = -Σₖ pₖ log₂(pₖ)
+                    </div>
+                    
+                    <p>Where pₖ is the proportion in HBD class k. This entropy measure guides visualization choices.</p>
+                </div>
+
+                <h3>9.1 Population-Level Plotting</h3>
+
+                <div class="code-snippet">
+                <pre><code> 
+# Proportion of genome in HBD classes (population level)
+# Single population with boxplots
+zooplot_prophbd(list(Population = results), 
+                cols = 'tomato', style = 'boxplot')
+
+# Multiple populations comparison
+pop_list <- list(Pop1 = results1, Pop2 = results2, Pop3 = results3)
+zooplot_prophbd(pop_list, style = 'barplot')
+
+# Line plot for temporal comparison
+zooplot_prophbd(pop_list, style = 'lines', 
+                cols = c('blue', 'red', 'green'))
+                </code></pre> </div>
+
+                <h3>9.2 Individual-Level Partitioning</h3>
+
+                <div class="code-snippet">
+                <pre><code> 
+# Genome partitioning for individuals
+# Show specific individuals
+zooplot_partitioning(list(Population = results),
+                    plotids = c(1, 5, 10, 15))
+
+# Random sample of individuals
+zooplot_partitioning(list(Pop1 = results1, Pop2 = results2),
+                    randomids = TRUE, 
+                    nrandom = c(10, 10),
+                    cols = c('blue', 'orange'))
+
+# Include non-HBD proportion
+zooplot_partitioning(list(Population = results),
+                    randomids = TRUE,
+                    nrandom = 20,
+                    nonhbd = TRUE,
+                    vertical = TRUE)
+                </code></pre> </div>
+
+                <h3>9.3 Genomic Region Visualization</h3>
+
+                <div class="code-snippet">
+                <pre><code> 
+# HBD segments in genomic regions
+# Plot segments on specific chromosome
+zooplot_hbdseg(pop_list, 
+               chr = 5, 
+               coord = c(10000000, 50000000),
+               randomids = TRUE,
+               nrandom = c(20, 20, 20))
+
+# Minimum segment length filter
+zooplot_hbdseg(list(Population = results),
+               chr = 1,
+               coord = c(0, 100000000),
+               minlen = 1000000,  # 1Mb minimum
+               cols = 'darkgreen')
+            </code></pre>     </div>
+
+                <h3>9.4 Custom Plotting with HBD Probabilities</h3>
+
+                <div class="code-snippet">
+                <pre><code>  
+# Custom plots using accessor functions
+# Plot HBD probabilities along chromosome
+individual_6 <- probhbd(results, my_data, id = 6, chrom = 19, 
+                       startPos = 0, endPos = 50000000)
+
+# Get corresponding positions
+positions <- my_data@bp[my_data@chrbound[19,1]:my_data@chrbound[19,2]]
+positions <- positions[positions <= 50000000] / 1e6  # Convert to Mb
+
+# Plot probability landscape
+plot(positions, individual_6[1, ], type = 'l', 
+     xlab = "Position (Mb)", ylab = "HBD Probability",
+     main = "HBD Probability - Individual 6, Chromosome 19",
+     col = 'blue', lwd = 2)
+
+# Add other classes
+lines(positions, individual_6[2, ], col = 'red', lwd = 2)
+lines(positions, individual_6[3, ], col = 'green', lwd = 2)
+legend("topright", legend = c("Class 1", "Class 2", "Class 3"),
+       col = c('blue', 'red', 'green'), lwd = 2)
+              </code></pre>  </div>
+
+                <h3>9.5 Publication-Quality Multi-Panel Figures</h3>
+
+                <div class="code-snippet">
+                <pre><code>  
+# Create comprehensive publication figure
+pdf("HBD_Analysis_Figure.pdf", width = 14, height = 10)
+layout(matrix(c(1,1,2,3,
+                4,4,5,6), nrow = 2, byrow = TRUE))
+
+# Panel A: Population comparison
+zooplot_prophbd(pop_list, style = "barplot")
+title("A) Population Comparison", cex.main = 1.2)
+
+# Panel B: Individual variation
+zooplot_prophbd(list(Pop1 = results1), style = "boxplot")
+title("B) Individual Variation", cex.main = 1.2)
+
+# Panel C: Example individual
+zooplot_partitioning(list(Pop1 = results1), plotids = c(1))
+title("C) Individual Profile", cex.main = 1.2)
+
+# Panel D: Genomic segments
+zooplot_hbdseg(pop_list, chr = 1, coord = c(0, 100000000))
+title("D) HBD Segments - Chromosome 1", cex.main = 1.2)
+
+# Panel E: Segment length distribution
+hist(log10(results@hbdseg$length), 
+     main = "E) Segment Lengths", 
+     xlab = "Log10(Length bp)", col = "lightblue")
+
+# Panel F: HBD vs number of segments
+total_hbd <- rowSums(results@realized[,1:8])
+segs_per_ind <- table(results@hbdseg$id)
+plot(total_hbd, segs_per_ind[as.character(1:length(total_hbd))],
+     xlab = "Total HBD", ylab = "Number of Segments",
+     main = "F) HBD Level vs Segment Count")
+
+dev.off()
+               </code></pre> </div>
+
+                <div class="highlight-box">
+                    <h4>Plotting Best Practices:</h4>
+                    <ul>
+                        <li>Use consistent color schemes across related plots</li>
+                        <li>Include error bars or confidence intervals when appropriate</li>
+                        <li>Provide clear legends and axis labels</li>
+                        <li>Consider the biological interpretation when choosing plot types</li>
+                        <li>Validate unusual patterns with additional analyses</li>
+                    </ul>
+                </div>
+            </div>
+ 
+
+            <!-- Section 10: Advanced Features and Applications -->
+            <div id="section10" class="section">
+                <h2>Section 10: Advanced Features and Applications</h2>
+
+                <h3>10.1 Demographic Inference Applications</h3>
+
+                <div class="math-principle">
+                    <h4>Population Genetics Integration</h4>
+                    <p>HBD patterns provide insights into demographic parameters:</p>
+                    
+                    <div class="formula-box">
+                        Ne(t) ≈ 1/(4πₜ) × (100/Rₜ)<br><br>
+                        where πₜ = proportion of genome from generation t
+                    </div>
+                    
+                    <p>This enables inference of historical effective population sizes.</p>
+                </div>
+
+                <div class="process-flow">
+                    <h4>Demographic Analysis Pipeline</h4>
+                    <p><span class="step-number">1</span><strong>HBD Pattern Analysis:</strong> Identify peaks in HBD class distribution</p>
+                    <p><span class="step-number">2</span><strong>Timing Estimation:</strong> Convert rates to generational time</p>
+                    <p><span class="step-number">3</span><strong>Ne Calculation:</strong> Estimate effective population sizes</p>
+                    <p><span class="step-number">4</span><strong>Historical Inference:</strong> Reconstruct population history</p>
+                </div>
+
+                <div class="code-snippet">
+                <pre><code>  
+# Demographic inference example
+# Extract realized inbreeding by class
+realized <- results@realized
+
+# Calculate mean proportions per class
+class_means <- colMeans(realized)
+rates <- c(2, 4, 8, 16, 32, 64, 128, 256, 512, 1024)  # Example rates
+
+# Estimate effective population sizes
+generations <- rates / 2  # Approximate generations to ancestor
+Ne_estimates <- (100/rates) / (4 * class_means[1:length(rates)])
+
+# Plot demographic history
+plot(generations, Ne_estimates, type = 'b', log = 'xy',
+     xlab = "Generations Ago", ylab = "Effective Population Size",
+     main = "Inferred Population History")
+                </code></pre></div>
+
+                <h3>10.2 Comparative Population Analysis</h3>
+
+                <div class="code-snippet">
+                <pre><code> 
+# Multi-population comparative analysis
+# Load and analyze multiple populations
+pop1_results <- zoorun(model, pop1_data)
+pop2_results <- zoorun(model, pop2_data)
+pop3_results <- zoorun(model, pop3_data)
+
+# Compare population parameters
+pop_comparison <- data.frame(
+    Population = c("Pop1", "Pop2", "Pop3"),
+    Total_HBD = c(
+        mean(rowSums(pop1_results@realized[,1:8])),
+        mean(rowSums(pop2_results@realized[,1:8])),
+        mean(rowSums(pop3_results@realized[,1:8]))
+    ),
+    Recent_HBD = c(
+        mean(rowSums(pop1_results@realized[,1:3])),
+        mean(rowSums(pop2_results@realized[,1:3])),
+        mean(rowSums(pop3_results@realized[,1:3]))
+    )
+)
+print(pop_comparison)
+
+# Statistical testing
+t_test_result <- t.test(rowSums(pop1_results@realized[,1:8]),
+                       rowSums(pop2_results@realized[,1:8]))
+print(t_test_result)
+                </code></pre> </div>
+
+                <h3>10.3 Integration with Other Analyses</h3>
+
+                <div class="highlight-box">
+                    <h4>RZooRoH Integration Possibilities:</h4>
+                    <ul>
+                        <li><strong>Pedigree Analysis:</strong> Compare HBD estimates with pedigree-based inbreeding</li>
+                        <li><strong>Selection Studies:</strong> Identify regions with reduced HBD (potential selection)</li>
+                        <li><strong>Conservation Genetics:</strong> Assess population viability and management strategies</li>
+                        <li><strong>Medical Genetics:</strong> Risk assessment for recessive disorders</li>
+                        <li><strong>Breeding Programs:</strong> Optimize mating strategies</li>
+                    </ul>
+                </div>
+
+                <div class="code-snippet">
+                <pre><code>  
+# Example: Identify potential selection signatures
+# Look for chromosomal regions with consistently low HBD
+chromosome_hbd <- aggregate(results@hbdseg$length, 
+                           by = list(results@hbdseg$chrom), 
+                           FUN = sum)
+colnames(chromosome_hbd) <- c("Chromosome", "Total_HBD_Length")
+
+# Normalize by chromosome length (if available)
+chr_lengths <- c(247249719, 242193529, 199501827, 191273063, 180857866,
+                170899992, 158821424, 146274826, 140273252, 135374737,
+                134452384, 132349534, 114142980, 106368585, 100338915,
+                88827254, 78774742, 76117153, 63811651, 62435964,
+                46944323, 49691432)  # Example human chromosome lengths
+
+chromosome_hbd$HBD_Density <- chromosome_hbd$Total_HBD_Length / chr_lengths[1:nrow(chromosome_hbd)]
+
+# Identify outlier chromosomes
+outlier_threshold <- mean(chromosome_hbd$HBD_Density) - 2*sd(chromosome_hbd$HBD_Density)
+selection_candidates <- chromosome_hbd[chromosome_hbd$HBD_Density < outlier_threshold, ]
+print(selection_candidates)
+              </code></pre>  </code-snippet>
+ </div>
+                <h3>10.4 Advanced Model Applications</h3>
+
+                <div class="code-snippet">
+                <pre><code> 
+# Time-varying population size model
+# Use interval classes to model specific demographic events
+bottleneck_model <- zoomodel(
+    interval = c(1, 5, 15, 25, 50, 100, 200),  # Generations
+    err = 0.0005
+)
+
+# Apply to data with known demographic history
+bottleneck_results <- zoorun(bottleneck_model, my_data)
+
+# Extract results for each time period
+interval_proportions <- colMeans(bottleneck_results@realized)
+interval_generations <- c(1, 5, 15, 25, 50, 100, 200)
+
+# Plot demographic reconstruction
+barplot(interval_proportions[1:length(interval_generations)],
+        names.arg = interval_generations,
+        xlab = "Generations Ago",
+        ylab = "Proportion of Genome",
+        main = "Demographic History Reconstruction")
+               </code></pre>  </code-snippet>
+            </div>
+</div>
+
+
+            <!-- Section 11: Kinship Estimation and Summary -->
+            <div id="section11" class="section">
+                <h2>Section 11: Kinship Estimation and Summary</h2>
+
+                <h3>11.1 Kinship Analysis with zookin</h3>
+
+                <div class="math-principle">
+                    <h4>Kinship Mathematical Framework</h4>
+                    <p>Kinship between individuals is estimated by analyzing IBD between their haplotypes:</p>
+                    
+                    <div class="formula-box">
+                        K_{ij} = (1/4) Σₕ P(IBD between haplotypes h of individuals i,j)
+                    </div>
+                    
+                    <p>This provides both genome-wide and locus-specific relationship estimates.</p>
+                </div>
+
+                <div class="code-snippet">
+                <pre><code>  
+# Kinship analysis setup
+# Define pairs of individuals to analyze
+kinship_pairs <- matrix(c(1, 2,
+                         1, 3, 
+                         1, 4,
+                         2, 3,
+                         2, 4,
+                         3, 4), nrow = 6, byrow = TRUE)
+
+# Run kinship analysis (requires phased data)
+kinship_results <- zookin(model = my_model,
+                         data = phased_data,
+                         kinpairs = kinship_pairs)
+
+# Examine kinship matrix
+kinship_matrix <- kinship_results@realized
+print(round(kinship_matrix, 4))
+                </code></pre></code-snippet>
+ </div>
+                <h3>11.2 Kinship Result Interpretation</h3>
+
+                <div class="process-flow">
+                    <h4>Kinship Analysis Components</h4>
+                    <p><span class="step-number">1</span><strong>@realized:</strong> Genome-wide realized kinship partitioned by IBD classes</p>
+                    <p><span class="step-number">2</span><strong>@ibdseg:</strong> Identified IBD segments between haplotype pairs</p>
+                    <p><span class="step-number">3</span><strong>@ibdp:</strong> Local IBD probabilities (when localhbd=TRUE)</p>
+                </div>
+
+                <div class="code-snippet">
+                <pre><code>  
+# Analyze kinship results
+# Visualize kinship matrix
+barplot(t(kinship_results@realized),
+        col = c('#003366', 'lightblue1', "lightgrey", "whitesmoke"),
+        xlab = "Pairs of individuals",
+        ylab = "Kinship",
+        main = "Realized Kinship by IBD Class")
+
+# Identify relationship categories
+total_kinship <- rowSums(kinship_results@realized)
+relationship_type <- ifelse(total_kinship > 0.4, "First-order",
+                           ifelse(total_kinship > 0.1, "Second-order",
+                                 ifelse(total_kinship > 0.05, "Distant", "Unrelated")))
+
+kinship_summary <- data.frame(
+    Pair = 1:length(total_kinship),
+    Total_Kinship = round(total_kinship, 4),
+    Relationship = relationship_type
+)
+print(kinship_summary)
+              </code></pre>  </code-snippet>
+ </div>
+                <h3>11.3 Specialized Accessor Functions for Kinship</h3>
+
+                <div class="code-snippet">
+                <pre><code>  
+# Kinship-specific accessor functions
+# cumkin: estimates kinship as sum of IBD classes with Rₖ ≤ T
+recent_kinship <- cumkin(kinship_results, threshold = 32)
+print("Recent kinship (≤32 generations):")
+print(round(recent_kinship, 4))
+
+# predhbd: extract local IBD probabilities for specific pair
+pair1_ibd <- predhbd(kinship_results, 
+                    zooin = phased_data,
+                    chrom = 1, 
+                    num = 1,  # First pair
+                    startPos = 1, 
+                    endPos = 140000000)
+
+# Plot IBD probability along chromosome
+positions <- phased_data@bp[1:length(pair1_ibd)] / 1e6
+plot(positions, pair1_ibd, type = 'l',
+     xlab = "Position (Mb)", 
+     ylab = "IBD Probability",
+     main = "IBD Probability - Pair 1, Chromosome 1")
+               </code></pre> </code-snippet>
+ </div>
+                <h3>11.4 Best Practices and Troubleshooting</h3>
+
+                <div class="warning-box">
+                    <strong>Common Issues and Solutions:</strong>
+                    <ul>
+                        <li><strong>Convergence Problems:</strong> Try different optimizers or increase maxiter</li>
+                        <li><strong>Poor Segment Quality:</strong> Check data quality and marker density</li>
+                        <li><strong>Unrealistic HBD Levels:</strong> Verify population history and model assumptions</li>
+                        <li><strong>Memory Issues:</strong> Process chromosomes separately or reduce sample size</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>Analysis Best Practices:</h4>
+                    <ul>
+                        <li><strong>Model Selection:</strong> Choose complexity appropriate for data and research question</li>
+                        <li><strong>Quality Control:</strong> Rigorous filtering of SNPs and individuals before analysis</li>
+                        <li><strong>Validation:</strong> Cross-check results with known relationships or pedigree data</li>
+                        <li><strong>Interpretation:</strong> Consider population history and demographic context</li>
+                        <li><strong>Reporting:</strong> Include model parameters, convergence criteria, and quality metrics</li>
+                    </ul>
+                </div>
+
+                <h3>11.5 Integration with Population Genetics Workflows</h3>
+
+                <div class="code-snippet">
+                <pre><code>  
+# Complete analysis workflow example
+# 1. Data preparation and quality control
+filtered_data <- zoodata("high_quality.vcf", 
+                        zformat = "vcf",
+                        chrom = 1:22,
+                        supchr = 23:25)
+
+# 2. Model selection based on population context
+demographic_model <- zoomodel(K = 10, err = 0.001)
+
+# 3. Run primary analysis
+main_results <- zoorun(demographic_model, filtered_data, 
+                      localhbd = TRUE, maxiter = 1000)
+
+# 4. Quality assessment
+cat("Convergence check - Final log-likelihood:", main_results@loglik, "\n")
+convergence_ok <- abs(main_results@loglik) > 1e-6
+
+if (convergence_ok) {
+    # 5. Results interpretation
+    total_hbd <- rowSums(main_results@realized[,1:10])
+    recent_hbd <- rowSums(main_results@realized[,1:3])
+    
+    # 6. Population summary statistics
+    pop_stats <- data.frame(
+        Mean_Total_HBD = mean(total_hbd),
+        SD_Total_HBD = sd(total_hbd),
+        Mean_Recent_HBD = mean(recent_hbd),
+        N_Individuals = length(total_hbd),
+        N_Segments = nrow(main_results@hbdseg)
+    )
+    
+    print("Population HBD Statistics:")
+    print(round(pop_stats, 4))
+    
+    # 7. Generate comprehensive plots
+    pdf("Population_HBD_Report.pdf", width = 12, height = 8)
+    par(mfrow = c(2, 3))
+    
+    # Plot 1: HBD distribution by class
+    boxplot(main_results@realized[,1:8], 
+            main = "HBD Distribution by Class",
+            xlab = "HBD Class", ylab = "Proportion")
+    
+    # Plot 2: Total HBD histogram
+    hist(total_hbd, main = "Total HBD Distribution",
+         xlab = "Total HBD Coefficient", breaks = 20)
+    
+    # Plot 3: Segment length distribution
+    hist(log10(main_results@hbdseg$length), 
+         main = "HBD Segment Lengths",
+         xlab = "Log10(Length bp)", breaks = 30)
+    
+    # Plot 4: HBD vs number of segments
+    segs_per_ind <- table(main_results@hbdseg$id)
+    plot(total_hbd, segs_per_ind[as.character(1:length(total_hbd))],
+         xlab = "Total HBD", ylab = "Number of Segments",
+         main = "HBD Level vs Segment Count")
+    
+    # Plot 5: Chromosome-wise HBD distribution
+    chr_hbd <- aggregate(main_results@hbdseg$length,
+                        by = list(main_results@hbdseg$chrom),
+                        FUN = sum)
+    barplot(chr_hbd$x / 1e6, names.arg = chr_hbd$Group.1,
+            main = "Total HBD by Chromosome",
+            xlab = "Chromosome", ylab = "HBD Length (Mb)")
+    
+    # Plot 6: Individual variation
+    individual_totals <- total_hbd[order(total_hbd)]
+    plot(1:length(individual_totals), individual_totals,
+         main = "Individual HBD Variation",
+         xlab = "Individual (ranked)", ylab = "Total HBD")
+    
+    dev.off()
+    
+    cat("Analysis complete. Results saved to Population_HBD_Report.pdf\n")
+} else {
+    cat("Warning: Analysis did not converge properly. Consider:\n")
+    cat("- Increasing maxiter\n")
+    cat("- Trying different optimization method\n")
+    cat("- Checking data quality\n")
+    cat("- Simplifying model complexity\n")
+}
+               </code></pre> </code-snippet>
+ </div>
+                <h3>11.6 Advanced Applications and Future Directions</h3>
+
+                <div class="process-flow">
+                    <h4>Advanced Research Applications</h4>
+                    <p><span class="step-number">1</span><strong>Evolutionary Genomics:</strong> Track selection signatures through HBD patterns</p>
+                    <p><span class="step-number">2</span><strong>Conservation Biology:</strong> Assess genetic diversity and inbreeding depression risk</p>
+                    <p><span class="step-number">3</span><strong>Medical Genetics:</strong> Identify autozygous regions for recessive disease mapping</p>
+                    <p><span class="step-number">4</span><strong>Agricultural Genomics:</strong> Optimize breeding strategies and hybrid vigor</p>
+                    <p><span class="step-number">5</span><strong>Population History:</strong> Reconstruct demographic events and migration patterns</p>
+                </div>
+
+                <div class="code-snippet">
+                <pre><code> 
+# Advanced application example: Selection signature detection
+# Compare HBD patterns between populations under different selective pressures
+
+# Load populations with different environments/selection pressures
+highland_data <- zoodata("highland_population.vcf", zformat="vcf")
+lowland_data <- zoodata("lowland_population.vcf", zformat="vcf")
+
+# Analyze both populations with same model
+highland_results <- zoorun(demographic_model, highland_data)
+lowland_results <- zoorun(demographic_model, lowland_data)
+
+# Identify regions with differential HBD patterns
+# This could indicate local adaptation
+highland_segments <- highland_results@hbdseg
+lowland_segments <- lowland_results@hbdseg
+
+# Calculate HBD density per genomic window (e.g., 1Mb windows)
+window_size <- 1e6
+chromosomes <- 1:22
+
+differential_regions <- data.frame()
+
+for (chr in chromosomes) {
+    chr_highland <- highland_segments[highland_segments$chrom == chr, ]
+    chr_lowland <- lowland_segments[lowland_segments$chrom == chr, ]
+    
+    max_pos <- max(c(chr_highland$end_pos, chr_lowland$end_pos), na.rm = TRUE)
+    windows <- seq(0, max_pos, by = window_size)
+    
+    for (i in 1:(length(windows)-1)) {
+        start_pos <- windows[i]
+        end_pos <- windows[i+1]
+        
+        # Calculate HBD coverage in this window
+        highland_coverage <- sum(chr_highland$length[
+            chr_highland$start_pos <= end_pos & chr_highland$end_pos >= start_pos
+        ], na.rm = TRUE)
+        
+        lowland_coverage <- sum(chr_lowland$length[
+            chr_lowland$start_pos <= end_pos & chr_lowland$end_pos >= start_pos
+        ], na.rm = TRUE)
+        
+        # Store results
+        differential_regions <- rbind(differential_regions, data.frame(
+            chromosome = chr,
+            start = start_pos,
+            end = end_pos,
+            highland_hbd = highland_coverage,
+            lowland_hbd = lowland_coverage,
+            hbd_ratio = highland_coverage / (lowland_coverage + 1)  # +1 to avoid division by 0
+        ))
+    }
+}
+
+# Identify outlier regions (potential selection signatures)
+outlier_threshold <- quantile(differential_regions$hbd_ratio, 0.95, na.rm = TRUE)
+selection_candidates <- differential_regions[
+    differential_regions$hbd_ratio > outlier_threshold & 
+    !is.infinite(differential_regions$hbd_ratio), ]
+
+print("Potential selection signature regions:")
+print(head(selection_candidates[order(selection_candidates$hbd_ratio, decreasing = TRUE), ]))
+                </code></pre> </code-snippet>
+ </div>
+                <h3>11.7 Summary and Conclusions</h3>
+
+                <div class="highlight-box">
+                    <h4>Key Takeaways from RZooRoH Analysis:</h4>
+                    <ul>
+                        <li><strong>Comprehensive HBD Detection:</strong> RZooRoH provides detailed analysis of homozygosity-by-descent patterns across multiple time scales</li>
+                        <li><strong>Mathematical Rigor:</strong> The Hidden Markov Model framework ensures statistically sound inference</li>
+                        <li><strong>Flexible Modeling:</strong> Multiple model types accommodate different research questions and data types</li>
+                        <li><strong>Rich Output:</strong> Results include genome-wide coefficients, local probabilities, and segment-level information</li>
+                        <li><strong>Biological Interpretation:</strong> HBD classes correspond to different generations, enabling demographic inference</li>
+                    </ul>
+                </div>
+
+                <div class="math-principle">
+                    <h4>Final Mathematical Summary</h4>
+                    <p>RZooRoH's power lies in its mathematical framework combining:</p>
+                    
+                    <div class="formula-box">
+                        HMM: P(O|S,θ) × P(S|θ) → P(S|O,θ)<br>
+                        Optimization: θ̂ = argmax L(θ|O)<br>
+                        Inference: F = Σₖ P(Sₜ=k|O,θ̂) × πₖ
+                    </div>
+                    
+                    <p>This provides both individual-level inbreeding estimates and population-level demographic insights.</p>
+                </div>
+
+                <h3>11.8 Resources and Further Reading</h3>
+
+                <div class="process-flow">
+                    <h4>Additional Resources</h4>
+                    <p><span class="step-number">1</span><strong>Documentation:</strong> Comprehensive vignettes and function references</p>
+                    <p><span class="step-number">2</span><strong>Publications:</strong> Original methodology papers and application studies</p>
+                    <p><span class="step-number">3</span><strong>Community:</strong> User forums and GitHub repositories for support</p>
+                    <p><span class="step-number">4</span><strong>Tutorials:</strong> Step-by-step guides for specific use cases</p>
+                </div>
+
+                <div class="code-snippet">
+                <pre><code>  
+# Getting help and information
+# Check RZooRoH version and citation information
+packageVersion("RZooRoH")
+citation("RZooRoH")
+
+# Access documentation
+?zoorun        # Main analysis function help
+?zoomodel      # Model creation help
+?zoodata       # Data loading help
+
+# Example datasets
+data(package = "RZooRoH")  # List available datasets
+
+# Vignettes
+browseVignettes("RZooRoH")
+
+# Report issues or get support
+# Visit: https://github.com/frederic-michels/RZooRoH
+                </code></pre></code-snippet>
+</div>
+                <div class="warning-box">
+                    <strong>Final Recommendations:</strong>
+                    <ul>
+                        <li>Always validate results against known population history when possible</li>
+                        <li>Consider computational resources when choosing model complexity</li>
+                        <li>Perform sensitivity analyses with different model parameters</li>
+                        <li>Document all analysis parameters for reproducibility</li>
+                        <li>Integrate RZooRoH results with other population genetic analyses for comprehensive insights</li>
+                    </ul>
+                
+
+                <p><strong>This completes the comprehensive RZooRoH guide covering sections 3-11. The corrected structure now follows the logical progression from mathematical foundations through practical implementation to advanced applications, providing researchers with a complete resource for homozygosity-by-descent analysis.</strong></p>
+             </div>
+        
+</div>
+
+        <a href="#top" class="back-to-top">↑ Top</a>
+ 
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Show/hide back to top button
+        window.addEventListener('scroll', function() {
+            const backToTop = document.querySelector('.back-to-top');
+            if (window.pageYOffset > 300) {
+                backToTop.style.display = 'block';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

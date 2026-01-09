@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Implementation Guide: Pook PhD Thesis</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .chapter-section {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .chapter-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .chapter-header h2 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+        .goal-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .method-box {
+            background: #e7f3ff;
+            border-left: 5px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .algorithm-box {
+            background: #f3e5f5;
+            border-left: 5px solid #9c27b0;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+        .result-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .dataset-box {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .step {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #667eea;
+        }
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .parameter-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+        }
+        .parameter-table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        .parameter-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .parameter-table tr:hover {
+            background: #f5f5f5;
+        }
+        .code {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+        }
+        .key-finding {
+            background: #fff3cd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border: 2px solid #ffc107;
+        }
+        .key-finding::before {
+            content: "💡 ";
+            font-size: 1.2em;
+        }
+        ul {
+            margin: 10px 0;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .metric {
+            background: #e8f5e9;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #2e7d32;
+        }
+        .warning {
+            background: #fff3cd;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin: 10px 0;
+        }
+        .formula {
+            background: #f5f5f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Times New Roman', serif;
+            text-align: center;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🔬 Technical Implementation Guide</h1>
+    <div class="subtitle">How Pook Achieved His Goals: Step-by-Step Technical Details</div>
+    <div class="subtitle">Torsten Pook PhD Thesis, 2019</div>
+</div>
+
+<!-- ==================== CHAPTER 2: HaploBlocker ==================== -->
+
+<div class="chapter-section">
+    <div class="chapter-header">
+        <h2>Chapter 2: HaploBlocker - Identifying Haplotype Blocks</h2>
+    </div>
+
+    <div class="goal-box">
+        <h3>📍 The Goal</h3>
+        <p><strong>Reduce 501,124 SNPs → ~3,000 meaningful haplotype blocks while preserving 94% of genetic information</strong></p>
+        <p>Traditional methods use population-wide LD (r²), which loses information about subgroup-specific patterns. Pook wanted blocks that capture <em>actual shared ancestry</em> (IBD), not just correlation.</p>
+    </div>
+
+    <div class="dataset-box">
+        <h3>📊 Datasets Used</h3>
+        <ul>
+            <li><strong>Main dataset:</strong> 501 doubled haploid (DH) maize lines from European landrace (Kemater Landmais Gelb - KE)</li>
+            <li><strong>Genotyping:</strong> 600k Affymetrix Axiom Maize Array</li>
+            <li><strong>Quality control:</strong> Filtered for Poly High Resolution quality, >90% call rate, <5% heterozygous calls</li>
+            <li><strong>Result:</strong> 501,124 SNP markers with known haplotype phase</li>
+        </ul>
+    </div>
+
+    <div class="method-box">
+        <h3>🔧 The HaploBlocker Algorithm (5 Major Steps)</h3>
+        
+        <div class="step">
+            <h4><span class="step-number">1</span>Cluster-Building: Create Window Clusters</h4>
+            <p><strong>What it does:</strong> Divides genome into small windows and groups similar sequences</p>
+            
+            <p><strong>Technical details:</strong></p>
+            <ul>
+                <li>Default window size: <strong>20 markers</strong></li>
+                <li>Group similar allelic sequences (allow 1 mismatch per window)</li>
+                <li>Create "joint allelic sequence" = most common allele at each position in group</li>
+                <li>Build graph where:
+                    <ul>
+                        <li>Nodes = groups (allelic sequences)</li>
+                        <li>Edges = transitions (how many haplotypes move from one node to next)</li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <div class="algorithm-box">
+Example with 5 markers, 200 haplotypes:
+- Sequence 00011 (101 times) → Group 1
+- Sequence 11111 (54 times) → Group 3
+- Sequence 11110 (40 times) → Joins Group 3 (only 1 difference)
+- Result: Window cluster with nodes and edges
+            </div>
+        </div>
+
+        <div class="step">
+            <h4><span class="step-number">2</span>Cluster-Merging: Simplify the Graph</h4>
+            <p><strong>What it does:</strong> Reduces complexity without losing information</p>
+            
+            <p><strong>Three techniques applied iteratively:</strong></p>
+            <ol>
+                <li><strong>Simple-merge (SM):</strong> Combine nodes if all haplotypes transition to same destination</li>
+                <li><strong>Split-groups (SG):</strong> Split nodes if haplotypes from different sources join but later separate</li>
+                <li><strong>Neglect-nodes (NN):</strong> Remove nodes with <5 haplotypes (configurable)</li>
+            </ol>
+            
+            <p><strong>Algorithm:</strong> Alternate SM and SG until stable → Apply NN, SM, SG, SM → Repeat until stable</p>
+        </div>
+
+        <div class="step">
+            <h4><span class="step-number">3</span>Block-Identification: Find Candidate Blocks</h4>
+            <p><strong>What it does:</strong> Extends windows into long blocks where haplotypes stay together</p>
+            
+            <p><strong>Extension criteria:</strong></p>
+            <ul>
+                <li>Start from each node and edge in window cluster</li>
+                <li>Extend block if ≥<strong>97.5% of haplotypes</strong> transition to same next node</li>
+                <li>Deviating haplotypes removed, but can rejoin if they match ≥<strong>99% of markers</strong></li>
+                <li>Joint allelic sequence = most common allele at each position</li>
+            </ul>
+            
+            <div class="key-finding">
+                <strong>Key insight:</strong> Lower tolerance (1%) than cluster-building (5%) because blocks are longer so total deviations should match error rate expectations
+            </div>
+        </div>
+
+        <div class="step">
+            <h4><span class="step-number">4</span>Block-Filtering: Select Most Relevant Blocks</h4>
+            <p><strong>What it does:</strong> Reduces thousands of candidates to final haplotype library</p>
+            
+            <div class="formula">
+                <strong>Block Rating Formula:</strong><br>
+                r<sub>b</sub> = l<sub>b</sub><sup>w<sub>l</sub></sup> × n<sub>b</sub><sup>w<sub>n</sub></sup>
+            </div>
+            
+            <p><strong>Where:</strong></p>
+            <ul>
+                <li>l<sub>b</sub> = block length (number of markers)</li>
+                <li>n<sub>b</sub> = number of haplotypes in block</li>
+                <li>w<sub>l</sub> = weighting factor for length (default = 1)</li>
+                <li>w<sub>n</sub> = weighting factor for haplotypes (default = 1)</li>
+            </ul>
+            
+            <p><strong>Selection process:</strong></p>
+            <ol>
+                <li>Calculate rating for each candidate block</li>
+                <li>Determine which block is "most relevant" for each cell in SNP matrix</li>
+                <li>Iteratively remove blocks with lowest number of cells where they're most relevant</li>
+                <li>Stop when all blocks cover ≥ MCMB cells (Minimum Cells as Most relevant Block)</li>
+            </ol>
+            
+            <p><strong>Parameter tuning:</strong> MCMB = 5,000 for their datasets, or use target coverage (e.g., 90%)</p>
+        </div>
+
+        <div class="step">
+            <h4><span class="step-number">5</span>Block-Extension (Optional): Fine-Tuning</h4>
+            <p><strong>What it does:</strong> Extends blocks by individual windows and SNPs for precision</p>
+            <p>Minor step with small impact on final library structure</p>
+        </div>
+    </div>
+
+    <div class="result-box">
+        <h3>📈 Results Achieved</h3>
+        <table class="parameter-table">
+            <tr>
+                <th>Metric</th>
+                <th>Value</th>
+            </tr>
+            <tr>
+                <td>Original SNPs</td>
+                <td>501,124</td>
+            </tr>
+            <tr>
+                <td>Haplotype Blocks Identified</td>
+                <td>2,991</td>
+            </tr>
+            <tr>
+                <td>Average Block Length</td>
+                <td>2,685 SNPs</td>
+            </tr>
+            <tr>
+                <td>Coverage (% of dataset represented)</td>
+                <td>94%</td>
+            </tr>
+            <tr>
+                <td>Dimension Reduction</td>
+                <td>99.4% (501k → 3k variables)</td>
+            </tr>
+            <tr>
+                <td>Computing Time (full dataset)</td>
+                <td>55 seconds (single core)</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="key-finding">
+        <strong>Validation: Founder Haplotype Recovery</strong><br>
+        Tested on simulated MAGIC population (19 founders, 10 generations):<br>
+        • 96.0% of block sequences matched founder haplotypes (≥99% identity)<br>
+        • 86.6% of founder SNP-dataset cells recovered<br>
+        • Blocks correctly trace back to founding lineages
+    </div>
+
+    <div class="warning">
+        <strong>⚠️ Critical Dependency:</strong> HaploBlocker requires <strong>accurate phasing</strong>. If maternal/paternal chromosome assignment is wrong, IBD detection fails. This is why Chapter 3 (imputation/phasing) is essential.
+    </div>
+</div>
+
+<!-- ==================== CHAPTER 3: BEAGLE Imputation ==================== -->
+
+<div class="chapter-section">
+    <div class="chapter-header">
+        <h2>Chapter 3: Improving BEAGLE Imputation for Livestock/Crops</h2>
+    </div>
+
+    <div class="goal-box">
+        <h3>📍 The Goal</h3>
+        <p><strong>Reduce imputation error rates by up to 98.5% through parameter tuning</strong></p>
+        <p>BEAGLE was designed for humans (high diversity, Ne~1,000,000). Livestock/crops have low diversity and known pedigrees (Ne~100-1,000). Default parameters fail dramatically.</p>
+    </div>
+
+    <div class="dataset-box">
+        <h3>📊 Datasets Used</h3>
+        <ol>
+            <li><strong>Maize DH lines (KE & PE):</strong>
+                <ul>
+                    <li>910 doubled haploid lines from 2 European landraces</li>
+                    <li>600k Affymetrix Axiom Maize Array → 501,124 SNPs after QC</li>
+                    <li>Imputation test: 45,655 SNPs (overlap with 50k Illumina chip)</li>
+                </ul>
+            </li>
+            <li><strong>Chicken diversity panel:</strong>
+                <ul>
+                    <li>1,810 chickens, 82 breeds (Asian, European, wild, commercial)</li>
+                    <li>580k Affymetrix Axiom Chicken Array</li>
+                    <li>Chromosomes tested: 1, 7, 20 (large, medium, small)</li>
+                </ul>
+            </li>
+            <li><strong>Commercial chicken line:</strong>
+                <ul>
+                    <li>888 chickens from Lohmann Tierzucht breeding program</li>
+                    <li>Same genotyping array as diversity panel</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <div class="method-box">
+        <h3>🔧 Systematic Parameter Tuning Methodology</h3>
+        
+        <h4>Three Types of Imputation Tested:</h4>
+        <ol>
+            <li><strong>Inference:</strong> Filling in sporadic missing genotypes (1-5% missing)</li>
+            <li><strong>Phasing:</strong> Determining which alleles came from which parent</li>
+            <li><strong>UM Imputation:</strong> Imputing from low-density to high-density chip</li>
+        </ol>
+
+        <h4>Experimental Design:</h4>
+        <div class="step">
+            <p><strong>Approach:</strong> One-parameter-at-a-time testing</p>
+            <ol>
+                <li>Test each parameter across wide range while keeping others at default</li>
+                <li>Identify optimal value for each parameter</li>
+                <li>Document interactions between parameters</li>
+                <li>Test on multiple BEAGLE versions (4.0, 4.1, 5.0, 5.1)</li>
+            </ol>
+        </div>
+
+        <div class="key-finding">
+            <strong>THE CRITICAL DISCOVERY: Effective Population Size (Ne)</strong><br><br>
+            For UM imputation, the <span class="metric">ne parameter</span> had MASSIVE impact:
+            <ul>
+                <li><strong>Default Ne = 1,000,000</strong> (appropriate for humans)</li>
+                <li><strong>Optimal Ne = 100-1,000</strong> (for livestock/crops)</li>
+                <li><strong>Error reduction: up to 98.5%</strong></li>
+            </ul>
+        </div>
+
+        <h3>Key Parameters and Their Effects</h3>
+        
+        <table class="parameter-table">
+            <tr>
+                <th>Parameter</th>
+                <th>What It Controls</th>
+                <th>Default</th>
+                <th>Optimal for Maize</th>
+                <th>Impact</th>
+            </tr>
+            <tr>
+                <td><strong>ne</strong></td>
+                <td>Effective population size - controls switch probability in HMM</td>
+                <td>1,000,000</td>
+                <td><strong>1,000</strong></td>
+                <td>🔥 <span class="metric">Huge</span> (error rate: 3.09% → 0.088%)</td>
+            </tr>
+            <tr>
+                <td><strong>buildwindow</strong> (v4.0)</td>
+                <td>Window size for clustering</td>
+                <td>1,200</td>
+                <td>1.5</td>
+                <td>Major (error: 0.201% → 0.044%)</td>
+            </tr>
+            <tr>
+                <td><strong>phase-states</strong> (v5.0/5.1)</td>
+                <td>Number of haplotype states</td>
+                <td>280</td>
+                <td>100-200</td>
+                <td>Moderate</td>
+            </tr>
+            <tr>
+                <td><strong>phase-segment</strong> (v5.0)</td>
+                <td>Minimum segment length</td>
+                <td>4</td>
+                <td>10-30</td>
+                <td>Moderate</td>
+            </tr>
+            <tr>
+                <td><strong>err</strong></td>
+                <td>Allele mismatch probability</td>
+                <td>0.0001</td>
+                <td>0.00001-0.00005</td>
+                <td>Small</td>
+            </tr>
+            <tr>
+                <td><strong>window</strong></td>
+                <td>Window size for HMM</td>
+                <td>40</td>
+                <td>100-200</td>
+                <td>Small-moderate</td>
+            </tr>
+            <tr>
+                <td><strong>iterations</strong></td>
+                <td>Number of iterations</td>
+                <td>12</td>
+                <td>10-25</td>
+                <td>Small</td>
+            </tr>
+        </table>
+
+        <h3>Error Rate Comparisons</h3>
+        
+        <div class="algorithm-box">
+<strong>For UM Imputation (Maize):</strong>
+
+BEAGLE 5.0/5.1 Default:  3.09% error rate
+After ne tuning only:     0.0877% (97% reduction!)
+After full tuning:        0.0868% (98.5% reduction!)
+
+<strong>For Inference (Maize):</strong>
+
+BEAGLE 4.0 Default:       0.201%
+BEAGLE 4.1 Default:       0.255%
+BEAGLE 5.0 Default:       0.0142%
+BEAGLE 5.1 Default:       0.0127%
+
+After tuning (all ~similar): 0.012-0.014%
+        </div>
+
+        <h3>Version-Specific Findings</h3>
+        <ul>
+            <li><strong>BEAGLE 5.0 vs 5.1:</strong> For phasing, 5.0 outperformed 5.1 (2,716 vs 2,540 heterozygous markers per error)</li>
+            <li><strong>BEAGLE 4.0 & 4.1:</strong> Much more dependent on parameter tuning; higher baseline error rates</li>
+            <li><strong>Best overall:</strong> BEAGLE 5.0 for phasing, BEAGLE 5.1 for inference</li>
+        </ul>
+    </div>
+
+    <div class="method-box">
+        <h3>🔬 Additional Investigations</h3>
+
+        <h4>1. Reference Genome Comparison</h4>
+        <ul>
+            <li><strong>Tested:</strong> B73v4 (standard) vs. new flint reference genomes (F7, PE0075)</li>
+            <li><strong>Finding:</strong> Using genetically closer reference reduced "critical markers" (high error) by >50%</li>
+            <li><strong>Reason:</strong> Physical position/ordering affects LD-based imputation</li>
+        </ul>
+
+        <h4>2. Genetic Map vs. Physical Map</h4>
+        <ul>
+            <li><strong>Tested:</strong> Using genetic distances (cM) instead of physical positions (bp)</li>
+            <li><strong>Finding:</strong> Improved accuracy in regions with variable recombination rates</li>
+        </ul>
+
+        <h4>3. Reference Panel Composition</h4>
+        <ul>
+            <li><strong>Question:</strong> Which individuals to include in reference panel?</li>
+            <li><strong>Approach:</strong> Split chicken diversity panel into 10 subpopulations by genetic distance</li>
+            <li><strong>Finding:</strong> 8.5% error reduction by excluding genetically distant individuals</li>
+            <li><strong>Balance:</strong> Need genetic diversity but avoid introducing noise</li>
+        </ul>
+
+        <h4>4. Dosage R-Squared (DR2) Quality Control</h4>
+        <ul>
+            <li>DR2 = measure of imputation confidence</li>
+            <li>Strong correlation between low DR2 and high error rates</li>
+            <li>Can be used to filter unreliable imputed markers</li>
+        </ul>
+    </div>
+
+    <div class="result-box">
+        <h3>📈 Key Results Summary</h3>
+        <div class="key-finding">
+            <strong>Main Achievement:</strong> Reduced UM imputation error rate from 3.09% → 0.0868% (98.5% reduction) just by parameter tuning
+        </div>
+        
+        <ul>
+            <li><strong>Most important parameter:</strong> ne (effective population size)</li>
+            <li><strong>Why it matters:</strong> Low Ne → less switching in HMM → better for related individuals</li>
+            <li><strong>Phasing quality:</strong> 1 error per 2,716 heterozygous markers (BEAGLE 5.0)</li>
+            <li><strong>Applicability:</strong> Tuning essential for ANY livestock or crop dataset</li>
+        </ul>
+
+        <div class="warning">
+            <strong>⚠️ Critical Warning:</strong> Never use BEAGLE default settings for livestock/crop data! Always tune ne parameter at minimum.
+        </div>
+    </div>
+
+    <div class="algorithm-box">
+<strong>Recommended Pipeline for Livestock/Crops:</strong>
+
+1. Choose BEAGLE version:
+   - Use BEAGLE 5.0 for phasing
+   - Use BEAGLE 5.1 for inference
+   
+2. Essential parameter tuning:
+   - ne = 100-1,000 (test range, start with 500)
+   
+3. Additional optimization (if time permits):
+   - phase-states = 100-200
+   - phase-segment = 10-30
+   - window = 100-200
+   
+4. Use genetic map if available
+
+5. Filter reference panel by genetic distance
+
+6. QC with DR2 metric
+    </algorithm-box>
+</div>
+
+<!-- ==================== CHAPTER 4: MoBPS ==================== -->
+
+<div class="chapter-section">
+    <div class="chapter-header">
+        <h2>Chapter 4: MoBPS - Modular Breeding Program Simulator</h2>
+    </div>
+
+    <div class="goal-box">
+        <h3>📍 The Goal</h3>
+        <p><strong>Create a flexible, efficient simulator for breeding programs that can:</strong></p>
+        <ul>
+            <li>Simulate complex breeding schemes with any selection/mating strategy</li>
+            <li>Handle large populations efficiently (memory + speed)</li>
+            <li>Allow users to replace standard functions with custom code</li>
+            <li>Simulate both historical populations and modern breeding programs</li>
+        </ul>
+    </div>
+
+    <div class="method-box">
+        <h3>🏗️ Architecture: The Modular Design</h3>
+
+        <h4>Core Innovation: "Modular" Means Components Can Be Swapped</h4>
+        
+        <div class="step">
+            <h4><span class="step-number">1</span>Population Module</h4>
+            <p><strong>Handles genetics:</strong></p>
+            <ul>
+                <li>Individual-based simulation (not cohort-based)</li>
+                <li>Haplotypes calculated on-the-fly (only store founders + recombination points)</li>
+                <li>Bit-wise storage for memory efficiency</li>
+                <li>Meiosis simulation with recombination and mutation</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h4><span class="step-number">2</span>Selection Module</h4>
+            <p><strong>Who gets selected as parents:</strong></p>
+            <ul>
+                <li>Pre-implemented: Truncation selection, optimum genetic contributions, single-step GBLUP</li>
+                <li>User can plug in: Custom selection functions, machine learning models, any R function</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h4><span class="step-number">3</span>Mating Module</h4>
+            <p><strong>Who mates with whom:</strong></p>
+            <ul>
+                <li>Pre-implemented: Random mating, diallel designs, assortative mating, cock rotation</li>
+                <li>User can specify: Custom mating schemes, avoid inbreeding rules</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h4><span class="step-number">4</span>Phenotyping Module</h4>
+            <p><strong>What traits to measure:</strong></p>
+            <ul>
+                <li>Multiple trait simulation</li>
+                <li>User-defined trait correlations</li>
+                <li>Environmental effects</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="method-box">
+        <h3>💻 Technical Implementation Details</h3>
+
+        <h4>Memory Efficiency: "On-the-fly" Haplotype Generation</h4>
+        <div class="algorithm-box">
+<strong>Problem:</strong> Storing full genomes for thousands of individuals = huge memory
+
+<strong>Solution:</strong> Only store:
+1. Founder haplotypes (original chromosomes)
+2. Recombination points (where crossovers occurred)
+3. Mutation positions
+
+<strong>When needed:</strong> Reconstruct individual's genome by:
+- Starting with founder segments
+- Applying recombination history
+- Adding mutations
+        </div>
+
+        <h4>Speed: Bit-wise Operations + Matrix Multiplication</h4>
+        <ul>
+            <li><strong>Bit-wise storage:</strong> Each allele = 1 bit instead of 1 byte (8x memory savings)</li>
+            <li><strong>miraculix package:</strong> Fast matrix operations using BLAS/LAPACK</li>
+            <li><strong>Result:</strong> Can simulate large populations (thousands of individuals, 500k+ markers)</li>
+        </ul>
+
+        <h4>Flexibility: R Interface + Function Replacement</h4>
+        <div class="code">
+# Standard MoBPS function call
+population <- breeding.diploid(
+  population = population,
+  selection.size = c(50, 50),
+  selection.criteria = "bv"
+)
+
+# Replace with custom selection
+population <- breeding.diploid(
+  population = population,
+  selection.size = c(50, 50),
+  selection.criteria = my_custom_function
+)
+        </div>
+    </div>
+
+    <div class="method-box">
+        <h3>🎯 Example Applications (from Chapter 5)</h3>
+
+        <h4>1. Introgression of Single QTL in Chicken</h4>
+        <p><strong>Question:</strong> How fast can we move a favorable allele from donor to production line?</p>
+        <p><strong>MoBPS simulation:</strong></p>
+        <ul>
+            <li>Start with production line + donor carrying QTL</li>
+            <li>Cross and backcross while selecting for QTL</li>
+            <li>Track: Generations needed, inbreeding, loss of production traits</li>
+        </ul>
+
+        <h4>2. Cock Rotation to Control Inbreeding</h4>
+        <p><strong>Question:</strong> Can rotating males between lines reduce inbreeding without losing genetic gain?</p>
+        <p><strong>MoBPS simulation:</strong></p>
+        <ul>
+            <li>Compare: No rotation vs. rotation every 2-5 generations</li>
+            <li>Track: Inbreeding coefficients, genetic gain, line differentiation</li>
+        </ul>
+
+        <h4>3. Gene Editing in Cow Breeding</h4>
+        <p><strong>Question:</strong> What's the optimal gene editing strategy?</p>
+        <p><strong>MoBPS simulation:</strong></p>
+        <ul>
+            <li>Test: Edit 1 gene vs. 5 genes vs. 10 genes</li>
+            <li>Compare: Speed of genetic gain, inbreeding impact, cost-effectiveness</li>
+            <li>Account for: Off-target effects, editing efficiency</li>
+        </ul>
+
+        <h4>4. MAGIC Population Generation in Maize</h4>
+        <p><strong>Question:</strong> How to maximize diversity while minimizing generations?</p>
+        <p><strong>MoBPS simulation:</strong></p>
+        <ul>
+            <li>Test different intercrossing schemes</li>
+            <li>Measure: Allelic diversity, LD decay, population structure</li>
+            <li>Optimize: Number of founders, mating design, selfing generations</li>
+        </ul>
+    </div>
+
+    <div class="result-box">
+        <h3>📈 Key Features & Benefits</h3>
+        
+        <table class="parameter-table">
+            <tr>
+                <th>Feature</th>
+                <th>Benefit</th>
+            </tr>
+            <tr>
+                <td>Individual-based simulation</td>
+                <td>Full control over each mating, any breeding scheme possible</td>
+            </tr>
+            <tr>
+                <td>On-the-fly haplotype calculation</td>
+                <td>Handle 500k+ markers with reasonable memory</td>
+            </tr>
+            <tr>
+                <td>Modular design</td>
+                <td>Swap out selection/mating methods without rewriting code</td>
+            </tr>
+            <tr>
+                <td>Pre-implemented functions</td>
+                <td>OGC, GBLUP, common mating schemes ready to use</td>
+            </tr>
+            <tr>
+                <td>User function replacement</td>
+                <td>Integrate custom models, ML algorithms, proprietary methods</td>
+            </tr>
+            <tr>
+                <td>Historical + modern simulation</td>
+                <td>Generate founders then simulate complex breeding programs</td>
+            </tr>
+        </table>
+
+        <div class="key-finding">
+            <strong>Why This Matters:</strong> Most existing simulators are either (1) deterministic/cohort-based (fast but limited), or (2) individual-based but rigid. MoBPS combines flexibility with efficiency.
+        </div>
+    </div>
+
+    <div class="algorithm-box">
+<strong>Typical MoBPS Workflow:</strong>
+
+1. Create founder population:
+   - Simulate historical bottlenecks
+   - Generate LD structure
+   - Set up traits, QTLs
+
+2. Design breeding program:
+   - Define generations, cohort sizes
+   - Specify selection method (e.g., GBLUP)
+   - Set mating design
+
+3. Run simulation:
+   - MoBPS executes breeding program
+   - Tracks all individuals, genotypes, phenotypes
+
+4. Analyze results:
+   - Genetic gain per generation
+   - Inbreeding trends
+   - Economic impact
+   - Compare alternative strategies
+    </algorithm-box>
+</div>
+
+<!-- ==================== INTEGRATION ==================== -->
+
+<div class="chapter-section">
+    <div class="chapter-header">
+        <h2>🔗 How the Three Chapters Connect</h2>
+    </div>
+
+    <div class="method-box">
+        <h3>The Complete Pipeline</h3>
+
+        <div class="step">
+            <h4><span class="step-number">1</span>Start: Raw Genotype Data (Chapter 3)</h4>
+            <ul>
+                <li>Genotype individuals with SNP chip or sequencing</li>
+                <li>Have lots of missing data (especially if using low-density chip)</li>
+                <li><strong>Apply BEAGLE with tuned parameters</strong>
+                    <ul>
+                        <li>Set ne = 100-1,000 (not default 1,000,000!)</li>
+                        <li>Tune haplotype cluster parameters</li>
+                        <li>Get accurate phasing</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h4><span class="step-number">2</span>Apply: HaploBlocker (Chapter 2)</h4>
+            <ul>
+                <li>Input: Phased, imputed genotype data</li>
+                <li>Run HaploBlocker to identify haplotype blocks</li>
+                <li>Reduce dimensionality: 500k SNPs → 3k blocks</li>
+                <li><strong>Critical:</strong> Only works if phasing from Step 1 is accurate!</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h4><span class="step-number">3</span>Use: For Genomic Prediction or Simulation (Chapter 4)</h4>
+            <ul>
+                <li><strong>Option A:</strong> Use blocks for genomic prediction (GBLUP with blocks instead of SNPs)</li>
+                <li><strong>Option B:</strong> Simulate breeding programs in MoBPS
+                    <ul>
+                        <li>Use real haplotype structure from HaploBlocker</li>
+                        <li>Or simulate from scratch</li>
+                        <li>Test selection strategies</li>
+                        <li>Optimize breeding schemes</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="warning">
+        <h3>🔄 The Feedback Loop</h3>
+        <p>Poor imputation → Poor phasing → Poor block identification → Worse predictions</p>
+        <p>This is why Chapter 3 is so critical - it's the foundation for everything else!</p>
+    </div>
+</div>
+
+<div style="text-align: center; margin-top: 40px; padding: 25px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 10px;">
+    <h2>🎯 Bottom Line: The Three Tools Working Together</h2>
+    <p style="font-size: 1.1em; margin: 15px 0;">
+        <strong>BEAGLE (tuned)</strong> provides clean, phased data →<br>
+        <strong>HaploBlocker</strong> identifies meaningful patterns →<br>
+        <strong>MoBPS</strong> simulates and optimizes breeding strategies
+    </p>
+    <p style="margin-top: 20px;">
+        Each tool solves a specific bottleneck in modern quantitative genetics.<br>
+        Together, they form a complete analysis pipeline from raw data to breeding decisions.
+    </p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 5: Data Input with zoodata Function</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #6f42c1 0%, #e83e8c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .content {
+            padding: 40px;
+        }
+        .section h2 {
+            color: #6f42c1;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #e1e8ed;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            color: #e83e8c;
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        .code-snippet {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            border-left: 5px solid #6f42c1;
+        }
+        .parameter-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .parameter-box h4 {
+            color: #856404;
+            margin-top: 0;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .comparison-table th {
+            background: linear-gradient(135deg, #6f42c1 0%, #e83e8c 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+        .comparison-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .comparison-table tr:hover {
+            background-color: #e3f2fd;
+        }
+        .workflow-step {
+            background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 5px solid #17a2b8;
+        }
+        .workflow-step h4 {
+            color: #0c5460;
+            margin-top: 0;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #2196f3;
+        }
+        .warning-box {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border: 2px solid #f44336;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Section 5: Data Input with zoodata Function</h1>
+            <p>Comprehensive Guide to Loading and Processing Genetic Data</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>5.1 Overview of the zoodata Function</h2>
+                <p>The <code>zoodata()</code> function is the primary interface for loading genetic data into RZooRoH. It processes various data formats, handles quality control, and prepares data for HBD analysis.</p>
+
+                <div class="highlight-box">
+                    <h4>Key Functions of zoodata:</h4>
+                    <ul>
+                        <li>Reads multiple genetic data formats (GT, GP, PL, AD, VCF, HAPS)</li>
+                        <li>Applies quality filters and MAF thresholds</li>
+                        <li>Estimates allele frequencies</li>
+                        <li>Handles missing data appropriately</li>
+                        <li>Creates zdata objects for analysis</li>
+                    </ul>
+                </div>
+
+                <h2>5.2 Basic Function Syntax</h2>
+                
+                <div class="code-snippet">
+zoodata(file, 
+        zformat = "auto",
+        supcol = 0,
+        chrcol = 1,
+        poscol = 3,
+        allelefreq = NULL,
+        samplefile = NULL,
+        maf = 0.05,
+        freqem = FALSE,
+        haploid = FALSE)
+                </div>
+
+                <h2>5.3 Essential Parameters</h2>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Description</th>
+                            <th>Default</th>
+                            <th>Options</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>file</strong></td>
+                            <td>Path to genetic data file</td>
+                            <td>Required</td>
+                            <td>String path</td>
+                        </tr>
+                        <tr>
+                            <td><strong>zformat</strong></td>
+                            <td>Data format specification</td>
+                            <td>"auto"</td>
+                            <td>"gt", "gp", "pl", "ad", "vcf", "haps"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>supcol</strong></td>
+                            <td>Number of supplementary columns</td>
+                            <td>0</td>
+                            <td>Integer (0-10)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>chrcol</strong></td>
+                            <td>Chromosome column position</td>
+                            <td>1</td>
+                            <td>Integer</td>
+                        </tr>
+                        <tr>
+                            <td><strong>poscol</strong></td>
+                            <td>Position column number</td>
+                            <td>3</td>
+                            <td>Integer</td>
+                        </tr>
+                        <tr>
+                            <td><strong>maf</strong></td>
+                            <td>Minor allele frequency threshold</td>
+                            <td>0.05</td>
+                            <td>0.0 - 0.5</td>
+                        </tr>
+                        <tr>
+                            <td><strong>freqem</strong></td>
+                            <td>Use EM algorithm for allele frequencies</td>
+                            <td>FALSE</td>
+                            <td>TRUE/FALSE</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>5.4 Format-Specific Usage Examples</h2>
+
+                <h3>5.4.1 GT Format (Genotype Calls)</h3>
+                <div class="workflow-step">
+                    <h4>Standard SNP Array Data</h4>
+                    <div class="code-snippet">
+# Load high-quality genotype data
+file1 <- system.file("exdata","BBB_GT_subset.txt", package="RZooRoH")
+data_gt <- zoodata(file1, zformat="gt", supcol=4, chrcol=1, poscol=2)
+
+# Expected output:
+# "Number of positions in original file :: 1000"
+# "Number of positions after MAF filtering :: 950"
+                    </div>
+                </div>
+
+                <h3>5.4.2 GP Format (Genotype Probabilities)</h3>
+                <div class="workflow-step">
+                    <h4>Imputed or Low-Coverage Data</h4>
+                    <div class="code-snippet">
+# Load genotype probability data (Oxford GEN format)
+file2 <- system.file("exdata","BBB_GP_subset.txt", package="RZooRoH")
+data_gp <- zoodata(file2, zformat="gp", supcol=4, chrcol=1, poscol=3)
+
+# Recommended for imputed data or low-coverage sequencing
+# Three probabilities per individual: P(AA), P(AB), P(BB)
+                    </div>
+                </div>
+
+                <h3>5.4.3 PL Format (Phred-Scaled Likelihoods)</h3>
+                <div class="workflow-step">
+                    <h4>VCF-derived Likelihood Data</h4>
+                    <div class="code-snippet">
+# Load Phred-scaled genotype likelihoods
+file3 <- system.file("exdata","BBB_PL_subset.txt", package="RZooRoH")
+data_pl <- zoodata(file3, zformat="pl", supcol=4, chrcol=1, poscol=3)
+
+# PL values: lower = more likely genotype
+# Automatically converted to probabilities internally
+                    </div>
+                </div>
+
+                <h3>5.4.4 AD Format (Allelic Depths)</h3>
+                <div class="workflow-step">
+                    <h4>Raw Sequencing Read Counts</h4>
+                    <div class="code-snippet">
+# Load allelic depth data (read counts)
+file4 <- system.file("exdata","BBB_AD_subset.txt", package="RZooRoH")
+data_ad <- zoodata(file4, zformat="ad", supcol=4, chrcol=1, poscol=3, freqem=TRUE)
+
+# freqem=TRUE recommended for low-coverage sequencing
+# Two values per individual: REF_count, ALT_count
+                    </div>
+                </div>
+
+                <h3>5.4.5 VCF Format (Phased Data)</h3>
+                <div class="workflow-step">
+                    <h4>Phased Genotype Data</h4>
+                    <div class="code-snippet">
+# Load phased VCF data
+file5 <- system.file("exdata","TAF_phased_ex.vcf", package="RZooRoH")
+data_vcf <- zoodata(file5, zformat="vcf")
+
+# Automatically detects VCF structure
+# Preserves phasing information for IBD analysis
+                    </div>
+                </div>
+
+                <h3>5.4.6 HAPS Format (Haplotype Data)</h3>
+                <div class="workflow-step">
+                    <h4>Direct Haplotype Input</h4>
+                    <div class="code-snippet">
+# Load haplotype data
+file6 <- system.file("exdata","Ref22_EX.haps", package="RZooRoH")
+data_haps <- zoodata(file6, zformat="haps", haploid=TRUE)
+
+# haploid=TRUE for haploid organisms
+# For diploid data, use haploid=FALSE (default)
+                    </div>
+                </div>
+
+                <h2>5.5 Advanced Options and Features</h2>
+
+                <h3>5.5.1 Allele Frequency Estimation</h3>
+                <div class="parameter-box">
+                    <h4>EM Algorithm for Frequency Estimation</h4>
+                    <p>For low-quality or uncertain genotype data, use the EM algorithm:</p>
+                    <div class="code-snippet">
+# Enable EM algorithm for better frequency estimation
+data_em <- zoodata(file, zformat="gp", freqem=TRUE)
+
+# Particularly useful for:
+# - Low-coverage sequencing (< 5x)
+# - Highly uncertain genotype probabilities
+# - GP and AD formats
+                    </div>
+                </div>
+
+                <h3>5.5.2 External Allele Frequencies</h3>
+                <div class="workflow-step">
+                    <h4>Using Pre-computed Frequencies</h4>
+                    <div class="code-snippet">
+# Load external allele frequency file
+freqfile <- system.file("exdata","typsfrq.txt", package="RZooRoH")
+frq <- read.table(freqfile, header=FALSE)
+
+# Use external frequencies in analysis
+typfile <- system.file("exdata","typs.txt", package="RZooRoH")
+data_ext_freq <- zoodata(typfile, supcol=4, chrcol=1, poscol=2, 
+                        allelefreq=frq$V1)
+
+# Benefits:
+# - Use frequencies from larger reference panels
+# - Avoid re-estimation for repeated analyses
+# - Better accuracy with small sample sizes
+                    </div>
+                </div>
+
+                <h3>5.5.3 Sample Information</h3>
+                <div class="workflow-step">
+                    <h4>Adding Sample Names</h4>
+                    <div class="code-snippet">
+# Load sample names file
+mysamples <- system.file("exdata","BBB_samples.txt", package="RZooRoH")
+
+# Include sample names in data object
+data_named <- zoodata(file, supcol=4, poscol=2, chrcol=1, 
+                     samplefile=mysamples)
+
+# Sample names appear in results and plots
+# Useful for multi-individual analyses
+                    </div>
+                </div>
+
+                <h2>5.6 Quality Control and Filtering</h2>
+
+                <h3>5.6.1 MAF Filtering</h3>
+                <div class="highlight-box">
+                    <h4>Minor Allele Frequency Control:</h4>
+                    <ul>
+                        <li><strong>Default:</strong> maf=0.05 (removes rare variants)</li>
+                        <li><strong>Relaxed:</strong> maf=0.01 (keeps more variants)</li>
+                        <li><strong>Strict:</strong> maf=0.1 (only common variants)</li>
+                        <li><strong>No filtering:</strong> maf=0 (keep all variants)</li>
+                    </ul>
+                </div>
+
+                <div class="code-snippet">
+# Examples of different MAF thresholds
+data_strict <- zoodata(file, maf=0.1)    # Only common variants
+data_relaxed <- zoodata(file, maf=0.01)  # Include rare variants
+data_all <- zoodata(file, maf=0)         # No MAF filtering
+                </div>
+
+                <h3>5.6.2 Chromosome Filtering</h3>
+                <div class="warning-box">
+                    <h4>Important Note:</h4>
+                    <p>RZooRoH automatically filters out non-autosomal chromosomes (X, Y, MT). Only autosomal chromosomes are used for HBD analysis to avoid complications from sex-linked inheritance patterns.</p>
+                </div>
+
+                <h2>5.7 Output: The zdata Object</h2>
+
+                <h3>5.7.1 zdata Object Structure</h3>
+                <div class="parameter-box">
+                    <h4>Components of zdata Object:</h4>
+                    <ul>
+                        <li><strong>@gp:</strong> Genotype probabilities matrix</li>
+                        <li><strong>@bp:</strong> Base pair positions</li>
+                        <li><strong>@chr:</strong> Chromosome information</li>
+                        <li><strong>@pos_id:</strong> Position identifiers</li>
+                        <li><strong>@freq:</strong> Allele frequencies</li>
+                        <li><strong>@nind:</strong> Number of individuals</li>
+                        <li><strong>@nsnp:</strong> Number of SNPs</li>
+                        <li><strong>@sample_ids:</strong> Sample identifiers</li>
+                    </ul>
+                </div>
+
+                <h3>5.7.2 Accessing zdata Components</h3>
+                <div class="code-snippet">
+# Examine zdata object structure
+str(data_gt)
+
+# Access specific components
+n_individuals <- data_gt@nind
+n_snps <- data_gt@nsnp
+allele_frequencies <- data_gt@freq
+sample_names <- data_gt@sample_ids
+
+# View first few genotype probabilities
+head(data_gt@gp[1:5, 1:10])  # First 5 individuals, 10 SNPs
+                </div>
+
+                <h2>5.8 Troubleshooting Common Issues</h2>
+
+                <h3>5.8.1 File Reading Problems</h3>
+                <div class="workflow-step">
+                    <h4>Common Solutions:</h4>
+                    <ol>
+                        <li><strong>Check file format:</strong> Verify column structure matches expected format</li>
+                        <li><strong>Adjust column parameters:</strong> Set correct chrcol, poscol, supcol values</li>
+                        <li><strong>Verify separator:</strong> Ensure file uses tab or space separation</li>
+                        <li><strong>Check chromosome naming:</strong> Use consistent naming (1,2,3... or chr1,chr2...)</li>
+                    </ol>
+                </div>
+
+                <h3>5.8.2 Data Quality Issues</h3>
+                <div class="workflow-step">
+                    <h4>Warning Messages and Solutions:</h4>
+                    <ul>
+                        <li><strong>"Few individuals for frequency estimation":</strong> Use external frequencies or increase sample size</li>
+                        <li><strong>"High missing data rate":</strong> Check data quality and consider filtering</li>
+                        <li><strong>"No variants pass MAF filter":</strong> Reduce MAF threshold or check allele frequency distribution</li>
+                    </ul>
+                </div>
+
+                <h2>5.9 Best Practices for Data Loading</h2>
+
+                <div class="highlight-box">
+                    <h4>Recommended Workflow:</h4>
+                    <ol>
+                        <li><strong>Start Simple:</strong> Begin with default parameters</li>
+                        <li><strong>Check Output:</strong> Examine number of SNPs and individuals retained</li>
+                        <li><strong>Adjust Parameters:</strong> Modify MAF threshold and other options as needed</li>
+                        <li><strong>Validate Data:</strong> Check allele frequency distribution and missing data patterns</li>
+                        <li><strong>Document Settings:</strong> Record parameters used for reproducibility</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

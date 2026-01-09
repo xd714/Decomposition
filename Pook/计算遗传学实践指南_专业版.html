@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计算遗传学实践指南 - Pook方法实施手册</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+            line-height: 1.8;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: #f8f9fa;
+            color: #2c3e50;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 400;
+        }
+        .subtitle {
+            font-size: 1.2em;
+            margin-top: 15px;
+            opacity: 0.95;
+        }
+        .toc {
+            background: white;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .toc h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .toc li {
+            margin: 12px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        .toc li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+        }
+        .toc a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-size: 1.05em;
+        }
+        .toc a:hover {
+            color: #3498db;
+        }
+        .section {
+            background: white;
+            padding: 40px;
+            margin: 40px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .section-title {
+            font-size: 2em;
+            color: #1e3c72;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        .subsection {
+            margin: 35px 0;
+            padding: 25px;
+            background: #f8f9fa;
+            border-left: 5px solid #3498db;
+            border-radius: 5px;
+        }
+        .subsection h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 1.5em;
+        }
+        .method-box {
+            background: #e8f4f8;
+            border: 3px solid #3498db;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .method-box h4 {
+            margin-top: 0;
+            color: #1e3c72;
+            font-size: 1.3em;
+        }
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: 'Courier New', 'Consolas', monospace;
+            font-size: 0.95em;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+        .command-line {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-family: 'Courier New', 'Consolas', monospace;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+        }
+        .parameter-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .parameter-table th {
+            background: #34495e;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 400;
+        }
+        .parameter-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        .parameter-table tr:hover {
+            background: #f8f9fa;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .warning-box::before {
+            content: "⚠️ 注意：";
+            font-weight: bold;
+            color: #856404;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .tip-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .tip-box::before {
+            content: "💡 技巧：";
+            font-weight: bold;
+            color: #155724;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .error-box {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .error-box h4 {
+            color: #721c24;
+            margin-top: 0;
+        }
+        .workflow-box {
+            background: #f3e5f5;
+            border: 3px solid #9c27b0;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .workflow-box h4 {
+            margin-top: 0;
+            color: #6a1b9a;
+        }
+        .formula {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-family: 'Times New Roman', serif;
+            font-size: 1.2em;
+            text-align: center;
+        }
+        .decision-tree {
+            background: #f8f9fa;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            border: 2px solid #6c757d;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            line-height: 1.8;
+        }
+        .example-output {
+            background: #f5f5f5;
+            border: 2px solid #9e9e9e;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+        }
+        ul, ol {
+            padding-left: 30px;
+        }
+        li {
+            margin: 10px 0;
+        }
+        strong {
+            color: #2c3e50;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📊 计算遗传学实践指南</h1>
+    <div class="subtitle">
+        Pook方法专业实施手册<br>
+        适用于家畜、作物和近交群体的基因组分析
+    </div>
+</div>
+
+<div class="toc">
+    <h2>目录</h2>
+    <ul>
+        <li><a href="#decision">决策树：我应该用哪个方法？</a></li>
+        <li><a href="#haploblockr">方法一：HaploBlocker实施指南</a>
+            <ul style="padding-left: 20px;">
+                <li><a href="#hb-when">何时使用HaploBlocker</a></li>
+                <li><a href="#hb-install">软件安装与环境配置</a></li>
+                <li><a href="#hb-dataprep">数据准备要求</a></li>
+                <li><a href="#hb-params">参数调优策略</a></li>
+                <li><a href="#hb-workflow">完整工作流程</a></li>
+                <li><a href="#hb-troubleshoot">常见问题诊断</a></li>
+            </ul>
+        </li>
+        <li><a href="#beagle">方法二：BEAGLE优化实施指南</a>
+            <ul style="padding-left: 20px;">
+                <li><a href="#beagle-when">何时使用BEAGLE</a></li>
+                <li><a href="#beagle-install">软件版本选择</a></li>
+                <li><a href="#beagle-ne">ne参数估算方法</a></li>
+                <li><a href="#beagle-tuning">系统化调参流程</a></li>
+                <li><a href="#beagle-validation">验证与质量控制</a></li>
+                <li><a href="#beagle-troubleshoot">常见错误处理</a></li>
+            </ul>
+        </li>
+        <li><a href="#mobps">方法三：MoBPS实施指南</a>
+            <ul style="padding-left: 20px;">
+                <li><a href="#mobps-when">何时使用MoBPS</a></li>
+                <li><a href="#mobps-install">安装与依赖</a></li>
+                <li><a href="#mobps-design">模拟方案设计</a></li>
+                <li><a href="#mobps-implement">代码实现示例</a></li>
+                <li><a href="#mobps-analysis">结果分析方法</a></li>
+            </ul>
+        </li>
+        <li><a href="#integration">方法整合：组合使用策略</a></li>
+    </ul>
+</div>
+
+<!-- =================================================================================== -->
+<!-- 决策树 -->
+<!-- =================================================================================== -->
+
+<div class="section" id="decision">
+    <h2 class="section-title">决策树：我应该用哪个方法？</h2>
+
+    <div class="decision-tree">
+<strong>问题诊断流程：</strong>
+
+┌─ 你的主要问题是什么？
+│
+├─ 【数据维度太高，计算太慢】
+│   ├─ 基因组预测模型运行时间 > 24小时？
+│   ├─ GWAS分析内存溢出？
+│   ├─ 需要降维但保留遗传结构？
+│   └─→ <strong>使用 HaploBlocker</strong>
+│       适用于：ssGBLUP, GWAS, 基因组选择
+│       要求：相位化数据，近交群体效果最佳
+│
+├─ 【低密度芯片填补错误率高】
+│   ├─ 使用BEAGLE默认参数错误率 > 2%？
+│   ├─ 群体为家畜、作物或近交品系？
+│   ├─ 有高密度参考面板可用？
+│   └─→ <strong>使用 BEAGLE + ne调优</strong>
+│       关键：估算正确的ne值（100-10,000）
+│       验证：交叉验证评估准确度
+│
+├─ 【需要模拟长期育种效果】
+│   ├─ 测试不同选择策略？
+│   ├─ 评估近交风险？
+│   ├─ 预测遗传进展？
+│   └─→ <strong>使用 MoBPS</strong>
+│       优势：灵活、内存高效
+│       可整合：BEAGLE填补 + HaploBlocker降维
+│
+└─ 【组合使用场景】
+    例如：用BEAGLE填补 → HaploBlocker降维 → MoBPS模拟
+    </div>
+
+    <div class="tip-box">
+        <strong>Pook方法的适用范围：</strong>
+        <ul>
+            <li><strong>最适合：</strong>家畜（奶牛、猪、鸡）、作物（玉米、水稻）、育种群体</li>
+            <li><strong>适合：</strong>近交系、分离群体、家系结构明显的群体</li>
+            <li><strong>不太适合：</strong>大规模人类群体（除非是隔离群体或创始者效应明显）</li>
+            <li><strong>关键判断：</strong>群体中IBD片段是否足够长（>1cM或>1Mb）</li>
+        </ul>
+    </div>
+</div>
+
+<!-- =================================================================================== -->
+<!-- HaploBlocker -->
+<!-- =================================================================================== -->
+
+<div class="section" id="haploblockr">
+    <h2 class="section-title">方法一：HaploBlocker实施指南</h2>
+
+    <div class="subsection" id="hb-when">
+        <h3>1.1 何时使用HaploBlocker？</h3>
+        
+        <div class="method-box">
+            <h4>适用场景</h4>
+            <ol>
+                <li><strong>基因组预测模型计算量大：</strong>
+                    <ul>
+                        <li>ssGBLUP或GBLUP模型在50万标记上运行时间过长</li>
+                        <li>逆矩阵计算或迭代求解耗时超过24小时</li>
+                        <li>单步法（single-step）内存不足</li>
+                    </ul>
+                </li>
+                <li><strong>全基因组关联分析（GWAS）：</strong>
+                    <ul>
+                        <li>多重检验校正阈值过严（50万次检验）</li>
+                        <li>需要降低假阳性率</li>
+                        <li>基于单倍型的关联比SNP更有意义</li>
+                    </ul>
+                </li>
+                <li><strong>基因组选择育种值估计：</strong>
+                    <ul>
+                        <li>需要频繁更新模型（每周/每月）</li>
+                        <li>计算资源有限（普通服务器）</li>
+                        <li>多品种/多性状同时分析</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="warning-box">
+            <strong>不适用的情况：</strong>
+            <ul>
+                <li>群体为大规模无关个体（如人类GWAS）</li>
+                <li>需要保留每个SNP的独立效应（如精细定位）</li>
+                <li>未相位化数据且不便进行相位推断</li>
+                <li>样本量 < 100个个体（效果不明显）</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="subsection" id="hb-install">
+        <h3>1.2 软件安装与环境配置</h3>
+        
+        <div class="code-block">
+<span style="color: #61afef;"># R环境要求</span>
+R版本 >= 4.0.0
+
+<span style="color: #61afef;"># 安装HaploBlocker（从CRAN）</span>
+install.packages("HaploBlocker")
+
+<span style="color: #61afef;"># 或从GitHub安装最新开发版</span>
+install.packages("devtools")
+devtools::install_github("tpook92/HaploBlocker")
+
+<span style="color: #61afef;"># 加载包</span>
+library(HaploBlocker)
+
+<span style="color: #61afef;"># 验证安装</span>
+packageVersion("HaploBlocker")
+<span style="color: #5c6370;"># 应显示版本号，如 '1.5.2'</span>
+        </div>
+
+        <div class="tip-box">
+            <strong>推荐的系统配置：</strong>
+            <ul>
+                <li><strong>内存：</strong>至少16 GB（推荐32 GB用于大数据集）</li>
+                <li><strong>CPU：</strong>多核处理器（HaploBlocker支持并行计算）</li>
+                <li><strong>存储：</strong>至少100 GB可用空间（用于中间文件）</li>
+                <li><strong>操作系统：</strong>Linux/Unix首选（性能最佳），Windows/Mac也支持</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="subsection" id="hb-dataprep">
+        <h3>1.3 数据准备要求</h3>
+        
+        <div class="method-box">
+            <h4>输入数据格式</h4>
+            
+            <p><strong>1. 相位化的单倍型数据（必需）</strong></p>
+            <div class="command-line">
+# VCF格式（推荐）
+格式：标准VCF 4.2，包含相位信息（GT字段用"|"分隔）
+
+示例：
+##fileformat=VCFv4.2
+#CHROM  POS     ID      REF ALT QUAL FILTER INFO FORMAT Ind1    Ind2
+1       1000    snp1    A   G   .    PASS   .    GT     0|1     1|0
+1       2000    snp2    C   T   .    PASS   .    GT     1|1     0|1
+
+# 或自定义矩阵格式
+矩阵：n个单倍型（行）× m个标记（列）
+编码：0/1或A/B
+            </div>
+
+            <p><strong>2. 遗传/物理图谱（强烈推荐）</strong></p>
+            <div class="command-line">
+# 格式：染色体  标记ID  遗传距离(cM)  物理位置(bp)
+chr  marker_id  genetic_pos  physical_pos
+1    snp1       0.0          1000
+1    snp2       0.5          2000
+1    snp3       1.2          3500
+...
+            </div>
+
+            <p><strong>3. 系谱信息（可选，用于验证）</strong></p>
+            <div class="command-line">
+# 格式：个体ID  父亲ID  母亲ID
+individual  sire  dam
+Ind1        S1    D1
+Ind2        S2    D2
+...
+            </div>
+        </div>
+
+        <div class="workflow-box">
+            <h4>数据预处理工作流</h4>
+            
+            <div class="code-block">
+<span style="color: #61afef;"># 第1步：质量控制</span>
+<span style="color: #5c6370;"># 过滤低质量SNP和个体</span>
+plink --bfile raw_data \
+      --geno 0.05 \           <span style="color: #5c6370;"># 缺失率<5%</span>
+      --mind 0.1 \            <span style="color: #5c6370;"># 个体缺失率<10%</span>
+      --maf 0.01 \            <span style="color: #5c6370;"># 最小等位基因频率>1%</span>
+      --hwe 1e-6 \            <span style="color: #5c6370;"># Hardy-Weinberg平衡</span>
+      --make-bed \
+      --out qc_data
+
+<span style="color: #61afef;"># 第2步：相位推断</span>
+<span style="color: #5c6370;"># 如果数据未相位化，使用BEAGLE或SHAPEIT</span>
+beagle gt=qc_data.vcf.gz \
+       out=phased_data \
+       nthreads=8
+
+<span style="color: #61afef;"># 第3步：转换为HaploBlocker格式</span>
+<span style="color: #5c6370;"># 在R中读取VCF</span>
+library(HaploBlocker)
+vcf_to_haplo <- function(vcf_file) {
+  <span style="color: #5c6370;"># 读取VCF</span>
+  vcf <- read.vcfR(vcf_file)
+  
+  <span style="color: #5c6370;"># 提取单倍型矩阵</span>
+  haplo <- extract_haplotypes(vcf)
+  
+  <span style="color: #5c6370;"># 提取图谱信息</span>
+  map <- extract_map(vcf)
+  
+  return(list(haplo = haplo, map = map))
+}
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>常见数据问题：</strong>
+            <ul>
+                <li><strong>相位切换错误：</strong>在长的IBD片段中尤其明显，使用trio数据或长读长测序验证</li>
+                <li><strong>缺失数据：</strong>HaploBlocker对缺失较敏感，建议先填补或过滤缺失率>5%的位点</li>
+                <li><strong>染色体编码不一致：</strong>确保染色体命名统一（1-29 vs chr1-chr29）</li>
+                <li><strong>坐标系统：</strong>确认使用的基因组版本（如牛的UMD3.1 vs ARS-UCD1.2）</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="subsection" id="hb-params">
+        <h3>1.4 参数调优策略</h3>
+        
+        <table class="parameter-table">
+            <tr>
+                <th>参数</th>
+                <th>含义</th>
+                <th>默认值</th>
+                <th>推荐范围</th>
+                <th>如何选择</th>
+            </tr>
+            <tr>
+                <td><strong>window_size</strong></td>
+                <td>每个窗口的SNP数</td>
+                <td>20</td>
+                <td>10-50</td>
+                <td>
+                    • 高密度芯片(>500K): 20-30<br>
+                    • 中密度芯片(50-500K): 15-25<br>
+                    • 低密度芯片(<50K): 10-20<br>
+                    • LD衰减快的群体: 减小<br>
+                    • LD衰减慢的群体: 增大
+                </td>
+            </tr>
+            <tr>
+                <td><strong>max_missmatches</strong></td>
+                <td>窗口内允许的最大错配数</td>
+                <td>1</td>
+                <td>0-3</td>
+                <td>
+                    • 测序数据质量高: 0-1<br>
+                    • 芯片数据: 1-2<br>
+                    • 数据质量一般: 2-3<br>
+                    • 相位错误率高: 增大
+                </td>
+            </tr>
+            <tr>
+                <td><strong>extension_threshold</strong></td>
+                <td>区块延伸的连续性阈值</td>
+                <td>0.975</td>
+                <td>0.90-0.99</td>
+                <td>
+                    • 近交群体(F>0.1): 0.975-0.99<br>
+                    • 中等近交: 0.95-0.975<br>
+                    • 外繁群体: 0.90-0.95<br>
+                    • 追求长区块: 增大<br>
+                    • 追求覆盖率: 减小
+                </td>
+            </tr>
+            <tr>
+                <td><strong>rejoin_threshold</strong></td>
+                <td>重新接纳单倍型的相似度阈值</td>
+                <td>0.99</td>
+                <td>0.95-0.995</td>
+                <td>
+                    • 总是 > extension_threshold<br>
+                    • 严格质控: 0.99-0.995<br>
+                    • 提高覆盖: 0.95-0.98
+                </td>
+            </tr>
+            <tr>
+                <td><strong>min_haplotypes</strong></td>
+                <td>保留节点的最小单倍型数</td>
+                <td>5</td>
+                <td>3-20</td>
+                <td>
+                    • 约为总单倍型数的0.5-2%<br>
+                    • n=500: 5-10<br>
+                    • n=1000: 10-20<br>
+                    • n=5000: 25-50
+                </td>
+            </tr>
+            <tr>
+                <td><strong>min_block_length</strong></td>
+                <td>最短区块长度（SNP数）</td>
+                <td>2个窗口</td>
+                <td>20-100 SNPs</td>
+                <td>
+                    • 取决于标记密度和应用<br>
+                    • GWAS: 可以短一些(20-50)<br>
+                    • 基因组预测: 可以长一些(50-100)
+                </td>
+            </tr>
+            <tr>
+                <td><strong>MCMB</strong></td>
+                <td>区块筛选的最小格子数</td>
+                <td>自适应</td>
+                <td>0.1-1% × n × m</td>
+                <td>
+                    • 自动：n × m / target_blocks<br>
+                    • 手动：实验确定<br>
+                    • 追求少而精: 增大<br>
+                    • 追求高覆盖: 减小
+                </td>
+            </tr>
+        </table>
+
+        <div class="tip-box">
+            <strong>参数调优实践策略：</strong>
+            <ol>
+                <li><strong>先用默认参数：</strong>在一条染色体上快速测试</li>
+                <li><strong>评估结果：</strong>检查区块数量、平均长度、覆盖率</li>
+                <li><strong>针对性调整：</strong>
+                    <ul>
+                        <li>区块太少：降低extension_threshold或MCMB</li>
+                        <li>区块太多：提高MCMB或min_block_length</li>
+                        <li>覆盖率太低：降低各阈值参数</li>
+                        <li>计算太慢：增大window_size</li>
+                    </ul>
+                </li>
+                <li><strong>交叉验证：</strong>用不同参数比较下游分析（GEBV准确度）</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="subsection" id="hb-workflow">
+        <h3>1.5 完整工作流程</h3>
+        
+        <div class="code-block">
+<span style="color: #c678dd;">library</span>(HaploBlocker)
+<span style="color: #c678dd;">library</span>(parallel)
+
+<span style="color: #61afef;">########################################</span>
+<span style="color: #61afef;"># 第1步：数据加载</span>
+<span style="color: #61afef;">########################################</span>
+
+<span style="color: #5c6370;"># 读取VCF文件</span>
+vcf_file <- <span style="color: #98c379;">"phased_data.vcf.gz"</span>
+data <- read_vcf(vcf_file)
+
+<span style="color: #5c6370;"># 或读取自定义格式</span>
+haplo_matrix <- read.table(<span style="color: #98c379;">"haplotypes.txt"</span>, header=<span style="color: #d19a66;">TRUE</span>)
+map_file <- read.table(<span style="color: #98c379;">"genetic_map.txt"</span>, header=<span style="color: #d19a66;">TRUE</span>)
+
+<span style="color: #61afef;">########################################</span>
+<span style="color: #61afef;"># 第2步：窗口聚类与图构建</span>
+<span style="color: #61afef;">########################################</span>
+
+<span style="color: #5c6370;"># 设置参数</span>
+params <- list(
+  window_size = <span style="color: #d19a66;">20</span>,
+  max_missmatches = <span style="color: #d19a66;">1</span>,
+  min_haplotypes = <span style="color: #d19a66;">5</span>,
+  n_cores = <span style="color: #d19a66;">8</span>  <span style="color: #5c6370;"># 并行计算</span>
+)
+
+<span style="color: #5c6370;"># 构建窗口聚类图</span>
+cluster_graph <- build_cluster_graph(
+  haplotypes = haplo_matrix,
+  map = map_file,
+  window_size = params$window_size,
+  max_missmatches = params$max_missmatches,
+  n_cores = params$n_cores
+)
+
+<span style="color: #5c6370;"># 检查图的统计信息</span>
+summary(cluster_graph)
+<span style="color: #5c6370;"># 输出：节点数、边数、平均度等</span>
+
+<span style="color: #61afef;">########################################</span>
+<span style="color: #61afef;"># 第3步：聚类合并优化</span>
+<span style="color: #61afef;">########################################</span>
+
+<span style="color: #5c6370;"># 应用SM, SG, NN操作</span>
+refined_graph <- refine_cluster_graph(
+  cluster_graph,
+  min_haplotypes = params$min_haplotypes,
+  max_iterations = <span style="color: #d19a66;">10</span>,
+  verbose = <span style="color: #d19a66;">TRUE</span>  <span style="color: #5c6370;"># 显示进度</span>
+)
+
+<span style="color: #5c6370;"># 比较优化前后</span>
+cat(<span style="color: #98c379;">"优化前节点数:"</span>, n_nodes(cluster_graph), <span style="color: #98c379;">"\n"</span>)
+cat(<span style="color: #98c379;">"优化后节点数:"</span>, n_nodes(refined_graph), <span style="color: #98c379;">"\n"</span>)
+
+<span style="color: #61afef;">########################################</span>
+<span style="color: #61afef;"># 第4步：区块延伸</span>
+<span style="color: #61afef;">########################################</span>
+
+candidate_blocks <- extend_blocks(
+  graph = refined_graph,
+  extension_threshold = <span style="color: #d19a66;">0.975</span>,
+  rejoin_threshold = <span style="color: #d19a66;">0.99</span>,
+  min_block_length = <span style="color: #d19a66;">40</span>,  <span style="color: #5c6370;"># 至少40个SNP</span>
+  n_cores = <span style="color: #d19a66;">8</span>
+)
+
+cat(<span style="color: #98c379;">"候选区块数:"</span>, length(candidate_blocks), <span style="color: #98c379;">"\n"</span>)
+
+<span style="color: #61afef;">########################################</span>
+<span style="color: #61afef;"># 第5步：区块筛选</span>
+<span style="color: #61afef;">########################################</span>
+
+<span style="color: #5c6370;"># 计算目标区块数（经验公式）</span>
+n_haplotypes <- nrow(haplo_matrix)
+n_markers <- ncol(haplo_matrix)
+target_blocks <- round(n_markers / <span style="color: #d19a66;">150</span>)  <span style="color: #5c6370;"># 约每150个SNP一个区块</span>
+
+<span style="color: #5c6370;"># 计算MCMB阈值</span>
+MCMB <- (n_haplotypes * n_markers) / target_blocks * <span style="color: #d19a66;">0.01</span>
+
+<span style="color: #5c6370;"># 筛选区块</span>
+final_blocks <- filter_blocks(
+  blocks = candidate_blocks,
+  haplotypes = haplo_matrix,
+  MCMB = MCMB,
+  weight_length = <span style="color: #d19a66;">1.0</span>,
+  weight_haplotypes = <span style="color: #d19a66;">1.0</span>
+)
+
+cat(<span style="color: #98c379;">"最终区块数:"</span>, length(final_blocks), <span style="color: #98c379;">"\n"</span>)
+
+<span style="color: #61afef;">########################################</span>
+<span style="color: #61afef;"># 第6步：生成区块-单倍型矩阵</span>
+<span style="color: #61afef;">########################################</span>
+
+block_matrix <- create_block_matrix(
+  blocks = final_blocks,
+  haplotypes = haplo_matrix
+)
+
+<span style="color: #5c6370;"># block_matrix: n个单倍型 × k个区块</span>
+<span style="color: #5c6370;"># 每个元素表示该单倍型是否包含该区块(0/1)</span>
+
+<span style="color: #61afef;">########################################</span>
+<span style="color: #61afef;"># 第7步：保存结果</span>
+<span style="color: #61afef;">########################################</span>
+
+<span style="color: #5c6370;"># 保存区块信息</span>
+save_blocks(final_blocks, file = <span style="color: #98c379;">"haplotype_blocks.rds"</span>)
+
+<span style="color: #5c6370;"># 保存区块矩阵（用于下游分析）</span>
+write.table(block_matrix, 
+            file = <span style="color: #98c379;">"block_matrix.txt"</span>,
+            quote = <span style="color: #d19a66;">FALSE</span>, 
+            row.names = <span style="color: #d19a66;">TRUE</span>, 
+            col.names = <span style="color: #d19a66;">TRUE</span>)
+
+<span style="color: #61afef;">########################################</span>
+<span style="color: #61afef;"># 第8步：质量评估</span>
+<span style="color: #61afef;">########################################</span>
+
+<span style="color: #5c6370;"># 计算统计信息</span>
+stats <- compute_block_statistics(final_blocks, haplo_matrix)
+
+cat(<span style="color: #98c379;">"区块统计:\n"</span>)
+cat(<span style="color: #98c379;">"  平均长度:"</span>, mean(stats$length), <span style="color: #98c379;">"SNPs\n"</span>)
+cat(<span style="color: #98c379;">"  平均单倍型数:"</span>, mean(stats$n_haplotypes), <span style="color: #98c379;">"\n"</span>)
+cat(<span style="color: #98c379;">"  基因组覆盖率:"</span>, stats$coverage, <span style="color: #98c379;">"%\n"</span>)
+cat(<span style="color: #98c379;">"  降维比例:"</span>, (1 - length(final_blocks)/n_markers)*100, <span style="color: #98c379;">"%\n"</span>)
+
+<span style="color: #5c6370;"># 可视化</span>
+plot_block_distribution(final_blocks)
+plot_genome_coverage(final_blocks, map_file)
+        </div>
+
+        <div class="example-output">
+<strong>典型输出示例（玉米，500K SNPs）：</strong>
+
+优化前节点数: 245678
+优化后节点数: 198234
+候选区块数: 48923
+最终区块数: 2856
+
+区块统计:
+  平均长度: 2685 SNPs
+  平均单倍型数: 47.3
+  基因组覆盖率: 94.2%
+  降维比例: 99.4%
+
+计算时间:
+  窗口聚类: 12分钟
+  聚类合并: 3分钟
+  区块延伸: 28分钟
+  区块筛选: 6分钟
+  总计: 49分钟（8核并行）
+        </div>
+    </div>
+
+    <div class="subsection" id="hb-troubleshoot">
+        <h3>1.6 常见问题诊断与解决</h3>
+        
+        <div class="error-box">
+            <h4>问题1：区块数量太少（<目标数量的50%）</h4>
+            <p><strong>可能原因：</strong></p>
+            <ul>
+                <li>MCMB阈值设置过高</li>
+                <li>extension_threshold太严格（>0.99）</li>
+                <li>min_block_length太长</li>
+            </ul>
+            <p><strong>解决方案：</strong></p>
+            <div class="code-block">
+<span style="color: #5c6370;"># 降低MCMB（减少50%）</span>
+MCMB_new <- MCMB * <span style="color: #d19a66;">0.5</span>
+
+<span style="color: #5c6370;"># 或降低延伸阈值</span>
+extension_threshold <- <span style="color: #d19a66;">0.95</span>  <span style="color: #5c6370;"># 从0.975降到0.95</span>
+
+<span style="color: #5c6370;"># 减小最小区块长度</span>
+min_block_length <- <span style="color: #d19a66;">30</span>  <span style="color: #5c6370;"># 从40降到30</span>
+
+<span style="color: #5c6370;"># 重新筛选</span>
+final_blocks <- filter_blocks(candidate_blocks, 
+                              haplo_matrix, 
+                              MCMB = MCMB_new)
+            </div>
+        </div>
+
+        <div class="error-box">
+            <h4>问题2：覆盖率太低（<85%）</h4>
+            <p><strong>可能原因：</strong></p>
+            <ul>
+                <li>数据质量问题（相位错误、缺失）</li>
+                <li>群体LD水平低（外繁群体）</li>
+                <li>参数过于保守</li>
+            </ul>
+            <p><strong>解决方案：</strong></p>
+            <div class="code-block">
+<span style="color: #5c6370;"># 1. 检查数据质量</span>
+check_data_quality <- <span style="color: #c678dd;">function</span>(haplo_matrix) {
+  <span style="color: #5c6370;"># 计算每个SNP的缺失率</span>
+  missing_rate <- apply(haplo_matrix, <span style="color: #d19a66;">2</span>, <span style="color: #c678dd;">function</span>(x) sum(is.na(x))/length(x))
+  
+  <span style="color: #5c6370;"># 计算MAF</span>
+  maf <- apply(haplo_matrix, <span style="color: #d19a66;">2</span>, <span style="color: #c678dd;">function</span>(x) {
+    freq <- mean(x, na.rm=<span style="color: #d19a66;">TRUE</span>)
+    min(freq, <span style="color: #d19a66;">1</span>-freq)
+  })
+  
+  cat(<span style="color: #98c379;">"平均缺失率:"</span>, mean(missing_rate), <span style="color: #98c379;">"\n"</span>)
+  cat(<span style="color: #98c379;">"平均MAF:"</span>, mean(maf), <span style="color: #98c379;">"\n"</span>)
+  
+  <span style="color: #5c6370;"># 过滤</span>
+  keep <- missing_rate < <span style="color: #d19a66;">0.05</span> & maf > <span style="color: #d19a66;">0.01</span>
+  <span style="color: #c678dd;">return</span>(haplo_matrix[, keep])
+}
+
+<span style="color: #5c6370;"># 2. 放宽参数</span>
+params_relaxed <- list(
+  extension_threshold = <span style="color: #d19a66;">0.90</span>,     <span style="color: #5c6370;"># 更宽松</span>
+  rejoin_threshold = <span style="color: #d19a66;">0.95</span>,        <span style="color: #5c6370;"># 更宽松</span>
+  max_missmatches = <span style="color: #d19a66;">2</span>,            <span style="color: #5c6370;"># 允许更多错配</span>
+  min_block_length = <span style="color: #d19a66;">20</span>           <span style="color: #5c6370;"># 更短的区块</span>
+)
+
+<span style="color: #5c6370;"># 3. 考虑使用更小的窗口</span>
+window_size <- <span style="color: #d19a66;">15</span>  <span style="color: #5c6370;"># 从20降到15</span>
+            </div>
+        </div>
+
+        <div class="error-box">
+            <h4>问题3：内存溢出（Memory allocation error）</h4>
+            <p><strong>解决方案：</strong></p>
+            <div class="code-block">
+<span style="color: #5c6370;"># 1. 分染色体处理</span>
+process_by_chromosome <- <span style="color: #c678dd;">function</span>(haplo_matrix, map, chromosomes) {
+  results <- list()
+  
+  <span style="color: #c678dd;">for</span>(chr <span style="color: #c678dd;">in</span> chromosomes) {
+    cat(<span style="color: #98c379;">"Processing chromosome"</span>, chr, <span style="color: #98c379;">"\n"</span>)
+    
+    <span style="color: #5c6370;"># 提取该染色体数据</span>
+    chr_snps <- map$chromosome == chr
+    haplo_chr <- haplo_matrix[, chr_snps]
+    map_chr <- map[chr_snps, ]
+    
+    <span style="color: #5c6370;"># 运行HaploBlocker</span>
+    blocks_chr <- run_haploblockr(haplo_chr, map_chr)
+    results[[chr]] <- blocks_chr
+    
+    <span style="color: #5c6370;"># 释放内存</span>
+    gc()
+  }
+  
+  <span style="color: #c678dd;">return</span>(do.call(c, results))
+}
+
+<span style="color: #5c6370;"># 2. 减少窗口大小（降低峰值内存）</span>
+window_size <- <span style="color: #d19a66;">10</span>  <span style="color: #5c6370;"># 更小的窗口</span>
+
+<span style="color: #5c6370;"># 3. 使用磁盘缓存（牺牲速度换内存）</span>
+options(HaploBlocker.cache = <span style="color: #98c379;">"/tmp/hb_cache"</span>)
+            </div>
+        </div>
+
+        <div class="error-box">
+            <h4>问题4：计算时间过长（>24小时）</h4>
+            <p><strong>解决方案：</strong></p>
+            <div class="code-block">
+<span style="color: #5c6370;"># 1. 增加并行核心数</span>
+n_cores <- detectCores() - <span style="color: #d19a66;">1</span>  <span style="color: #5c6370;"># 使用所有可用核心-1</span>
+
+<span style="color: #5c6370;"># 2. 增大窗口大小（降低计算量）</span>
+window_size <- <span style="color: #d19a66;">30</span>  <span style="color: #5c6370;"># 从20增到30</span>
+
+<span style="color: #5c6370;"># 3. 减少候选区块（更激进的预筛选）</span>
+min_block_rating <- <span style="color: #d19a66;">1000</span>  <span style="color: #5c6370;"># 只保留评分>1000的区块</span>
+
+<span style="color: #5c6370;"># 4. 使用更严格的延伸阈值（早停止）</span>
+extension_threshold <- <span style="color: #d19a66;">0.98</span>  <span style="color: #5c6370;"># 更严格，更快停止</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =================================================================================== -->
+<!-- BEAGLE -->
+<!-- =================================================================================== -->
+
+<div class="section" id="beagle">
+    <h2 class="section-title">方法二：BEAGLE优化实施指南</h2>
+
+    <div class="subsection" id="beagle-when">
+        <h3>2.1 何时使用BEAGLE填补？</h3>
+        
+        <div class="method-box">
+            <h4>适用场景</h4>
+            <ol>
+                <li><strong>低密度到高密度的填补：</strong>
+                    <ul>
+                        <li>目标群体：用低密度芯片（5k-50k）</li>
+                        <li>参考面板：用高密度芯片（500k-3M）</li>
+                        <li>典型成本节省：60-70%</li>
+                    </ul>
+                </li>
+                <li><strong>测序深度优化：</strong>
+                    <ul>
+                        <li>目标群体：低深度测序（0.5-2×）</li>
+                        <li>参考面板：高深度测序（15-30×）或芯片</li>
+                        <li>提高基因型准确度</li>
+                    </ul>
+                </li>
+                <li><strong>跨平台整合：</strong>
+                    <ul>
+                        <li>历史数据：旧芯片版本（50k）</li>
+                        <li>新数据：新芯片版本（770k）</li>
+                        <li>统一到同一标记集</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="warning-box">
+            <strong>关键要求：</strong>
+            <ul>
+                <li><strong>参考面板：</strong>至少100个个体，与目标群体有亲缘关系</li>
+                <li><strong>遗传图谱：</strong>准确的重组率估计（对ne调优至关重要）</li>
+                <li><strong>数据质量：</strong>参考面板的基因型准确度>99%</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="subsection" id="beagle-install">
+        <h3>2.2 软件版本选择</h3>
+        
+        <div class="tip-box">
+            <strong>BEAGLE版本推荐：</strong>
+            <ul>
+                <li><strong>BEAGLE 5.4（2024年最新）：</strong>推荐用于新项目，支持所有优化参数</li>
+                <li><strong>BEAGLE 5.1-5.2：</strong>稳定版本，广泛验证</li>
+                <li><strong>不推荐BEAGLE 4.x：</strong>缺少关键参数（如buildwindow）</li>
+            </ul>
+        </div>
+
+        <div class="command-line">
+# 下载BEAGLE 5.4
+wget https://faculty.washington.edu/browning/beagle/beagle.jar
+
+# 验证安装
+java -jar beagle.jar
+
+# 应显示帮助信息和版本号
+# BEAGLE version 5.4 (4Jul22.46e)
+        </div>
+
+        <div class="tip-box">
+            <strong>系统要求：</strong>
+            <ul>
+                <li><strong>Java：</strong>Java 8或更高版本</li>
+                <li><strong>内存：</strong>推荐16-32 GB（取决于数据量）</li>
+                <li><strong>计算：</strong>BEAGLE自动使用所有可用CPU核心</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="subsection" id="beagle-ne">
+        <h3>2.3 ne参数估算方法</h3>
+        
+        <div class="method-box">
+            <h4>方法1：基于系谱的有效群体大小</h4>
+            
+            <div class="formula">
+                N<sub>e</sub> ≈ 1 / (2 × ΔF)
+            </div>
+            <p>其中 ΔF = 每代近交系数增量</p>
+            
+            <div class="code-block">
+<span style="color: #61afef;"># R代码：从系谱计算Ne</span>
+<span style="color: #c678dd;">library</span>(pedigree)
+
+calculate_ne_from_pedigree <- <span style="color: #c678dd;">function</span>(ped) {
+  <span style="color: #5c6370;"># ped: 数据框，包含 id, sire, dam 列</span>
+  
+  <span style="color: #5c6370;"># 计算每代的近交系数</span>
+  ped <- orderPed(ped)
+  ped$f <- calcInbreeding(ped)
+  
+  <span style="color: #5c6370;"># 按世代分组</span>
+  ped$generation <- calcGeneration(ped)
+  
+  <span style="color: #5c6370;"># 计算每代平均F</span>
+  f_by_gen <- tapply(ped$f, ped$generation, mean, na.rm=<span style="color: #d19a66;">TRUE</span>)
+  
+  <span style="color: #5c6370;"># 计算ΔF（相邻世代的差异）</span>
+  delta_f <- diff(f_by_gen)
+  mean_delta_f <- mean(delta_f, na.rm=<span style="color: #d19a66;">TRUE</span>)
+  
+  <span style="color: #5c6370;"># 估算Ne</span>
+  ne <- <span style="color: #d19a66;">1</span> / (<span style="color: #d19a66;">2</span> * mean_delta_f)
+  
+  cat(<span style="color: #98c379;">"平均ΔF:"</span>, mean_delta_f, <span style="color: #98c379;">"\n"</span>)
+  cat(<span style="color: #98c379;">"估算的Ne:"</span>, ne, <span style="color: #98c379;">"\n"</span>)
+  
+  <span style="color: #c678dd;">return</span>(ne)
+}
+
+<span style="color: #5c6370;"># 示例</span>
+ped <- read.table(<span style="color: #98c379;">"pedigree.txt"</span>, header=<span style="color: #d19a66;">TRUE</span>)
+ne_ped <- calculate_ne_from_pedigree(ped)
+            </div>
+        </div>
+
+        <div class="method-box">
+            <h4>方法2：基于LD衰减的Ne估计</h4>
+            
+            <div class="formula">
+                E[r²] = 1 / (4 × N<sub>e</sub> × c + 1)
+            </div>
+            <p>其中 c = 重组率（摩根）</p>
+            
+            <div class="command-line">
+# 使用PLINK估算LD
+plink --bfile genotypes \
+      --r2 \
+      --ld-window-kb 1000 \
+      --ld-window 99999 \
+      --ld-window-r2 0 \
+      --out ld_results
+
+# 使用SNeP软件估算历史Ne
+# https://github.com/TallMessiWu/SNeP
+./SNeP -ped genotypes.ped -map genotypes.map -out ne_estimate
+            </div>
+
+            <div class="code-block">
+<span style="color: #61afef;"># R代码：从LD数据估算Ne</span>
+estimate_ne_from_ld <- <span style="color: #c678dd;">function</span>(ld_file, map_file) {
+  <span style="color: #5c6370;"># 读取LD数据</span>
+  ld <- read.table(ld_file, header=<span style="color: #d19a66;">TRUE</span>)
+  map <- read.table(map_file, header=<span style="color: #d19a66;">TRUE</span>)
+  
+  <span style="color: #5c6370;"># 计算物理距离和遗传距离</span>
+  ld$dist_bp <- abs(map$bp[ld$SNP_B] - map$bp[ld$SNP_A])
+  ld$dist_cm <- abs(map$cM[ld$SNP_B] - map$cM[ld$SNP_A])
+  ld$dist_morgan <- ld$dist_cm / <span style="color: #d19a66;">100</span>
+  
+  <span style="color: #5c6370;"># 按距离分箱</span>
+  ld$bin <- cut(ld$dist_bp, breaks=seq(<span style="color: #d19a66;">0</span>, max(ld$dist_bp), by=<span style="color: #d19a66;">50000</span>))
+  
+  <span style="color: #5c6370;"># 每个箱计算平均r²和距离</span>
+  ld_summary <- aggregate(cbind(R2, dist_morgan) ~ bin, data=ld, mean)
+  
+  <span style="color: #5c6370;"># 非线性拟合：r² = 1/(4*Ne*c + 1)</span>
+  fit <- nls(R2 ~ <span style="color: #d19a66;">1</span>/(<span style="color: #d19a66;">4</span>*Ne*dist_morgan + <span style="color: #d19a66;">1</span>), 
+             data=ld_summary,
+             start=list(Ne=<span style="color: #d19a66;">1000</span>))
+  
+  ne_ld <- coef(fit)[<span style="color: #98c379;">"Ne"</span>]
+  
+  <span style="color: #5c6370;"># 绘图检查拟合</span>
+  plot(ld_summary$dist_morgan, ld_summary$R2, 
+       xlab=<span style="color: #98c379;">"遗传距离 (Morgan)"</span>, ylab=<span style="color: #98c379;">"r²"</span>)
+  lines(ld_summary$dist_morgan, predict(fit), col=<span style="color: #98c379;">"red"</span>)
+  
+  cat(<span style="color: #98c379;">"基于LD估算的Ne:"</span>, ne_ld, <span style="color: #98c379;">"\n"</span>)
+  <span style="color: #c678dd;">return</span>(ne_ld)
+}
+            </div>
+        </div>
+
+        <div class="method-box">
+            <h4>方法3：交叉验证法（最可靠）</h4>
+            
+            <p><strong>推荐流程：</strong></p>
+            <ol>
+                <li>从系谱或LD估算初始Ne范围</li>
+                <li>在该范围内测试5-10个ne值</li>
+                <li>使用交叉验证评估每个ne的准确度</li>
+                <li>选择错误率最低的ne</li>
+            </ol>
+            
+            <div class="code-block">
+<span style="color: #61afef;">#!/bin/bash</span>
+<span style="color: #61afef;"># BEAGLE交叉验证脚本</span>
+
+<span style="color: #5c6370;"># 假设从系谱估算ne约1000，测试范围300-3000</span>
+ne_values=(<span style="color: #d19a66;">300 500 700 1000 1500 2000 3000</span>)
+
+<span style="color: #c678dd;">for</span> ne <span style="color: #c678dd;">in</span> <span style="color: #98c379;">"${ne_values[@]}"</span>; <span style="color: #c678dd;">do</span>
+    echo <span style="color: #98c379;">"Testing ne=$ne"</span>
+    
+    <span style="color: #5c6370;"># 运行BEAGLE</span>
+    java -Xmx16g -jar beagle.jar \
+        gt=masked_genotypes.vcf.gz \
+        ref=reference_panel.vcf.gz \
+        out=imputed_ne${ne} \
+        ne=${ne} \
+        nthreads=<span style="color: #d19a66;">8</span>
+    
+    <span style="color: #5c6370;"># 计算准确度</span>
+    bcftools view -S validation_samples.txt imputed_ne${ne}.vcf.gz | \
+        vcftools --vcf - \
+                 --diff true_genotypes.vcf.gz \
+                 --diff-discordance-matrix \
+                 --out accuracy_ne${ne}
+<span style="color: #c678dd;">done</span>
+
+<span style="color: #5c6370;"># 汇总结果</span>
+echo <span style="color: #98c379;">"ne,error_rate"</span> > ne_optimization.csv
+<span style="color: #c678dd;">for</span> ne <span style="color: #c678dd;">in</span> <span style="color: #98c379;">"${ne_values[@]}"</span>; <span style="color: #c678dd;">do</span>
+    error=$(grep <span style="color: #98c379;">"overall"</span> accuracy_ne${ne}.diff.discordance | awk <span style="color: #98c379;">'{print $2}'</span>)
+    echo <span style="color: #98c379;">"$ne,$error"</span> >> ne_optimization.csv
+<span style="color: #c678dd;">done</span>
+
+<span style="color: #5c6370;"># 找出最优ne</span>
+best_ne=$(sort -t, -k2 -n ne_optimization.csv | head -<span style="color: #d19a66;">2</span> | tail -<span style="color: #d19a66;">1</span> | cut -d, -f1)
+echo <span style="color: #98c379;">"最优ne值: $best_ne"</span>
+            </div>
+        </div>
+
+        <table class="parameter-table">
+            <tr>
+                <th>群体类型</th>
+                <th>典型Ne范围</th>
+                <th>特征</th>
+                <th>示例</th>
+            </tr>
+            <tr>
+                <td>近交育种群体</td>
+                <td>50-500</td>
+                <td>长IBD片段，高LD</td>
+                <td>荷斯坦奶牛核心群，DH系</td>
+            </tr>
+            <tr>
+                <td>商业育种群</td>
+                <td>500-2000</td>
+                <td>中等IBD长度</td>
+                <td>商品猪群，杂交肉牛</td>
+            </tr>
+            <tr>
+                <td>保种群体</td>
+                <td>100-1000</td>
+                <td>变异度较低</td>
+                <td>地方品种保护群</td>
+            </tr>
+            <tr>
+                <td>作物育种系</td>
+                <td>50-300</td>
+                <td>高近交，长IBD</td>
+                <td>玉米自交系，水稻育种系</td>
+            </tr>
+            <tr>
+                <td>实验群体</td>
+                <td>20-200</td>
+                <td>极长IBD片段</td>
+                <td>小鼠MAGIC群体，F2群体</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="subsection" id="beagle-tuning">
+        <h3>2.4 系统化调参流程</h3>
+        
+        <div class="workflow-box">
+            <h4>完整参数优化工作流</h4>
+            
+            <p><strong>阶段1：准备验证数据集（关键）</strong></p>
+            <div class="code-block">
+<span style="color: #61afef;">#!/bin/bash</span>
+
+<span style="color: #5c6370;"># 1. 选择验证样本（约10-20%的目标样本）</span>
+<span style="color: #5c6370;"># 这些样本应该同时有低密度和高密度数据</span>
+
+<span style="color: #5c6370;"># 2. 从高密度数据中随机遮盖90%的位点</span>
+<span style="color: #5c6370;">#    模拟低密度芯片</span>
+bcftools view -S validation_samples.txt high_density.vcf.gz | \
+    python mask_genotypes.py --keep-fraction 0.10 \
+    > masked_validation.vcf
+
+<span style="color: #5c6370;"># 3. 保存真实的高密度数据作为真值</span>
+bcftools view -S validation_samples.txt high_density.vcf.gz \
+    > truth_validation.vcf.gz
+
+<span style="color: #5c6370;"># 4. 准备参考面板（排除验证样本）</span>
+bcftools view -S ^validation_samples.txt high_density.vcf.gz \
+    > reference_panel.vcf.gz
+            </div>
+
+            <p><strong>阶段2：优化ne（最关键，通常贡献>95%的改进）</strong></p>
+            <div class="command-line">
+# 基于初步估算，测试ne值
+# 假设初始估算ne=1000，测试log尺度上的值
+
+for ne in 100 300 500 700 1000 1500 2000 3000 5000; do
+    java -Xmx16g -jar beagle.jar \
+        gt=masked_validation.vcf \
+        ref=reference_panel.vcf.gz \
+        out=test_ne${ne} \
+        ne=${ne} \
+        iterations=10 \
+        nthreads=8
+    
+    # 计算准确度指标
+    # 1) Concordance rate (一致性比例)
+    # 2) Dosage R² (剂量相关系数)
+    bcftools stats -s validation_samples.txt \
+        test_ne${ne}.vcf.gz truth_validation.vcf.gz \
+        > stats_ne${ne}.txt
+done
+
+# 选择错误率最低的ne作为ne_optimal
+            </div>
+
+            <p><strong>阶段3：优化buildwindow和overlap</strong></p>
+            <div class="command-line">
+# 固定ne为ne_optimal，优化window参数
+ne_optimal=1000  # 从阶段2得到
+
+for buildwindow in 1.0 1.5 2.0 3.0; do
+    for overlap in 2000 3000 4000; do
+        java -Xmx16g -jar beagle.jar \
+            gt=masked_validation.vcf \
+            ref=reference_panel.vcf.gz \
+            out=test_bw${buildwindow}_ov${overlap} \
+            ne=${ne_optimal} \
+            buildwindow=${buildwindow} \
+            overlap=${overlap} \
+            nthreads=8
+        
+        # 评估准确度...
+    done
+done
+            </div>
+
+            <p><strong>阶段4：优化聚类参数（细节调优）</strong></p>
+            <div class="command-line">
+# 固定ne和window，优化cluster参数
+for cluster in 0.001 0.005 0.01 0.05; do
+    for phase_states in 100 200 280 400; do
+        java -Xmx16g -jar beagle.jar \
+            gt=masked_validation.vcf \
+            ref=reference_panel.vcf.gz \
+            out=test_cl${cluster}_ps${phase_states} \
+            ne=${ne_optimal} \
+            buildwindow=${bw_optimal} \
+            cluster=${cluster} \
+            phase-states=${phase_states} \
+            nthreads=8
+    done
+done
+            </div>
+        </div>
+
+        <table class="parameter-table">
+            <tr>
+                <th>参数</th>
+                <th>含义</th>
+                <th>默认值</th>
+                <th>推荐范围</th>
+                <th>选择策略</th>
+            </tr>
+            <tr>
+                <td><strong>ne</strong></td>
+                <td>有效群体大小</td>
+                <td>1,000,000</td>
+                <td>50-10,000</td>
+                <td>
+                    <strong>最关键参数！</strong><br>
+                    • 从系谱/LD估算起始值<br>
+                    • 交叉验证精确优化<br>
+                    • 对最终准确度影响>95%
+                </td>
+            </tr>
+            <tr>
+                <td><strong>buildwindow</strong></td>
+                <td>构建参考图谱的窗口大小(cM)</td>
+                <td>根据ne自适应</td>
+                <td>1.0-4.0</td>
+                <td>
+                    • 近交群体(ne<500): 2.0-4.0<br>
+                    • 一般群体(ne=500-2000): 1.5-2.5<br>
+                    • 外繁群体(ne>2000): 1.0-1.5<br>
+                    • 影响5-10%准确度
+                </td>
+            </tr>
+            <tr>
+                <td><strong>cluster</strong></td>
+                <td>相似度阈值（用于聚类）</td>
+                <td>0.005</td>
+                <td>0.001-0.05</td>
+                <td>
+                    • 高遗传多样性: 0.01-0.05<br>
+                    • 低遗传多样性: 0.001-0.01<br>
+                    • 影响2-5%准确度
+                </td>
+            </tr>
+            <tr>
+                <td><strong>phase-states</strong></td>
+                <td>相位化时的状态数</td>
+                <td>280</td>
+                <td>100-500</td>
+                <td>
+                    • 参考面板小(<500): 100-200<br>
+                    • 参考面板中(500-2000): 200-280<br>
+                    • 参考面板大(>2000): 280-500<br>
+                    • 影响3-5%准确度
+                </td>
+            </tr>
+            <tr>
+                <td><strong>iterations</strong></td>
+                <td>EM算法迭代次数</td>
+                <td>12</td>
+                <td>10-25</td>
+                <td>
+                    • 仅相位化: 15-25<br>
+                    • 仅填补: 10-15<br>
+                    • 一般用默认值即可
+                </td>
+            </tr>
+            <tr>
+                <td><strong>overlap</strong></td>
+                <td>窗口重叠长度(标记数)</td>
+                <td>3000</td>
+                <td>2000-5000</td>
+                <td>
+                    • 标记密度高: 3000-5000<br>
+                    • 标记密度低: 2000-3000<br>
+                    • 主要影响计算时间
+                </td>
+            </tr>
+        </table>
+
+        <div class="tip-box">
+            <strong>参数优化的经验法则：</strong>
+            <ol>
+                <li><strong>80/20原则：</strong>80%的改进来自正确设置ne，20%来自其他参数</li>
+                <li><strong>顺序很重要：</strong>必须先优化ne，再优化其他参数</li>
+                <li><strong>不要过度拟合：</strong>如果验证集准确度提高<0.5%，可能是噪音</li>
+                <li><strong>计算成本：</strong>ne优化需要5-10次运行，总优化需要20-50次运行</li>
+                <li><strong>保存记录：</strong>记录每个参数组合的准确度，绘制优化曲线</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="subsection" id="beagle-validation">
+        <h3>2.5 验证与质量控制</h3>
+        
+        <div class="method-box">
+            <h4>准确度评估指标</h4>
+            
+            <p><strong>1. 基因型一致性（Genotype Concordance）</strong></p>
+            <div class="formula">
+                Concordance = (相同基因型数) / (总比较数)
+            </div>
+            <div class="code-block">
+<span style="color: #5c6370;"># 使用bcftools计算</span>
+bcftools stats imputed.vcf.gz truth.vcf.gz | grep <span style="color: #98c379;">"GCsS"</span>
+
+<span style="color: #5c6370;"># 或使用VCFtools</span>
+vcftools --gzvcf imputed.vcf.gz \
+         --gzdiff truth.vcf.gz \
+         --diff-indv-discordance \
+         --out concordance_check
+            </div>
+
+            <p><strong>2. 等位基因剂量R²（Dosage R²）</strong></p>
+            <div class="formula">
+                R² = cor(剂量<sub>填补</sub>, 剂量<sub>真实</sub>)²
+            </div>
+            <p>剂量 = 次要等位基因的拷贝数（0, 1, 2）或概率加权</p>
+            <div class="code-block">
+<span style="color: #61afef;"># R代码计算Dosage R²</span>
+calculate_dosage_r2 <- <span style="color: #c678dd;">function</span>(imputed_vcf, truth_vcf) {
+  <span style="color: #5c6370;"># 读取VCF（使用vcfR包）</span>
+  imp <- read.vcfR(imputed_vcf)
+  tru <- read.vcfR(truth_vcf)
+  
+  <span style="color: #5c6370;"># 提取剂量（DS字段，如果有；否则从GT计算）</span>
+  imp_dosage <- extract.gt(imp, element=<span style="color: #98c379;">"DS"</span>)
+  tru_dosage <- extract.gt(tru, element=<span style="color: #98c379;">"GT"</span>, as.numeric=<span style="color: #d19a66;">TRUE</span>)
+  
+  <span style="color: #5c6370;"># 按SNP计算R²</span>
+  r2_per_snp <- sapply(<span style="color: #d19a66;">1</span>:nrow(imp_dosage), <span style="color: #c678dd;">function</span>(i) {
+    cor(imp_dosage[i,], tru_dosage[i,], use=<span style="color: #98c379;">"complete.obs"</span>)^<span style="color: #d19a66;">2</span>
+  })
+  
+  <span style="color: #5c6370;"># 按MAF分类报告</span>
+  maf <- apply(tru_dosage, <span style="color: #d19a66;">1</span>, <span style="color: #c678dd;">function</span>(x) {
+    f <- mean(x, na.rm=<span style="color: #d19a66;">TRUE</span>)/<span style="color: #d19a66;">2</span>
+    min(f, <span style="color: #d19a66;">1</span>-f)
+  })
+  
+  cat(<span style="color: #98c379;">"Dosage R² by MAF:\n"</span>)
+  cat(<span style="color: #98c379;">"  MAF < 0.05:"</span>, mean(r2_per_snp[maf < <span style="color: #d19a66;">0.05</span>], na.rm=<span style="color: #d19a66;">TRUE</span>), <span style="color: #98c379;">"\n"</span>)
+  cat(<span style="color: #98c379;">"  MAF 0.05-0.20:"</span>, mean(r2_per_snp[maf >= <span style="color: #d19a66;">0.05</span> & maf < <span style="color: #d19a66;">0.20</span>], na.rm=<span style="color: #d19a66;">TRUE</span>), <span style="color: #98c379;">"\n"</span>)
+  cat(<span style="color: #98c379;">"  MAF >= 0.20:"</span>, mean(r2_per_snp[maf >= <span style="color: #d19a66;">0.20</span>], na.rm=<span style="color: #d19a66;">TRUE</span>), <span style="color: #98c379;">"\n"</span>)
+  cat(<span style="color: #98c379;">"  Overall:"</span>, mean(r2_per_snp, na.rm=<span style="color: #d19a66;">TRUE</span>), <span style="color: #98c379;">"\n"</span>)
+  
+  <span style="color: #c678dd;">return</span>(r2_per_snp)
+}
+            </div>
+
+            <p><strong>3. 信息内容（INFO Score）</strong></p>
+            <p>BEAGLE自动计算每个位点的INFO分数（0-1），表示填补的确信度</p>
+            <div class="code-block">
+<span style="color: #5c6370;"># 提取INFO分数</span>
+bcftools query -f <span style="color: #98c379;">'%CHROM\t%POS\t%INFO/INFO\n'</span> imputed.vcf.gz > info_scores.txt
+
+<span style="color: #5c6370;"># 过滤低质量填补位点</span>
+bcftools view -i <span style="color: #98c379;">'INFO>0.8'</span> imputed.vcf.gz -Oz -o imputed_filtered.vcf.gz
+
+<span style="color: #5c6370;"># 统计INFO分布</span>
+bcftools query -f <span style="color: #98c379;">'%INFO/INFO\n'</span> imputed.vcf.gz | \
+    awk <span style="color: #98c379;">'{sum+=$1; count++} END {print "Mean INFO:", sum/count}'</span>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>质量控制阈值建议：</strong>
+            <ul>
+                <li><strong>Dosage R² > 0.8：</strong>高质量填补，可用于基因组选择</li>
+                <li><strong>Dosage R² 0.5-0.8：</strong>中等质量，可用但需谨慎</li>
+                <li><strong>Dosage R² < 0.5：</strong>低质量，不推荐使用</li>
+                <li><strong>INFO > 0.8：</strong>推荐用于下游分析</li>
+                <li><strong>MAF < 0.01：</strong>罕见变异填补困难，建议过滤</li>
+            </ul>
+        </div>
+
+        <div class="tip-box">
+            <strong>按染色体/区域分析准确度：</strong>
+            <div class="code-block">
+<span style="color: #61afef;"># 识别填补困难的区域</span>
+for chr in {1..29}; do
+    bcftools view -r chr${chr} imputed.vcf.gz | \
+        bcftools query -f '%POS\t%INFO/INFO\n' | \
+        awk -v chr=$chr '{if($2<0.7) print chr"\t"$1"\t"$2}' >> low_info_regions.txt
+done
+
+<span style="color: #5c6370;"># 可能的原因：</span>
+<span style="color: #5c6370;"># 1. 该区域LD较低</span>
+<span style="color: #5c6370;"># 2. 结构变异或CNV</span>
+<span style="color: #5c6370;"># 3. 参考面板在该区域多样性不足</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="subsection" id="beagle-troubleshoot">
+        <h3>2.6 常见错误处理</h3>
+        
+        <div class="error-box">
+            <h4>错误1：内存不足（OutOfMemoryError）</h4>
+            <p><strong>症状：</strong>Java heap space错误</p>
+            <p><strong>解决方案：</strong></p>
+            <div class="command-line">
+# 增加内存分配（推荐至少16GB）
+java -Xmx32g -jar beagle.jar ...
+
+# 如果仍不够，分染色体运行
+for chr in {1..29}; do
+    bcftools view -r chr${chr} target.vcf.gz > chr${chr}.vcf
+    bcftools view -r chr${chr} ref.vcf.gz > ref_chr${chr}.vcf
+    
+    java -Xmx16g -jar beagle.jar \
+        gt=chr${chr}.vcf \
+        ref=ref_chr${chr}.vcf \
+        out=imputed_chr${chr}
+done
+
+# 合并结果
+bcftools concat imputed_chr*.vcf.gz -Oz -o imputed_all.vcf.gz
+            </div>
+        </div>
+
+        <div class="error-box">
+            <h4>错误2：准确度仍然很低（<0.7）</h4>
+            <p><strong>可能原因和解决方案：</strong></p>
+            <ul>
+                <li><strong>参考面板太小或不相关：</strong>
+                    <ul>
+                        <li>增加参考面板样本（目标：>100个）</li>
+                        <li>确保参考面板与目标群体有亲缘关系</li>
+                        <li>检查参考面板的基因型质量</li>
+                    </ul>
+                </li>
+                <li><strong>遗传图谱不准确：</strong>
+                    <ul>
+                        <li>使用该群体特异的重组率估计</li>
+                        <li>检查图谱是否匹配基因组版本</li>
+                    </ul>
+                </li>
+                <li><strong>ne参数仍然不对：</strong>
+                    <ul>
+                        <li>扩大ne搜索范围（尝试50-10,000）</li>
+                        <li>检查是否有分层结构（需要分开优化）</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="error-box">
+            <h4>错误3：运行时间过长（>7天）</h4>
+            <p><strong>优化策略：</strong></p>
+            <div class="command-line">
+# 1. 增加线程数（BEAGLE自动使用所有核心）
+nthreads=$(nproc)
+
+# 2. 调整window参数加速
+java -jar beagle.jar \
+    ... \
+    window=50000 \      # 增大窗口（默认40000）
+    overlap=2000 \      # 减小重叠（默认3000）
+    nthreads=${nthreads}
+
+# 3. 使用GPU加速版本（如果可用）
+# BEAGLE-GPU: https://github.com/takashitaniguchi/beagle-gpu
+
+# 4. 分批处理样本
+# 如果有10,000个目标样本，分成10批次，每批1000个
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =================================================================================== -->
+<!-- MoBPS -->
+<!-- =================================================================================== -->
+
+<div class="section" id="mobps">
+    <h2 class="section-title">方法三：MoBPS实施指南</h2>
+
+    <div class="subsection" id="mobps-when">
+        <h3>3.1 何时使用MoBPS？</h3>
+        
+        <div class="method-box">
+            <h4>典型应用场景</h4>
+            <ol>
+                <li><strong>育种方案比较：</strong>
+                    <ul>
+                        <li>测试不同选择强度（5% vs 10% vs 20%）</li>
+                        <li>比较选择方法（GBLUP vs ssGBLUP vs OGC）</li>
+                        <li>评估基因编辑策略</li>
+                    </ul>
+                </li>
+                <li><strong>遗传参数敏感性分析：</strong>
+                    <ul>
+                        <li>遗传力对遗传进展的影响</li>
+                        <li>性状间相关对多性状选择的影响</li>
+                        <li>QTL效应大小对基因组选择准确度的影响</li>
+                    </ul>
+                </li>
+                <li><strong>长期育种效果预测：</strong>
+                    <ul>
+                        <li>20-50年的遗传进展</li>
+                        <li>近交系数累积</li>
+                        <li>遗传变异损失</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="warning-box">
+            <strong>MoBPS的局限性：</strong>
+            <ul>
+                <li><strong>简化假设：</strong>不能完全模拟复杂的生物学过程（如表观遗传）</li>
+                <li><strong>计算限制：</strong>模拟大规模群体（>10,000个体）×长时间（>100代）仍然有挑战</li>
+                <li><strong>参数依赖：</strong>结果依赖于输入的遗传参数（遗传力、QTL等）的准确性</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="subsection" id="mobps-install">
+        <h3>3.2 安装与依赖</h3>
+        
+        <div class="code-block">
+<span style="color: #61afef;"># R环境要求</span>
+R版本 >= 4.0.0
+
+<span style="color: #61afef;"># 安装MoBPS</span>
+install.packages(<span style="color: #98c379;">"MoBPS"</span>)
+
+<span style="color: #61afef;"># 或从GitHub安装最新版</span>
+devtools::install_github(<span style="color: #98c379;">"tpook92/MoBPS"</span>)
+
+<span style="color: #61afef;"># 加载包</span>
+<span style="color: #c678dd;">library</span>(MoBPS)
+
+<span style="color: #61afef;"># 验证安装</span>
+packageVersion(<span style="color: #98c379;">"MoBPS"</span>)
+
+<span style="color: #61afef;"># 可选：安装可视化和分析包</span>
+install.packages(c(<span style="color: #98c379;">"ggplot2"</span>, <span style="color: #98c379;">"dplyr"</span>, <span style="color: #98c379;">"reshape2"</span>))
+        </div>
+    </div>
+
+    <div class="subsection" id="mobps-design">
+        <h3>3.3 模拟方案设计</h3>
+        
+        <div class="method-box">
+            <h4>第1步：定义基础群体</h4>
+            
+            <div class="code-block">
+<span style="color: #c678dd;">library</span>(MoBPS)
+
+<span style="color: #5c6370;"># 创建基础群体</span>
+population <- creating.diploid(
+  nindi = <span style="color: #d19a66;">1000</span>,              <span style="color: #5c6370;"># 创始个体数</span>
+  nsnp = <span style="color: #d19a66;">50000</span>,             <span style="color: #5c6370;"># SNP标记数</span>
+  n.additive = <span style="color: #d19a66;">100</span>,         <span style="color: #5c6370;"># 加性QTL数</span>
+  n.dominant = <span style="color: #d19a66;">0</span>,           <span style="color: #5c6370;"># 显性QTL数</span>
+  n.equal.random = <span style="color: #d19a66;">0</span>,       <span style="color: #5c6370;"># 等效应QTL数</span>
+  
+  <span style="color: #5c6370;"># 染色体结构</span>
+  chr.nr = <span style="color: #d19a66;">29</span>,              <span style="color: #5c6370;"># 染色体数（如牛）</span>
+  chr.length = c(<span style="color: #d19a66;">1.58</span>, <span style="color: #d19a66;">1.36</span>, ..., <span style="color: #d19a66;">0.42</span>),  <span style="color: #5c6370;"># 每条染色体长度(M)</span>
+  
+  <span style="color: #5c6370;"># 遗传参数</span>
+  bve = <span style="color: #d19a66;">TRUE</span>,               <span style="color: #5c6370;"># 启用育种值估计</span>
+  obs_var = <span style="color: #d19a66;">0.5</span>,            <span style="color: #5c6370;"># 残差方差（控制遗传力）</span>
+  
+  <span style="color: #5c6370;"># 变异参数</span>
+  snp.base = <span style="color: #98c379;">"random"</span>,       <span style="color: #5c6370;"># SNP等位基因频率</span>
+  qtl.base = <span style="color: #98c379;">"random"</span>,       <span style="color: #5c6370;"># QTL等位基因频率</span>
+  qtl.distance = <span style="color: #98c379;">"equal"</span>,    <span style="color: #5c6370;"># QTL均匀分布</span>
+  
+  <span style="color: #5c6370;"># 突变率</span>
+  mutation.rate = <span style="color: #d19a66;">1e-8</span>,     <span style="color: #5c6370;"># 每碱基每代</span>
+  
+  <span style="color: #5c6370;"># 随机种子（可重复）</span>
+  random.seed = <span style="color: #d19a66;">12345</span>
+)
+
+<span style="color: #5c6370;"># 查看群体信息</span>
+summary.population(population)
+            </div>
+        </div>
+
+        <div class="method-box">
+            <h4>第2步：定义性状架构（单性状示例）</h4>
+            
+            <div class="code-block">
+<span style="color: #5c6370;"># 方案A：简单的加性模型（遗传力0.3）</span>
+population <- creating.trait(
+  population,
+  n.additive = <span style="color: #d19a66;">100</span>,          <span style="color: #5c6370;"># 100个QTL</span>
+  base.bv = <span style="color: #d19a66;">100</span>,            <span style="color: #5c6370;"># 基础育种值</span>
+  var.bv = <span style="color: #d19a66;">10</span>,             <span style="color: #5c6370;"># 遗传方差</span>
+  var.residual = <span style="color: #d19a66;">23.33</span>,     <span style="color: #5c6370;"># 残差方差</span>
+                                    <span style="color: #5c6370;"># h² = 10/(10+23.33) = 0.3</span>
+  name = <span style="color: #98c379;">"milk_yield"</span>
+)
+
+<span style="color: #5c6370;"># 方案B：现实的性状（从真实数据估算参数）</span>
+<span style="color: #5c6370;"># 假设从GWAS得到QTL效应</span>
+qtl_effects <- read.table(<span style="color: #98c379;">"gwas_significant_snps.txt"</span>, header=<span style="color: #d19a66;">TRUE</span>)
+
+population <- creating.trait(
+  population,
+  real.bv.add = qtl_effects$effect,  <span style="color: #5c6370;"># 使用真实QTL效应</span>
+  trait.name = <span style="color: #98c379;">"milk_yield"</span>
+)
+            </div>
+        </div>
+
+        <div class="method-box">
+            <h4>第3步：定义育种方案（多种策略对比）</h4>
+            
+            <div class="code-block">
+<span style="color: #5c6370;">###############################################</span>
+<span style="color: #5c6370;"># 策略1：传统表型选择（作为基线）</span>
+<span style="color: #5c6370;">###############################################</span>
+phenotypic_selection <- <span style="color: #c678dd;">function</span>(population, gen) {
+  <span style="color: #c678dd;">for</span>(generation <span style="color: #c678dd;">in</span> <span style="color: #d19a66;">1</span>:gen) {
+    <span style="color: #5c6370;"># 表型记录</span>
+    population <- breeding.diploid(
+      population,
+      phenotyping.gen = generation,
+      phenotyping.trait = <span style="color: #98c379;">"milk_yield"</span>
+    )
+    
+    <span style="color: #5c6370;"># 基于表型选择（前10%）</span>
+    population <- breeding.diploid(
+      population,
+      selection.size = c(<span style="color: #d19a66;">50</span>, <span style="color: #d19a66;">50</span>),    <span style="color: #5c6370;"># 50公50母</span>
+      selection.criteria = <span style="color: #98c379;">"pheno"</span>,
+      selection.trait = <span style="color: #98c379;">"milk_yield"</span>,
+      selection.f = selection.index,
+      breeding.size = c(<span style="color: #d19a66;">500</span>, <span style="color: #d19a66;">500</span>)   <span style="color: #5c6370;"># 产生新一代</span>
+    )
+  }
+  <span style="color: #c678dd;">return</span>(population)
+}
+
+<span style="color: #5c6370;">###############################################</span>
+<span style="color: #5c6370;"># 策略2：基因组选择（GBLUP）</span>
+<span style="color: #5c6370;">###############################################</span>
+genomic_selection <- <span style="color: #c678dd;">function</span>(population, gen) {
+  <span style="color: #c678dd;">for</span>(generation <span style="color: #c678dd;">in</span> <span style="color: #d19a66;">1</span>:gen) {
+    <span style="color: #5c6370;"># 建立参考群体（前几代有表型）</span>
+    <span style="color: #c678dd;">if</span>(generation <= <span style="color: #d19a66;">5</span>) {
+      population <- breeding.diploid(
+        population,
+        phenotyping.gen = generation,
+        phenotyping.trait = <span style="color: #98c379;">"milk_yield"</span>
+      )
+    }
+    
+    <span style="color: #5c6370;"># 估计GEBV</span>
+    population <- breeding.diploid(
+      population,
+      bve = <span style="color: #d19a66;">TRUE</span>,
+      bve.gen = generation,
+      bve.cohorts = paste0(<span style="color: #98c379;">"Cohort_"</span>, <span style="color: #d19a66;">1</span>:generation),
+      bve.traits = <span style="color: #98c379;">"milk_yield"</span>,
+      bve.type = <span style="color: #98c379;">"genomic"</span>        <span style="color: #5c6370;"># GBLUP</span>
+    )
+    
+    <span style="color: #5c6370;"># 基于GEBV选择</span>
+    population <- breeding.diploid(
+      population,
+      selection.size = c(<span style="color: #d19a66;">50</span>, <span style="color: #d19a66;">50</span>),
+      selection.criteria = <span style="color: #98c379;">"bve"</span>,
+      selection.trait = <span style="color: #98c379;">"milk_yield"</span>,
+      breeding.size = c(<span style="color: #d19a66;">500</span>, <span style="color: #d19a66;">500</span>)
+    )
+  }
+  <span style="color: #c678dd;">return</span>(population)
+}
+
+<span style="color: #5c6370;">###############################################</span>
+<span style="color: #5c6370;"># 策略3：最优贡献选择（OGC）控制近交</span>
+<span style="color: #5c6370;">###############################################</span>
+ogc_selection <- <span style="color: #c678dd;">function</span>(population, gen, max_delta_f = <span style="color: #d19a66;">0.01</span>) {
+  <span style="color: #c678dd;">for</span>(generation <span style="color: #c678dd;">in</span> <span style="color: #d19a66;">1</span>:gen) {
+    <span style="color: #5c6370;"># GEBV估计（同策略2）</span>
+    population <- breeding.diploid(
+      population,
+      bve = <span style="color: #d19a66;">TRUE</span>,
+      bve.gen = generation,
+      bve.type = <span style="color: #98c379;">"genomic"</span>
+    )
+    
+    <span style="color: #5c6370;"># OGC选择（约束近交增量）</span>
+    population <- breeding.diploid(
+      population,
+      selection.algorithm = <span style="color: #98c379;">"optimal.contribution"</span>,
+      selection.size = c(<span style="color: #d19a66;">50</span>, <span style="color: #d19a66;">50</span>),
+      selection.criteria = <span style="color: #98c379;">"bve"</span>,
+      constraint.inbreeding = max_delta_f,  <span style="color: #5c6370;"># 关键参数！</span>
+      breeding.size = c(<span style="color: #d19a66;">500</span>, <span style="color: #d19a66;">500</span>)
+    )
+  }
+  <span style="color: #c678dd;">return</span>(population)
+}
+            </div>
+        </div>
+    </div>
+
+    <div class="subsection" id="mobps-implement">
+        <h3>3.4 完整实施示例：比较三种育种策略</h3>
+        
+        <div class="code-block">
+<span style="color: #c678dd;">library</span>(MoBPS)
+<span style="color: #c678dd;">library</span>(ggplot2)
+
+<span style="color: #5c6370;">########################################</span>
+<span style="color: #5c6370;"># 第1步：初始化模拟</span>
+<span style="color: #5c6370;">########################################</span>
+
+n_replicates <- <span style="color: #d19a66;">20</span>      <span style="color: #5c6370;"># 重复次数（获得统计显著性）</span>
+n_generations <- <span style="color: #d19a66;">20</span>    <span style="color: #5c6370;"># 模拟代数</span>
+
+<span style="color: #5c6370;"># 存储结果</span>
+results <- list(
+  pheno_sel = vector(<span style="color: #98c379;">"list"</span>, n_replicates),
+  geno_sel = vector(<span style="color: #98c379;">"list"</span>, n_replicates),
+  ogc_sel = vector(<span style="color: #98c379;">"list"</span>, n_replicates)
+)
+
+<span style="color: #5c6370;">########################################</span>
+<span style="color: #5c6370;"># 第2步：运行模拟（并行加速）</span>
+<span style="color: #5c6370;">########################################</span>
+
+<span style="color: #c678dd;">library</span>(parallel)
+cl <- makeCluster(detectCores() - <span style="color: #d19a66;">1</span>)
+
+<span style="color: #c678dd;">for</span>(rep <span style="color: #c678dd;">in</span> <span style="color: #d19a66;">1</span>:n_replicates) {
+  cat(<span style="color: #98c379;">"重复"</span>, rep, <span style="color: #98c379;">"/\n", n_replicates, "\n"</span>)
+  
+  <span style="color: #5c6370;"># 创建相同的基础群体（用相同种子）</span>
+  pop_base <- creating.diploid(
+    nindi = <span style="color: #d19a66;">1000</span>,
+    nsnp = <span style="color: #d19a66;">50000</span>,
+    n.additive = <span style="color: #d19a66;">100</span>,
+    chr.nr = <span style="color: #d19a66;">29</span>,
+    random.seed = rep * <span style="color: #d19a66;">1000</span>  <span style="color: #5c6370;"># 每个重复不同的种子</span>
+  )
+  
+  <span style="color: #5c6370;"># 添加性状</span>
+  pop_base <- creating.trait(
+    pop_base,
+    n.additive = <span style="color: #d19a66;">100</span>,
+    base.bv = <span style="color: #d19a66;">100</span>,
+    var.bv = <span style="color: #d19a66;">10</span>,
+    var.residual = <span style="color: #d19a66;">23.33</span>,  <span style="color: #5c6370;"># h²=0.3</span>
+    name = <span style="color: #98c379;">"milk_yield"</span>
+  )
+  
+  <span style="color: #5c6370;"># 策略1：表型选择</span>
+  pop1 <- copy.population(pop_base)
+  pop1 <- phenotypic_selection(pop1, n_generations)
+  results$pheno_sel[[rep]] <- pop1
+  
+  <span style="color: #5c6370;"># 策略2：基因组选择</span>
+  pop2 <- copy.population(pop_base)
+  pop2 <- genomic_selection(pop2, n_generations)
+  results$geno_sel[[rep]] <- pop2
+  
+  <span style="color: #5c6370;"># 策略3：OGC</span>
+  pop3 <- copy.population(pop_base)
+  pop3 <- ogc_selection(pop3, n_generations, max_delta_f = <span style="color: #d19a66;">0.01</span>)
+  results$ogc_sel[[rep]] <- pop3
+  
+  <span style="color: #5c6370;"># 释放内存</span>
+  gc()
+}
+
+stopCluster(cl)
+
+<span style="color: #5c6370;">########################################</span>
+<span style="color: #5c6370;"># 第3步：提取和分析结果</span>
+<span style="color: #5c6370;">########################################</span>
+
+extract_metrics <- <span style="color: #c678dd;">function</span>(population, strategy_name) {
+  <span style="color: #5c6370;"># 提取每代的统计量</span>
+  gens <- <span style="color: #d19a66;">1</span>:get.ngeneration(population)
+  
+  metrics <- data.frame(
+    generation = gens,
+    strategy = strategy_name,
+    
+    <span style="color: #5c6370;"># 遗传进展</span>
+    mean_bv = sapply(gens, <span style="color: #c678dd;">function</span>(g) {
+      mean(get.bv(population, gen=g))
+    }),
+    
+    <span style="color: #5c6370;"># 遗传变异</span>
+    var_bv = sapply(gens, <span style="color: #c678dd;">function</span>(g) {
+      var(get.bv(population, gen=g))
+    }),
+    
+    <span style="color: #5c6370;"># 近交系数</span>
+    mean_f = sapply(gens, <span style="color: #c678dd;">function</span>(g) {
+      mean(get.inbreeding(population, gen=g))
+    }),
+    
+    <span style="color: #5c6370;"># 选择准确度（如果有表型）</span>
+    accuracy = sapply(gens, <span style="color: #c678dd;">function</span>(g) {
+      bv <- get.bv(population, gen=g)
+      pheno <- get.pheno(population, gen=g)
+      <span style="color: #c678dd;">if</span>(all(!is.na(pheno))) {
+        cor(bv, pheno)
+      } <span style="color: #c678dd;">else</span> {
+        <span style="color: #d19a66;">NA</span>
+      }
+    })
+  )
+  
+  <span style="color: #c678dd;">return</span>(metrics)
+}
+
+<span style="color: #5c6370;"># 提取所有重复的结果</span>
+all_metrics <- list()
+<span style="color: #c678dd;">for</span>(rep <span style="color: #c678dd;">in</span> <span style="color: #d19a66;">1</span>:n_replicates) {
+  m1 <- extract_metrics(results$pheno_sel[[rep]], <span style="color: #98c379;">"Phenotypic"</span>)
+  m2 <- extract_metrics(results$geno_sel[[rep]], <span style="color: #98c379;">"Genomic"</span>)
+  m3 <- extract_metrics(results$ogc_sel[[rep]], <span style="color: #98c379;">"OGC"</span>)
+  
+  m1$replicate <- rep
+  m2$replicate <- rep
+  m3$replicate <- rep
+  
+  all_metrics[[rep]] <- rbind(m1, m2, m3)
+}
+
+metrics_df <- do.call(rbind, all_metrics)
+
+<span style="color: #5c6370;">########################################</span>
+<span style="color: #5c6370;"># 第4步：统计分析和可视化</span>
+<span style="color: #5c6370;">########################################</span>
+
+<span style="color: #c678dd;">library</span>(dplyr)
+
+<span style="color: #5c6370;"># 计算平均值和标准误</span>
+summary_stats <- metrics_df %>%
+  group_by(generation, strategy) %>%
+  summarise(
+    bv_mean = mean(mean_bv),
+    bv_se = sd(mean_bv) / sqrt(n()),
+    f_mean = mean(mean_f),
+    f_se = sd(mean_f) / sqrt(n()),
+    var_mean = mean(var_bv),
+    var_se = sd(var_bv) / sqrt(n())
+  )
+
+<span style="color: #5c6370;"># 图1：遗传进展</span>
+p1 <- ggplot(summary_stats, aes(x=generation, y=bv_mean, color=strategy)) +
+  geom_line(size=<span style="color: #d19a66;">1.2</span>) +
+  geom_ribbon(aes(ymin=bv_mean-bv_se, ymax=bv_mean+bv_se, fill=strategy), 
+              alpha=<span style="color: #d19a66;">0.2</span>, color=<span style="color: #d19a66;">NA</span>) +
+  labs(title = <span style="color: #98c379;">"遗传进展比较"</span>,
+       x = <span style="color: #98c379;">"世代"</span>,
+       y = <span style="color: #98c379;">"平均育种值"</span>) +
+  theme_classic()
+
+<span style="color: #5c6370;"># 图2：近交累积</span>
+p2 <- ggplot(summary_stats, aes(x=generation, y=f_mean, color=strategy)) +
+  geom_line(size=<span style="color: #d19a66;">1.2</span>) +
+  geom_ribbon(aes(ymin=f_mean-f_se, ymax=f_mean+f_se, fill=strategy), 
+              alpha=<span style="color: #d19a66;">0.2</span>, color=<span style="color: #d19a66;">NA</span>) +
+  labs(title = <span style="color: #98c379;">"近交系数累积"</span>,
+       x = <span style="color: #98c379;">"世代"</span>,
+       y = <span style="color: #98c379;">"平均近交系数"</span>) +
+  theme_classic()
+
+<span style="color: #5c6370;"># 图3：遗传变异保持</span>
+p3 <- ggplot(summary_stats, aes(x=generation, y=var_mean, color=strategy)) +
+  geom_line(size=<span style="color: #d19a66;">1.2</span>) +
+  labs(title = <span style="color: #98c379;">"遗传变异变化"</span>,
+       x = <span style="color: #98c379;">"世代"</span>,
+       y = <span style="color: #98c379;">"育种值方差"</span>) +
+  theme_classic()
+
+<span style="color: #5c6370;"># 组合图</span>
+<span style="color: #c678dd;">library</span>(gridExtra)
+grid.arrange(p1, p2, p3, ncol=<span style="color: #d19a66;">2</span>)
+
+<span style="color: #5c6370;">########################################</span>
+<span style="color: #5c6370;"># 第5步：统计检验</span>
+<span style="color: #5c6370;">########################################</span>
+
+<span style="color: #5c6370;"># 第20代的策略间差异（t检验）</span>
+gen20 <- metrics_df %>% filter(generation == <span style="color: #d19a66;">20</span>)
+
+<span style="color: #5c6370;"># 基因组 vs 表型</span>
+t_test1 <- t.test(
+  gen20$mean_bv[gen20$strategy == <span style="color: #98c379;">"Genomic"</span>],
+  gen20$mean_bv[gen20$strategy == <span style="color: #98c379;">"Phenotypic"</span>]
+)
+
+cat(<span style="color: #98c379;">"基因组 vs 表型选择 (第20代):\n"</span>)
+cat(<span style="color: #98c379;">"  均值差异:"</span>, t_test1$estimate[<span style="color: #d19a66;">1</span>] - t_test1$estimate[<span style="color: #d19a66;">2</span>], <span style="color: #98c379;">"\n"</span>)
+cat(<span style="color: #98c379;">"  p值:"</span>, t_test1$p.value, <span style="color: #98c379;">"\n"</span>)
+
+<span style="color: #5c6370;"># OGC vs 基因组（近交系数）</span>
+t_test2 <- t.test(
+  gen20$mean_f[gen20$strategy == <span style="color: #98c379;">"OGC"</span>],
+  gen20$mean_f[gen20$strategy == <span style="color: #98c379;">"Genomic"</span>]
+)
+
+cat(<span style="color: #98c379;">"\nOGC vs 基因组选择 (近交系数):\n"</span>)
+cat(<span style="color: #98c379;">"  均值差异:"</span>, t_test2$estimate[<span style="color: #d19a66;">1</span>] - t_test2$estimate[<span style="color: #d19a66;">2</span>], <span style="color: #98c379;">"\n"</span>)
+cat(<span style="color: #98c379;">"  p值:"</span>, t_test2$p.value, <span style="color: #98c379;">"\n"</span>)
+        </div>
+    </div>
+
+    <div class="subsection" id="mobps-analysis">
+        <h3>3.5 结果解释和报告</h3>
+        
+        <div class="example-output">
+<strong>典型模拟结果示例（20代，20重复）：</strong>
+
+========================================
+遗传进展（第20代平均育种值）：
+========================================
+表型选择：   115.2 ± 1.3
+基因组选择：  128.7 ± 1.1  (↑11.7% vs 表型，p<0.001)
+OGC选择：    126.3 ± 1.2  (↑9.6% vs 表型，p<0.001)
+
+========================================
+近交累积（第20代平均F）：
+========================================
+表型选择：   0.187 ± 0.012
+基因组选择：  0.245 ± 0.015  (↑31% vs 表型，p<0.001)
+OGC选择：    0.105 ± 0.008  (↓44% vs 表型，p<0.001)
+
+========================================
+遗传变异保持（第20代方差）：
+========================================
+表型选择：   7.2 ± 0.4    (损失28%)
+基因组选择：  6.1 ± 0.3    (损失39%)
+OGC选择：    8.4 ± 0.5    (损失16%)
+
+========================================
+结论：
+========================================
+1. 基因组选择相比表型选择提高遗传进展11.7%
+2. 但近交增加31%，遗传变异损失更多
+3. OGC能在获得9.6%遗传进展的同时，
+   近交降低44%，遗传变异保持最好
+4. 推荐：长期育种使用OGC策略
+        </div>
+
+        <div class="tip-box">
+            <strong>报告撰写要点：</strong>
+            <ol>
+                <li><strong>清楚描述假设：</strong>
+                    <ul>
+                        <li>群体大小、性状遗传参数</li>
+                        <li>QTL数量和效应分布</li>
+                        <li>选择强度和交配设计</li>
+                    </ul>
+                </li>
+                <li><strong>展示稳健性：</strong>
+                    <ul>
+                        <li>至少20个重复</li>
+                        <li>报告均值±标准误</li>
+                        <li>进行统计检验</li>
+                    </ul>
+                </li>
+                <li><strong>敏感性分析：</strong>
+                    <ul>
+                        <li>测试不同遗传力（0.1, 0.3, 0.5）</li>
+                        <li>测试不同群体大小</li>
+                        <li>测试不同QTL架构</li>
+                    </ul>
+                </li>
+                <li><strong>联系实际：</strong>
+                    <ul>
+                        <li>与真实育种数据对比</li>
+                        <li>讨论实施可行性</li>
+                        <li>估算经济效益</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<!-- =================================================================================== -->
+<!-- 整合使用 -->
+<!-- =================================================================================== -->
+
+<div class="section" id="integration">
+    <h2 class="section-title">方法整合：组合使用策略</h2>
+
+    <div class="workflow-box">
+        <h4>完整工作流：从数据到决策</h4>
+        
+        <div class="decision-tree">
+<strong>场景：奶牛育种场，1000头牛，需要优化育种方案</strong>
+
+第1步：数据准备
+├─ 历史数据：1000头牛，50K芯片数据
+├─ 参考面板：100头核心种公牛，770K芯片数据
+└─ 系谱：完整3代系谱
+
+第2步：基因型填补（BEAGLE）
+├─ 估算ne：基于系谱 → ne ≈ 800
+├─ 交叉验证优化：测试ne=300,500,800,1000,1500
+├─ 最优ne=800，错误率0.06%
+└─ 填补1000头牛从50K到770K
+
+第3步：降维（HaploBlocker）
+├─ 输入：1000头牛 × 770K标记
+├─ 运行HaploBlocker：生成3200个区块
+├─ 输出：1000头牛 × 3200区块
+└─ 降维99.6%，覆盖率93%
+
+第4步：当前状态评估
+├─ 用区块数据运行ssGBLUP
+├─ 计算当前群体的：
+│   ├─ 平均育种值
+│   ├─ 遗传变异
+│   └─ 近交系数
+└─ 确定改进目标
+
+第5步：方案模拟（MoBPS）
+├─ 输入当前群体结构
+├─ 模拟3种策略×20年：
+│   ├─ 策略A：继续当前做法
+│   ├─ 策略B：引入基因组选择
+│   └─ 策略C：OGC控制近交
+├─ 每个策略20次重复
+└─ 比较结果
+
+第6步：决策
+├─ 基于模拟结果选择最优策略
+├─ 估算投资回报（ROI）
+├─ 制定实施计划
+└─ 开始执行新策略
+
+第7步：持续监控
+├─ 每年重新评估
+├─ 根据实际结果调整
+└─ 更新模拟预测
+        </div>
+    </div>
+
+    <div class="code-block">
+<span style="color: #61afef;"># 完整管道脚本示例</span>
+<span style="color: #61afef;">#!/bin/bash</span>
+
+<span style="color: #5c6370;">########################################</span>
+<span style="color: #5c6370;"># 阶段1：BEAGLE填补</span>
+<span style="color: #5c6370;">########################################</span>
+
+<span style="color: #5c6370;"># 1.1 优化ne</span>
+bash optimize_beagle_ne.sh \
+    --target low_density_genotypes.vcf.gz \
+    --ref high_density_reference.vcf.gz \
+    --out ne_optimization
+
+<span style="color: #5c6370;"># 1.2 使用最优ne填补</span>
+optimal_ne=$(cat ne_optimization/best_ne.txt)
+
+java -Xmx32g -jar beagle.jar \
+    gt=low_density_genotypes.vcf.gz \
+    ref=high_density_reference.vcf.gz \
+    out=imputed_genotypes \
+    ne=${optimal_ne} \
+    nthreads=16
+
+<span style="color: #5c6370;">########################################</span>
+<span style="color: #5c6370;"># 阶段2：HaploBlocker降维</span>
+<span style="color: #5c6370;">########################################</span>
+
+Rscript run_haploblockr.R \
+    --vcf imputed_genotypes.vcf.gz \
+    --map genetic_map.txt \
+    --out haplotype_blocks
+
+<span style="color: #5c6370;"># 输出：haplotype_blocks/block_matrix.txt</span>
+
+<span style="color: #5c6370;">########################################</span>
+<span style="color: #5c6370;"># 阶段3：MoBPS模拟</span>
+<span style="color: #5c6370;">########################################</span>
+
+<span style="color: #5c6370;"># 3.1 从真实数据提取参数</span>
+Rscript extract_genetic_parameters.R \
+    --genotypes haplotype_blocks/block_matrix.txt \
+    --phenotypes phenotype_records.txt \
+    --pedigree pedigree.txt \
+    --out genetic_parameters.rds
+
+<span style="color: #5c6370;"># 3.2 运行模拟</span>
+Rscript run_mobps_simulation.R \
+    --params genetic_parameters.rds \
+    --strategies strategies_config.txt \
+    --generations 20 \
+    --replicates 50 \
+    --out simulation_results
+
+<span style="color: #5c6370;"># 3.3 分析结果</span>
+Rscript analyze_simulation_results.R \
+    --input simulation_results \
+    --out final_report.html
+    </div>
+
+    <div class="tip-box">
+        <strong>整合使用的关键优势：</strong>
+        <ol>
+            <li><strong>成本优化：</strong>BEAGLE填补节省基因分型成本60-70%</li>
+            <li><strong>计算效率：</strong>HaploBlocker降维使模型运行快100倍</li>
+            <li><strong>风险控制：</strong>MoBPS在实施前预测长期效果</li>
+            <li><strong>持续改进：</strong>根据实际结果不断优化策略</li>
+        </ol>
+    </div>
+</div>
+
+<div style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 50px; margin-top: 60px; border-radius: 10px;">
+    <h2 style="margin-top: 0; font-size: 2.2em; text-align: center;">总结：实践中的关键要点</h2>
+    
+    <div style="margin: 40px 0;">
+        <h3 style="font-size: 1.6em;">✅ HaploBlocker使用检查清单</h3>
+        <ul style="font-size: 1.1em; line-height: 2;">
+            <li>☑ 数据已相位化</li>
+            <li>☑ 质量控制完成（缺失率<5%，MAF>1%）</li>
+            <li>☑ 有遗传或物理图谱</li>
+            <li>☑ 群体有家系结构或近交</li>
+            <li>☑ 先在一条染色体上测试参数</li>
+            <li>☑ 检查覆盖率>85%</li>
+            <li>☑ 用下游分析验证降维效果</li>
+        </ul>
+    </div>
+    
+    <div style="margin: 40px 0;">
+        <h3 style="font-size: 1.6em;">✅ BEAGLE使用检查清单</h3>
+        <ul style="font-size: 1.1em; line-height: 2;">
+            <li>☑ 参考面板≥100个个体</li>
+            <li>☑ 参考面板与目标群体相关</li>
+            <li>☑ 有准确的遗传图谱</li>
+            <li>☑ 用系谱或LD估算ne初值</li>
+            <li>☑ 交叉验证优化ne（最关键！）</li>
+            <li>☑ 检查Dosage R²>0.8</li>
+            <li>☑ 按MAF和染色体分析准确度</li>
+        </ul>
+    </div>
+    
+    <div style="margin: 40px 0;">
+        <h3 style="font-size: 1.6em;">✅ MoBPS使用检查清单</h3>
+        <ul style="font-size: 1.1em; line-height: 2;">
+            <li>☑ 遗传参数基于真实数据估算</li>
+            <li>☑ 至少20次重复确保统计稳健性</li>
+            <li>☑ 对比多个策略找最优方案</li>
+            <li>☑ 进行敏感性分析</li>
+            <li>☑ 监控近交和遗传变异</li>
+            <li>☑ 结果与实际数据对比验证</li>
+            <li>☑ 定期更新模拟反映实际进展</li>
+        </ul>
+    </div>
+    
+    <div style="margin: 50px 0; padding: 30px; background: rgba(255,255,255,0.15); border-radius: 10px; text-align: center;">
+        <p style="font-size: 1.4em; line-height: 2; margin: 0;">
+            <strong>最重要的建议：</strong><br>
+            先小规模测试 → 验证结果 → 再大规模应用<br><br>
+            参数优化是关键，不要使用默认值！<br><br>
+            保存所有中间结果，便于问题诊断
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

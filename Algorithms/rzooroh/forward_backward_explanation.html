@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forward-Backward Algorithm: Clear Explanation</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 20px; 
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            min-height: 100vh;
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .analogy { background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%); }
+        .forward { background: linear-gradient(135deg, #00b894 0%, #00cec9 100%); }
+        .backward { background: linear-gradient(135deg, #e17055 0%, #fab1a0 100%); }
+        .combine { background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); color: #2c3e50; }
+        
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .position {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 80px;
+            border: 2px solid #2d3436;
+        }
+        
+        .current { background: #fdcb6e; border-color: #e17055; }
+        .past { background: #81ecec; border-color: #00b894; }
+        .future { background: #fab1a0; border-color: #e17055; }
+        
+        .calculation-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .intuition-box {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .example-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .example-card {
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #3498db;
+        }
+        
+        .step-visual {
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .arrow {
+            font-size: 24px;
+            color: #e74c3c;
+            margin: 0 10px;
+        }
+        
+        .probability-bar {
+            height: 20px;
+            background: #ecf0f1;
+            border-radius: 10px;
+            margin: 10px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .prob-fill {
+            height: 100%;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .high-prob { background: #27ae60; }
+        .low-prob { background: #e74c3c; }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Forward-Backward Algorithm: Clear Intuitive Explanation</h1>
+        
+        <!-- Real-World Analogy -->
+        <div class="section analogy">
+            <h2>🏃‍♂️ Real-World Analogy: Planning a Route</h2>
+            
+            <div class="intuition-box">
+                <h3>🤔 Imagine you're planning a route through a city:</h3>
+                <ul>
+                    <li><strong>Forward thinking:</strong> "How did I get here?" - considers all the paths that led to your current location</li>
+                    <li><strong>Backward thinking:</strong> "Where can I go from here?" - considers where you want to end up and works backwards</li>
+                    <li><strong>Best decision:</strong> Combine both - choose the path that makes sense given where you came from AND where you're going</li>
+                </ul>
+            </div>
+            
+            <div class="timeline">
+                <div class="position past">PAST<br>How I got here</div>
+                <div class="arrow">→</div>
+                <div class="position current">NOW<br>Current decision</div>
+                <div class="arrow">→</div>
+                <div class="position future">FUTURE<br>Where I'm going</div>
+            </div>
+            
+            <div class="intuition-box">
+                <h3>🧬 In genomics terms:</h3>
+                <ul>
+                    <li><strong>Forward:</strong> "Based on the SNPs I've seen so far, how likely is each state at this position?"</li>
+                    <li><strong>Backward:</strong> "If I'm in this state now, how likely are all the future SNPs I know I'll see?"</li>
+                    <li><strong>Combined:</strong> "Considering the entire genome, what's my best guess for this position?"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Forward Algorithm -->
+        <div class="section forward">
+            <h2>➡️ Forward Algorithm (α): "How Did I Get Here?"</h2>
+            
+            <div class="intuition-box">
+                <h3>🎯 Core Idea:</h3>
+                <p><strong>α_t(i) = Probability of (all past observations) AND (being in state i at position t)</strong></p>
+                <p>Think of it as: "What's the chance that everything I've seen up to now makes sense, AND I'm in state i right here?"</p>
+            </div>
+            
+            <h3>📖 Step-by-Step Story</h3>
+            <div class="timeline">
+                <div class="position past">SNP1: AA</div>
+                <div class="arrow">→</div>
+                <div class="position past">SNP2: AA</div>
+                <div class="arrow">→</div>
+                <div class="position current">SNP3: ?</div>
+                <div class="position" style="background: #ddd;">Future</div>
+                <div class="position" style="background: #ddd;">Future</div>
+            </div>
+            
+            <div class="example-grid">
+                <div class="example-card">
+                    <h4>Position 1 (SNP = AA)</h4>
+                    <div class="calculation-box">
+                        α₁(HBD) = P(AA | HBD) × P(start in HBD)<br>
+                        = 0.604 × 0.1 = 0.0604<br><br>
+                        α₁(Non-HBD) = P(AA | Non-HBD) × P(start in Non-HBD)<br>
+                        = 0.3664 × 0.9 = 0.3298
+                    </div>
+                    <p><strong>Meaning:</strong> "Starting with AA, Non-HBD is more likely"</p>
+                </div>
+                
+                <div class="example-card">
+                    <h4>Position 2 (SNP = AA)</h4>
+                    <div class="calculation-box">
+                        α₂(HBD) = P(AA | HBD) × [ways to reach HBD]<br>
+                        = 0.604 × [0.0604×0.67 + 0.3298×0.1]<br>
+                        = 0.604 × 0.0735 = 0.0444<br><br>
+                        
+                        α₂(Non-HBD) = P(AA | Non-HBD) × [ways to reach Non-HBD]<br>
+                        = 0.3664 × [0.0604×0.33 + 0.3298×0.9]<br>
+                        = 0.3664 × 0.3167 = 0.1160
+                    </div>
+                    <p><strong>Meaning:</strong> "After two AAs, still favor Non-HBD"</p>
+                </div>
+            </div>
+            
+            <div class="intuition-box">
+                <h3>🧠 Forward Algorithm Intuition:</h3>
+                <p>Forward algorithm is like a detective collecting evidence. At each position, it asks: "Given everything I've seen so far, how much evidence do I have for each state?"</p>
+                <p><strong>The key insight:</strong> It considers ALL possible paths that could have led to the current position.</p>
+            </div>
+        </div>
+
+        <!-- Backward Algorithm -->
+        <div class="section backward">
+            <h2>⬅️ Backward Algorithm (β): "Where Am I Going?"</h2>
+            
+            <div class="intuition-box">
+                <h3>🎯 Core Idea:</h3>
+                <p><strong>β_t(i) = Probability of (all future observations) given (I'm in state i at position t)</strong></p>
+                <p>Think of it as: "If I'm in state i right now, what's the chance that all the future SNPs I know I'll see actually make sense?"</p>
+            </div>
+            
+            <div class="intuition-box">
+                <h3>🤔 The Magic Question:</h3>
+                <p>"I know what's going to happen in the future (because I can see the whole genome). If I choose to be in state i at this position, how well will that explain all the future observations?"</p>
+            </div>
+            
+            <h3>📖 Simple Backward Example</h3>
+            
+            <div class="example-grid">
+                <div class="example-card">
+                    <h4>🔍 The Question</h4>
+                    <p>We're at position 2, and we know:</p>
+                    <ul>
+                        <li>Position 3 will be AB</li>
+                        <li>Position 4 will be AA</li>
+                    </ul>
+                    <p><strong>Question:</strong> If I'm HBD at position 2, do the future SNPs make sense?</p>
+                </div>
+                
+                <div class="example-card">
+                    <h4>🧮 Quick Calculation</h4>
+                    <div class="calculation-box">
+                        β₂(HBD) = probability that (AB then AA) makes sense if currently HBD<br><br>
+                        
+                        Since AB is very rare in HBD (only 1% chance):<br>
+                        β₂(HBD) will be LOW<br><br>
+                        
+                        Since AB is common in Non-HBD (48% chance):<br>
+                        β₂(Non-HBD) will be HIGHER
+                    </div>
+                </div>
+            </div>
+            
+            <div class="intuition-box">
+                <h3>🎯 Key Insight:</h3>
+                <p><strong>Backward algorithm is like a "future fitness test":</strong></p>
+                <ul>
+                    <li><strong>High β:</strong> "Being in this state now leads to a future that makes sense"</li>
+                    <li><strong>Low β:</strong> "Being in this state now leads to a problematic future"</li>
+                </ul>
+                
+                <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #f39c12;">
+                    <h4>💡 Simple Rule:</h4>
+                    <p>If you know AB is coming next, and AB doesn't fit HBD well, then choosing HBD now gives you a low β (bad future fit).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Combining Forward and Backward -->
+        <div class="section combine">
+            <h2>🤝 Combining Forward and Backward: The Complete Picture</h2>
+            
+            <div class="intuition-box" style="background: rgba(255,255,255,0.9); color: #2c3e50;">
+                <h3>🧩 The Final Formula:</h3>
+                <div class="calculation-box">
+                    γ_t(i) = [α_t(i) × β_t(i)] / Σ[α_t(j) × β_t(j)]
+                </div>
+                <p><strong>Translation:</strong> "Considering both the past AND the future, what's the probability of being in state i at position t?"</p>
+            </div>
+            
+            <h3>🔍 Concrete Example: Position 3</h3>
+            
+            <div class="example-grid">
+                <div class="example-card">
+                    <h4>Forward Evidence (α₃)</h4>
+                    <div class="calculation-box">
+                        α₃(HBD) = 0.0003<br>
+                        α₃(Non-HBD) = 0.0625
+                    </div>
+                    <p><strong>Message:</strong> "Based on the past (AA-AA), Non-HBD is more likely"</p>
+                    
+                    <div class="probability-bar">
+                        <div class="prob-fill low-prob" style="width: 5%;">HBD: 5%</div>
+                    </div>
+                    <div class="probability-bar">
+                        <div class="prob-fill high-prob" style="width: 95%;">Non-HBD: 95%</div>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h4>Backward Evidence (β₃)</h4>
+                    <div class="calculation-box">
+                        β₃(HBD) = 0.124<br>
+                        β₃(Non-HBD) = 0.437
+                    </div>
+                    <p><strong>Message:</strong> "Considering the future (AB-AA), Non-HBD is much better"</p>
+                    
+                    <div class="probability-bar">
+                        <div class="prob-fill low-prob" style="width: 22%;">HBD: 22%</div>
+                    </div>
+                    <div class="probability-bar">
+                        <div class="prob-fill high-prob" style="width: 78%;">Non-HBD: 78%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step-visual" style="background: rgba(255,255,255,0.9); color: #2c3e50;">
+                <h4>🎯 Final Combined Result</h4>
+                <div class="calculation-box">
+                    γ₃(HBD) = (0.0003 × 0.124) / (0.0003×0.124 + 0.0625×0.437)<br>
+                    = 0.0000372 / 0.0273<br>
+                    = 0.0014 = 0.14%
+                </div>
+                <p><strong>Final Answer:</strong> Only 0.14% chance of HBD at position 3</p>
+                
+                <div style="display: flex; align-items: center; justify-content: center; margin: 20px 0;">
+                    <div style="background: #27ae60; color: white; padding: 15px; border-radius: 8px; font-size: 18px; font-weight: bold;">
+                        Position 3: 99.86% Non-HBD, 0.14% HBD
+                    </div>
+                </div>
+            </div>
+            
+            <div class="intuition-box" style="background: rgba(255,255,255,0.9); color: #2c3e50;">
+                <h3>🧠 Why This Works So Well:</h3>
+                <ol>
+                    <li><strong>Past evidence (α):</strong> AA-AA could be either HBD or Non-HBD, but slightly favors Non-HBD</li>
+                    <li><strong>Future evidence (β):</strong> Knowing that AB is coming strongly discourages HBD choice</li>
+                    <li><strong>Combined decision:</strong> Use both past and future to make the optimal choice</li>
+                </ol>
+                
+                <div style="background: #e8f5e8; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                    <h4>🎭 The "Time Travel" Analogy:</h4>
+                    <p>Imagine you can time travel! You can look backward to see how you got here, and forward to see what's coming. The HMM uses this "time travel" ability to make the best possible decision at each position.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div style="background: linear-gradient(135deg, #2d3436 0%, #636e72 100%); color: #ecf0f1; padding: 30px; border-radius: 15px;">
+            <h2 style="color: #ecf0f1; text-align: center;">🎓 Key Takeaways</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin: 20px 0;">
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h3 style="color: #74b9ff;">📈 Forward (α)</h3>
+                    <p style="color: #ecf0f1;"><strong>"Detective Mode"</strong></p>
+                    <p style="color: #ecf0f1;">Collects evidence from the past to understand how we got to the current position</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h3 style="color: #fd79a8;">📉 Backward (β)</h3>
+                    <p style="color: #ecf0f1;"><strong>"Fortune Teller Mode"</strong></p>
+                    <p style="color: #ecf0f1;">Uses knowledge of the future to evaluate if current choices make sense</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h3 style="color: #00b894;">🎯 Combined (γ)</h3>
+                    <p style="color: #ecf0f1;"><strong>"Optimal Decision"</strong></p>
+                    <p style="color: #ecf0f1;">Balances past evidence and future consequences for the best choice</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; font-size: 18px; margin-top: 20px; color: #ecf0f1;">
+                <strong>The magic is that we use information from the ENTIRE sequence to make decisions about each individual position!</strong>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

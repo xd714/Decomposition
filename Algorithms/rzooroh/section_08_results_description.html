@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 8: Description of Results</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #198754 0%, #20c997 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .content {
+            padding: 40px;
+        }
+        .section h2 {
+            color: #198754;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #e1e8ed;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            color: #20c997;
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #d1f2eb 0%, #a3e4d7 100%);
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        .code-snippet {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            border-left: 5px solid #198754;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .comparison-table th {
+            background: linear-gradient(135deg, #198754 0%, #20c997 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+        .comparison-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .comparison-table tr:hover {
+            background-color: #e3f2fd;
+        }
+        .result-card {
+            background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #4caf50;
+        }
+        .result-card h4 {
+            margin-top: 0;
+            color: #2e7d32;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #2196f3;
+        }
+        .slot-description {
+            background: #f8f9fa;
+            border-left: 3px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .interpretation-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Section 8: Description of Results</h1>
+            <p>Understanding and Interpreting RZooRoH Output</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>8.1 Overview of Result Objects (zres)</h2>
+                <p>The <code>zoorun()</code> function returns a <code>zres</code> object containing all analysis results. This object stores global inbreeding measures, local HBD probabilities, identified segments, model parameters, and diagnostic information.</p>
+
+                <div class="highlight-box">
+                    <h4>Main Components of zres Objects:</h4>
+                    <ul>
+                        <li><strong>Global Results:</strong> Realized inbreeding coefficients by class</li>
+                        <li><strong>Local Results:</strong> Position-specific HBD probabilities</li>
+                        <li><strong>Segments:</strong> Identified HBD segments with coordinates</li>
+                        <li><strong>Parameters:</strong> Estimated model parameters</li>
+                        <li><strong>Diagnostics:</strong> Convergence information and model fit</li>
+                    </ul>
+                </div>
+
+                <h2>8.2 zres Object Structure</h2>
+
+                <h3>8.2.1 Essential Slots Overview</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Slot</th>
+                            <th>Description</th>
+                            <th>Dimensions</th>
+                            <th>Content</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>@nind</strong></td>
+                            <td>Number of analyzed individuals</td>
+                            <td>Scalar</td>
+                            <td>Integer count</td>
+                        </tr>
+                        <tr>
+                            <td><strong>@ids</strong></td>
+                            <td>Individual IDs</td>
+                            <td>nind × 1</td>
+                            <td>Position numbers</td>
+                        </tr>
+                        <tr>
+                            <td><strong>@sampleids</strong></td>
+                            <td>Sample names</td>
+                            <td>nind × 1</td>
+                            <td>Character names or numbers</td>
+                        </tr>
+                        <tr>
+                            <td><strong>@realized</strong></td>
+                            <td>Realized inbreeding by class</td>
+                            <td>nind × (K+1)</td>
+                            <td>Proportion values 0-1</td>
+                        </tr>
+                        <tr>
+                            <td><strong>@hbdseg</strong></td>
+                            <td>Identified HBD segments</td>
+                            <td>nseg × 12</td>
+                            <td>Segment coordinates and properties</td>
+                        </tr>
+                        <tr>
+                            <td><strong>@hbdp</strong></td>
+                            <td>Local HBD probabilities</td>
+                            <td>List of K×nsnp matrices</td>
+                            <td>Position-specific probabilities</td>
+                        </tr>
+                        <tr>
+                            <td><strong>@modpar</strong></td>
+                            <td>Model parameters</td>
+                            <td>List</td>
+                            <td>Rates, mixing coefficients</td>
+                        </tr>
+                        <tr>
+                            <td><strong>@loglik</strong></td>
+                            <td>Log-likelihood</td>
+                            <td>Scalar</td>
+                            <td>Model fit measure</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>8.2.2 Accessing Result Components</h3>
+                <div class="code-snippet"><pre><code>
+# Basic information about results
+str(results)              # Overall structure
+results@nind             # Number of individuals
+results@ids              # Individual IDs analyzed
+results@sampleids        # Sample names (if provided)
+
+# Check if local HBD probabilities were calculated
+length(results@hbdp) > 0  # TRUE if localhbd=TRUE was used
+ </code></pre></div>
+
+                <h2>8.3 Global Inbreeding Results</h2>
+
+                <h3>8.3.1 Realized Inbreeding Coefficients</h3>
+                <div class="slot-description">
+                    <h4>@realized Slot:</h4>
+                    <p>Contains the proportion of the genome in each HBD class for each individual. Each row represents an individual, each column represents an HBD class (plus the non-HBD class).</p>
+                </div>
+
+                <div class="code-snippet"><pre><code> 
+# Access realized inbreeding coefficients
+realized_matrix <- results@realized
+
+# View first few individuals
+head(realized_matrix)
+#       R_2    R_4    R_8   R_16   R_32   R_64  R_128  R_256  R_512 R_1024 nonHBD
+# [1,] 0.000  0.044  0.020  0.000  0.000  0.178     0      0      0      0  0.758
+# [2,] 0.000  0.000  0.000  0.001  0.039  0.140     0      0      0      0  0.819
+
+# Get total inbreeding per individual (sum across HBD classes)
+total_inbreeding <- rowSums(realized_matrix[, 1:(ncol(realized_matrix)-1)])
+</code></pre></div>
+
+                <h3>8.3.2 Interpreting Realized Coefficients</h3>
+                <div class="interpretation-box">
+                    <h4>Understanding the Values:</h4>
+                    <ul>
+                        <li><strong>Column Names:</strong> R_2, R_4, etc. indicate rate parameters (e.g., R_64 ≈ 32 generations ago)</li>
+                        <li><strong>Values:</strong> Proportion of genome (0-1) in each class</li>
+                        <li><strong>Row Sum:</strong> Total HBD + non-HBD should equal 1.0</li>
+                        <li><strong>Interpretation:</strong> Higher values in low-rate classes indicate recent inbreeding</li>
+                    </ul>
+                </div>
+
+                <div class="result-card">
+                    <h4>Example Interpretation:</h4>
+                    <p>Individual 1: 4.4% of genome from ~2 generations ago (R_4), 17.8% from ~32 generations ago (R_64)</p>
+                    <p>Individual 2: Lower overall inbreeding, mainly from ~16-32 generations ago</p>
+                </div>
+
+                <h2>8.4 Local HBD Probabilities</h2>
+
+                <h3>8.4.1 Position-Specific HBD Information</h3>
+                <div class="slot-description">
+                    <h4>@hbdp Slot (when localhbd=TRUE):</h4>
+                    <p>List of matrices with locus-specific HBD probabilities. Each individual has a K×nsnp matrix where element [i,j] is the probability of being in HBD class i at marker j.</p>
+                </div>
+
+                <div class="code-snippet"><pre><code> 
+# Access local HBD probabilities for individual 3
+individual_3_probs <- results@hbdp[[3]]
+
+# Extract probabilities for first 15 markers
+first_15_markers <- t(individual_3_probs[, 1:15])
+head(first_15_markers)
+#           [,1]         [,2]        [,3]
+# [1,] 4.59e-06    3.56e-05    0.9999598
+# [2,] 1.14e-05    6.98e-04    0.9992907
+# [3,] 7.34e-06    5.03e-04    0.9994898
+
+# Columns represent HBD class 1, HBD class 2, and non-HBD class
+</code></pre></div>
+
+                <h3>8.4.2 Using Local Probabilities</h3>
+                <div class="result-card">
+                    <h4>Applications of Local HBD Probabilities:</h4>
+                    <ul>
+                        <li><strong>Segment Boundaries:</strong> Identify transitions between HBD and non-HBD regions</li>
+                        <li><strong>Fine Mapping:</strong> Precise localization of inbreeding effects</li>
+                        <li><strong>Quality Assessment:</strong> Evaluate confidence in segment calls</li>
+                        <li><strong>Plotting:</strong> Create detailed genomic visualizations</li>
+                    </ul>
+                </div>
+
+                <h2>8.5 HBD Segment Information</h2>
+
+                <h3>8.5.1 Segment Table Structure</h3>
+                <div class="slot-description">
+                    <h4>@hbdseg Slot:</h4>
+                    <p>Data frame containing identified HBD segments with coordinates, lengths, and classification information.</p>
+                </div>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Column</th>
+                            <th>Description</th>
+                            <th>Units</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>id</strong></td>
+                            <td>Individual identifier</td>
+                            <td>Integer</td>
+                            <td>1, 2, 3...</td>
+                        </tr>
+                        <tr>
+                            <td><strong>chrom</strong></td>
+                            <td>Chromosome number</td>
+                            <td>Integer</td>
+                            <td>1, 2, ..., 29</td>
+                        </tr>
+                        <tr>
+                            <td><strong>start_snp</strong></td>
+                            <td>Starting SNP index</td>
+                            <td>Integer</td>
+                            <td>7, 230, 1</td>
+                        </tr>
+                        <tr>
+                            <td><strong>end_snp</strong></td>
+                            <td>Ending SNP index</td>
+                            <td>Integer</td>
+                            <td>19, 252, 9</td>
+                        </tr>
+                        <tr>
+                            <td><strong>start_pos</strong></td>
+                            <td>Starting base pair position</td>
+                            <td>Base pairs</td>
+                            <td>845494, 101677815</td>
+                        </tr>
+                        <tr>
+                            <td><strong>end_pos</strong></td>
+                            <td>Ending base pair position</td>
+                            <td>Base pairs</td>
+                            <td>2049400, 111368926</td>
+                        </tr>
+                        <tr>
+                            <td><strong>number_snp</strong></td>
+                            <td>Number of SNPs in segment</td>
+                            <td>Count</td>
+                            <td>13, 23, 9</td>
+                        </tr>
+                        <tr>
+                            <td><strong>length</strong></td>
+                            <td>Segment length</td>
+                            <td>Base pairs</td>
+                            <td>1203907, 9691112</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>8.5.2 Accessing and Analyzing Segments</h3>
+                <div class="code-snippet"><pre><code> 
+# Basic segment information
+segment_table <- results@hbdseg
+nrow(segment_table)  # Total number of segments identified
+
+# View first few segments
+head(segment_table[, 1:8])
+#   id chrom start_snp end_snp start_pos  end_pos number_snp   length
+# 1  1     1         7      19    845494  2049400         13  1203907
+# 2  1     4       230     252 101677815 111368926         23  9691112
+
+# Summary statistics
+summary(segment_table$length)          # Segment length distribution
+summary(segment_table$number_snp)      # SNP count distribution
+table(segment_table$id)                # Segments per individual
+</code></pre></div>
+
+                <h3>8.5.3 Segment Length Interpretation</h3>
+                <div class="interpretation-box">
+                    <h4>Understanding Segment Characteristics:</h4>
+                    <ul>
+                        <li><strong>Long Segments (>10 Mb):</strong> Recent inbreeding (1-5 generations)</li>
+                        <li><strong>Medium Segments (1-10 Mb):</strong> Intermediate inbreeding (5-25 generations)</li>
+                        <li><strong>Short Segments (<1 Mb):</strong> Ancient inbreeding (>25 generations)</li>
+                        <li><strong>Many Short Segments:</strong> Population bottleneck or structure</li>
+                    </ul>
+                </div>
+
+                <h2>8.6 Model Parameters and Diagnostics</h2>
+
+                <h3>8.6.1 Parameter Estimates</h3>
+                <div class="slot-description">
+                    <h4>@modpar Slot:</h4>
+                    <p>List containing estimated model parameters including mixing coefficients and rates (for flexible models).</p>
+                </div>
+
+                <div class="code-snippet"><pre><code> 
+# Access model parameters
+model_params <- results@modpar
+
+# Mixing coefficients (always available)
+mixing_coeffs <- model_params$mix
+print(mixing_coeffs)
+
+# Rate parameters (only for KL models with predefined=FALSE)
+if("rates" %in% names(model_params)) {
+  estimated_rates <-
+  </code></pre>

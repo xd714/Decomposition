@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 9: Plotting and Visualization</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #9c27b0 0%, #e91e63 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .content {
+            padding: 40px;
+        }
+        .section h2 {
+            color: #9c27b0;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #e1e8ed;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            color: #e91e63;
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #f3e5f5 0%, #fce4ec 100%);
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        .code-snippet {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            border-left: 5px solid #9c27b0;
+        }
+        .plot-example {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 2px solid #9c27b0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .plot-example h4 {
+            color: #6f42c1;
+            margin-top: 0;
+            border-bottom: 2px solid #dee2e6;
+            padding-bottom: 10px;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .comparison-table th {
+            background: linear-gradient(135deg, #9c27b0 0%, #e91e63 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+        .comparison-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #2196f3;
+        }
+        .function-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .function-card h4 {
+            color: #9c27b0;
+            margin-top: 0;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Section 9: Plotting and Visualization</h1>
+            <p>Creating Informative Visualizations of HBD Analysis Results</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>9.1 Overview of Plotting Functions</h2>
+                <p>RZooRoH provides four main plotting functions to visualize HBD analysis results. These functions help interpret patterns at both population and individual levels, showing the distribution of HBD classes and identified segments.</p>
+
+                <div class="highlight-box">
+                    <h4>Main Plotting Functions:</h4>
+                    <ul>
+                        <li><strong>zooplot_prophbd:</strong> Proportion of genome in HBD classes (population level)</li>
+                        <li><strong>zooplot_partitioning:</strong> Genome partitioning by HBD class (individual level)</li>
+                        <li><strong>zooplot_hbdseg:</strong> Identified HBD segments in genomic regions</li>
+                        <li><strong>zooplot_individuals:</strong> Individual-specific HBD patterns</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>Important Note:</h4>
+                    <p>Plotting functions work best with <strong>pre-defined rate models</strong> (predefined=TRUE). For models with estimated rates (predefined=FALSE), interpretation of HBD classes may be more complex.</p>
+                </div>
+
+                <h2>9.2 Population-Level Visualization</h2>
+
+                <h3>9.2.1 Proportion of Genome in HBD Classes</h3>
+                <div class="function-card">
+                    <h4>zooplot_prophbd() - Population Overview</h4>
+                    <p>Shows the proportion of the genome associated with different HBD classes at the population level.</p>
+                    
+                    <div class="code-snippet"><pre><code> 
+# Basic function syntax
+zooplot_prophbd(list_of_zres_objects, 
+                cols = NULL, 
+                style = "barplot",
+                ...)
+
+# Single population with boxplots
+zooplot_prophbd(list(Soay = soay_results), 
+                cols = 'tomato', 
+                style = 'boxplot')
+
+# Multiple populations with barplots  
+zooplot_prophbd(list(Soay = soay_results,
+                     Wiltshire = wiltshire_results,
+                     RasaAragonesa = rasa_results),
+                style = 'barplot')
+                  </code></pre>  </div>
+                </div>
+
+                <div class="plot-example">
+                    <h4>Style Options for zooplot_prophbd:</h4>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Style</th>
+                                <th>Best For</th>
+                                <th>Limitations</th>
+                                <th>Example Use</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>boxplot</strong></td>
+                                <td>Single population, showing variation</td>
+                                <td>Only one population at a time</td>
+                                <td>Within-population diversity</td>
+                            </tr>
+                            <tr>
+                                <td><strong>barplot</strong></td>
+                                <td>Multiple populations, mean comparisons</td>
+                                <td>Doesn't show individual variation</td>
+                                <td>Population comparisons</td>
+                            </tr>
+                            <tr>
+                                <td><strong>lines</strong></td>
+                                <td>Trend visualization across classes</td>
+                                <td>May overlap with multiple populations</td>
+                                <td>Pattern identification</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>9.2.2 Advanced Population Plotting</h3>
+                <div class="code-snippet"><pre><code> 
+# Multiple populations with custom colors
+pop_list <- list(Soay = soay_mix10l,
+                Wiltshire = wilt_mix10l, 
+                RasaAragonesa = rara_mix10l)
+
+zooplot_prophbd(pop_list, 
+                style = 'barplot',
+                cols = c('darkgreen', 'blue', 'red'))
+
+# Lines style for pattern comparison
+zooplot_prophbd(pop_list, 
+                style = 'lines',
+                cols = c('darkgreen', 'blue', 'red'))
+</code></pre></div>
+
+                <h2>9.3 Individual-Level Visualization</h2>
+
+                <h3>9.3.1 Genome Partitioning Plots</h3>
+                <div class="function-card">
+                    <h4>zooplot_partitioning() - Individual Patterns</h4>
+                    <p>Visualizes how individual genomes are partitioned into different HBD classes, showing the contribution of each class to the total genome.</p>
+                    
+                    <div class="code-snippet"><pre><code> 
+# Basic partitioning plot
+zooplot_partitioning(list_of_zres_objects,
+                    randomids = FALSE,
+                    nrandom = 10,
+                    seed = 123,
+                    toplot = "all",
+                    plotids = NULL,
+                    cols = NULL)
+
+# Plot specific individuals
+zooplot_partitioning(list(Population = results),
+                    randomids = FALSE,
+                    plotids = c(1, 5, 10, 15, 20))
+
+# Random sample of individuals
+zooplot_partitioning(list(Population = results),
+                    randomids = TRUE,
+                    nrandom = 15,
+                    seed = 100)
+                   </code></pre> </div>
+                </div>
+
+                <h3>9.3.2 Customizing Individual Plots</h3>
+                <div class="code-snippet"><pre><code> 
+# Multi-population individual comparison
+zooplot_partitioning(list(Soay = soay_results,
+                         Wiltshire = wilt_results),
+                    randomids = TRUE,
+                    nrandom = c(10, 10),  # 10 from each population
+                    seed = 123,
+                    cols = c('tomato', 'steelblue'))
+
+# Focus on high inbreeding individuals
+high_inbred_ids <- which(rowSums(results@realized[,1:10]) > 0.3)
+zooplot_partitioning(list(HighInbred = results),
+                    plotids = high_inbred_ids)
+</code></pre></div>
+
+                <h2>9.4 Genomic Region Visualization</h2>
+
+                <h3>9.4.1 HBD Segment Plotting</h3>
+                <div class="function-card">
+                    <h4>zooplot_hbdseg() - Segment Visualization</h4>
+                    <p>Plots identified HBD segments for a selected genomic region, showing segment locations and lengths across individuals.</p>
+                    
+                    <div class="code-snippet"><pre><code>
+# Basic segment plotting
+zooplot_hbdseg(list_of_zres_objects,
+               chr = 1,
+               coord = c(0, 50000000),
+               minlen = 0,
+               randomids = FALSE,
+               nrandom = 10,
+               cols = NULL)
+
+# Specific chromosomal region
+zooplot_hbdseg(list(Population = results),
+               chr = 5,
+               coord = c(10000000, 50000000),
+               minlen = 1000000)  # Minimum 1 Mb segments
+
+# Multiple populations comparison
+zooplot_hbdseg(list(Soay = soay_results,
+                   RasaAragonesa = rara_results,
+                   Wiltshire = wilt_results),
+               randomids = TRUE, 
+               nrandom = c(20, 20, 20),
+               chr = 5,
+               coord = c(10000000, 50000000))
+                  </code></pre>   </div>
+                </div>
+
+                <h3>9.4.2 Regional Analysis Parameters</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Description</th>
+                            <th>Example Values</th>
+                            <th>Use Case</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>chr</strong></td>
+                            <td>Chromosome number to plot</td>
+                            <td>1, 2, 3, ..., 29</td>
+                            <td>Focus on specific chromosome</td>
+                        </tr>
+                        <tr>
+                            <td><strong>coord</strong></td>
+                            <td>Coordinate range [start, end]</td>
+                            <td>c(0, 50000000)</td>
+                            <td>Zoom into genomic region</td>
+                        </tr>
+                        <tr>
+                            <td><strong>minlen</strong></td>
+                            <td>Minimum segment length to plot</td>
+                            <td>0, 500000, 1000000</td>
+                            <td>Filter small segments</td>
+                        </tr>
+                        <tr>
+                            <td><strong>nrandom</strong></td>
+                            <td>Number of random individuals</td>
+                            <td>10, 20, c(10,15,20)</td>
+                            <td>Manage plot complexity</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>9.5 Plot Customization Options</h2>
+
+                <h3>9.5.1 Color Schemes</h3>
+                <div class="plot-example">
+                    <h4>Color Customization Examples:</h4>
+                    <div class="code-snippet"><pre><code> 
+# Single color for one population
+zooplot_prophbd(list(Pop1 = results1), cols = 'darkblue')
+
+# Multiple colors for multiple populations
+zooplot_prophbd(list(Pop1 = results1, Pop2 = results2, Pop3 = results3),
+                cols = c('red', 'green', 'blue'))
+
+# Color palette
+library(RColorBrewer)
+colors <- brewer.pal(3, "Set1")
+zooplot_prophbd(pop_list, cols = colors)
+
+# Default colors (automatic assignment)
+zooplot_prophbd(pop_list)  # Uses default color scheme
+                  </code></pre>  </div>
+                </div>
+
+                <h3>9.5.2 Individual Selection Strategies</h3>
+                <div class="code-snippet"><pre><code> 
+# All individuals (may be overwhelming for large datasets)
+zooplot_partitioning(list(Pop = results), toplot = "all")
+
+# Random sampling with reproducible seed
+zooplot_partitioning(list(Pop = results), 
+                    randomids = TRUE, 
+                    nrandom = 20, 
+                    seed = 12345)
+
+# Specific individuals of interest
+target_individuals <- c(1, 5, 10, 15, 25, 30)
+zooplot_partitioning(list(Pop = results), 
+                    plotids = target_individuals)
+
+# Stratified sampling (e.g., high vs low inbreeding)
+high_inbr <- which(rowSums(results@realized[,1:8]) > quantile(rowSums(results@realized[,1:8]), 0.8))
+low_inbr <- which(rowSums(results@realized[,1:8]) < quantile(rowSums(results@realized[,1:8]), 0.2))
+zooplot_partitioning(list(Pop = results), 
+                    plotids = c(high_inbr[1:5], low_inbr[1:5]))
+</code></pre></div>
+
+                <h2>9.6 Advanced Plotting Techniques</h2>
+
+                <h3>9.6.1 Multi-Panel Comparisons</h3>
+                <div class="code-snippet"><pre><code> 
+# Create multi-panel plots using base R
+par(mfrow = c(2, 2))
+
+# Panel 1: Population overview
+zooplot_prophbd(list(Pop1 = results1), style = 'boxplot', cols = 'red')
+title("Population 1 - HBD Class Distribution")
+
+# Panel 2: Individual patterns
+zooplot_partitioning(list(Pop1 = results1), randomids = TRUE, nrandom = 10)
+title("Population 1 - Individual Patterns")
+
+# Panel 3: Genomic segments
+zooplot_hbdseg(list(Pop1 = results1), chr = 1, coord = c(0, 100000000))
+title("Population 1 - Chr 1 Segments")
+
+# Panel 4: Comparison with another population
+zooplot_prophbd(list(Pop1 = results1, Pop2 = results2), 
+                style = 'barplot', cols = c('red', 'blue'))
+title("Population Comparison")
+
+par(mfrow = c(1, 1))  # Reset layout
+</code></pre></div>
+
+                <h3>9.6.2 Saving High-Quality Plots</h3>
+                <div class="code-snippet"><pre><code> 
+# Save as PDF (vector graphics - best for publications)
+pdf("hbd_analysis_plots.pdf", width = 10, height = 8)
+zooplot_prophbd(list(Population = results), style = 'boxplot')
+dev.off()
+
+# Save as PNG (raster graphics - good for presentations)
+png("population_comparison.png", width = 1200, height = 800, res = 150)
+zooplot_prophbd(list(Pop1 = results1, Pop2 = results2), 
+                style = 'barplot', cols = c('darkgreen', 'orange'))
+dev.off()
+
+# Save multiple plots to single PDF
+pdf("comprehensive_analysis.pdf", width = 12, height = 10)
+par(mfrow = c(2, 2))
+
+zooplot_prophbd(list(Pop = results), style = 'boxplot')
+zooplot_partitioning(list(Pop = results), randomids = TRUE, nrandom = 15)
+zooplot_hbdseg(list(Pop = results), chr = 1, coord = c(0, 50000000))
+zooplot_hbdseg(list(Pop = results), chr = 5, coord = c(10000000, 40000000))
+
+dev.off()
+</code></pre></div>
+
+                <h2>9.7 Interpretation Guidelines</h2>
+
+                <h3>9.7.1 Reading Population Plots</h3>
+                <div class="highlight-box">
+                    <h4>Interpreting zooplot_prophbd Results:</h4>
+                    <ul>
+                        <li><strong>High early classes (R_2, R_4):</strong> Recent inbreeding or consanguineous mating</li>
+                        <li><strong>High middle classes (R_32, R_64):</strong> Population bottlenecks 15-30 generations ago</li>
+                        <li><strong>High late classes (R_256, R_512):</strong> Ancient population structure or very old bottlenecks</li>
+                        <li><strong>Uniform distribution:</strong> Continuous small effective population size</li>
+                        <li><strong>Bimodal distribution:</strong> Multiple demographic events at different times</li>
+                    </ul>
+                </div>
+
+                <h3>9.7.2 Reading Individual Plots</h3>
+                <div class="highlight-box">
+                    <h4>Interpreting zooplot_partitioning Results:</h4>
+                    <ul>
+                        <li><strong>Dominated by one class:</strong> Individual has specific inbreeding history</li>
+                        <li><strong>Multiple classes present:</strong> Complex ancestry with multiple inbreeding events</li>
+                        <li><strong>Large non-HBD proportion:</strong> Outbred individual or recent immigrant</li>
+                        <li><strong>High total HBD:</strong> Highly inbred individual</li>
+                        <li><strong>Variable patterns:</strong> Population with diverse breeding histories</li>
+                    </ul>
+                </div>
+
+                <h3>9.7.3 Reading Segment Plots</h3>
+                <div class="highlight-box">
+                    <h4>Interpreting zooplot_hbdseg Results:</h4>
+                    <ul>
+                        <li><strong>Long continuous segments:</strong> Recent common ancestry in that region</li>
+                        <li><strong>Many short segments:</strong> Ancient inbreeding or population structure</li>
+                        <li><strong>Gaps between segments:</strong> Recombination has broken up longer segments</li>
+                        <li><strong>Population differences:</strong> Different demographic histories between groups</li>
+                        <li><strong>Chromosome-specific patterns:</strong> May indicate selection or structural variants</li>
+                    </ul>
+                </div>
+
+                <h2>9.8 Troubleshooting Plot Issues</h2>
+
+                <h3>9.8.1 Common Plot Problems</h3>
+                <div class="plot-example">
+                    <h4>Problem-Solution Guide:</h4>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Problem</th>
+                                <th>Cause</th>
+                                <th>Solution</th>
+                                <th>Prevention</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Plot too crowded</td>
+                                <td>Too many individuals</td>
+                                <td>Use randomids=TRUE, reduce nrandom</td>
+                                <td>Sample representative subset</td>
+                            </tr>
+                            <tr>
+                                <td>No segments visible</td>
+                                <td>Region too small or minlen too high</td>
+                                <td>Expand coord range, reduce minlen</td>
+                                <td>Check segment distribution first</td>
+                            </tr>
+                            <tr>
+                                <td>Colors not distinct</td>
+                                <td>Default palette insufficient</td>
+                                <td>Specify custom colors</td>
+                                <td>Use colorbrewer palettes</td>
+                            </tr>
+                            <tr>
+                                <td>Plot doesn't save properly</td>
+                                <td>Device not closed</td>
+                                <td>Call dev.off() after plotting</td>
+                                <td>Always close graphics devices</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>9.8.2 Plot Optimization Tips</h3>
+                <div class="code-snippet"><pre><code> 
+# Check data before plotting
+summary(results@realized)  # Check if results make sense
+nrow(results@hbdseg)      # Check number of segments
+
+# Optimize individual selection
+n_individuals <- results@nind
+if(n_individuals > 50) {
+  # Use random sampling for large datasets
+  plot_n <- min(30, n_individuals)
+  zooplot_partitioning(list(Pop = results), randomids = TRUE, nrandom = plot_n)
+} else {
+  # Show all individuals for small datasets
+  zooplot_partitioning(list(Pop = results), toplot = "all")
+}
+
+# Check segment distribution before regional plots
+segment_summary <- table(results@hbdseg$chrom)
+print("Segments per chromosome:")
+print(segment_summary)
+
+# Choose chromosome with good segment coverage
+target_chr <- as.numeric(names(segment_summary)[which.max(segment_summary)])
+zooplot_hbdseg(list(Pop = results), chr = target_chr, coord = c(0, 100000000))
+</code></pre></div>
+
+                <h2>9.9 Creating Publication-Quality Figures</h2>
+
+                <h3>9.9.1 Figure Preparation Workflow</h3>
+                <div class="code-snippet"><pre><code> 
+# Step 1: Plan your figures
+# - What story do you want to tell?
+# - What are the key comparisons?
+# - How many panels do you need?
+
+# Step 2: Prepare data and test plots
+# Quick test with default settings
+zooplot_prophbd(list(Pop = results))
+
+# Step 3: Optimize appearance
+# Choose appropriate colors
+library(RColorBrewer)
+colors <- brewer.pal(3, "Set2")
+
+# Step 4: Create final figure
+pdf("Figure1_population_comparison.pdf", width = 12, height = 8)
+par(mfrow = c(1, 2), mar = c(4, 4, 3, 1))
+
+# Panel A: Population overview
+zooplot_prophbd(list(Population1 = pop1_results,
+                     Population2 = pop2_results,
+                     Population3 = pop3_results),
+                style = 'barplot',
+                cols = colors)
+title("A) Population Comparison")
+
+# Panel B: Individual variation in one population
+zooplot_prophbd(list(Population1 = pop1_results),
+                style = 'boxplot',
+                cols = colors[1])
+title("B) Individual Variation")
+
+dev.off()
+</code></pre></div>
+
+                <h3>9.9.2 Multi-Figure Publications</h3>
+                <div class="code-snippet"><pre><code> 
+# Create comprehensive figure set for publication
+create_publication_figures <- function(results_list, output_prefix) {
+  
+  # Figure 1: Population comparison
+  pdf(paste0(output_prefix, "_Fig1_populations.pdf"), width = 10, height = 6)
+  zooplot_prophbd(results_list, style = 'barplot')
+  title("Population Comparison - HBD Class Distribution")
+  dev.off()
+  
+  # Figure 2: Individual patterns for each population
+  for(i in 1:length(results_list)) {
+    pop_name <- names(results_list)[i]
+    pdf(paste0(output_prefix, "_Fig2_", pop_name, "_individuals.pdf"), 
+        width = 12, height = 8)
+    zooplot_partitioning(results_list[i], randomids = TRUE, nrandom = 20)
+    title(paste("Individual HBD Patterns -", pop_name))
+    dev.off()
+  }
+  
+  # Figure 3: Genomic segments comparison
+  pdf(paste0(output_prefix, "_Fig3_segments.pdf"), width = 14, height = 10)
+  par(mfrow = c(2, 2))
+  
+  # Multiple chromosomes
+  for(chr in c(1, 5, 10, 15)) {
+    zooplot_hbdseg(results_list, chr = chr, 
+                   coord = c(0, 100000000),
+                   randomids = TRUE, nrandom = c(10, 10, 10))
+    title(paste("Chromosome", chr))
+  }
+  dev.off()
+  
+  cat("Figures saved with prefix:", output_prefix, "\n")
+}
+
+# Use the function
+pop_results <- list(Breed1 = results1, Breed2 = results2, Breed3 = results3)
+create_publication_figures(pop_results, "HBD_Analysis")
+</code></pre></div>
+
+                <h2>9.10 Interactive and Advanced Visualizations</h2>
+
+                <h3>9.10.1 Combining with ggplot2</h3>
+                <div class="code-snippet"><pre><code> 
+# Extract data for ggplot2 visualization
+library(ggplot2)
+library(reshape2)
+
+# Extract realized inbreeding data
+realized_data <- results@realized
+realized_df <- data.frame(
+  Individual = 1:nrow(realized_data),
+  realized_data
+)
+
+# Reshape for ggplot
+realized_long <- melt(realized_df, id.vars = "Individual",
+                     variable.name = "HBD_Class", 
+                     value.name = "Proportion")
+
+# Create custom ggplot
+ggplot(realized_long, aes(x = HBD_Class, y = Proportion)) +
+  geom_boxplot() +
+  theme_minimal() +
+  labs(title = "HBD Class Distribution",
+       x = "HBD Class", 
+       y = "Proportion of Genome") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+</code></pre></div>
+
+                <h3>9.10.2 Creating Summary Dashboards</h3>
+                <div class="code-snippet"><pre><code> 
+# Create comprehensive dashboard
+create_analysis_dashboard <- function(results, output_file = "HBD_dashboard.pdf") {
+  
+  pdf(output_file, width = 16, height = 12)
+  layout(matrix(c(1,1,2,3,
+                  1,1,4,5,
+                  6,6,7,8), nrow = 3, byrow = TRUE))
+  
+  # Main population overview (spans 2x2)
+  zooplot_prophbd(list(Population = results), style = 'boxplot')
+  title("Population HBD Distribution", cex.main = 1.5)
+  
+  # Individual examples
+  zooplot_partitioning(list(Pop = results), plotids = c(1))
+  title("Individual 1")
+  
+  zooplot_partitioning(list(Pop = results), plotids = c(2))
+  title("Individual 2")
+  
+  # Segment plots for different chromosomes
+  zooplot_hbdseg(list(Pop = results), chr = 1, coord = c(0, 50000000))
+  title("Chr 1 Segments")
+  
+  zooplot_hbdseg(list(Pop = results), chr = 5, coord = c(0, 50000000))
+  title("Chr 5 Segments")
+  
+  # Summary statistics
+  total_hbd <- rowSums(results@realized[, 1:(ncol(results@realized)-1)])
+  hist(total_hbd, main = "Total HBD Distribution", 
+       xlab = "Total HBD Proportion", col = "lightblue")
+  
+  # Segment length distribution
+  hist(log10(results@hbdseg$length), main = "Segment Length Distribution",
+       xlab = "Log10(Segment Length)", col = "lightgreen")
+  
+  # Number of segments per individual
+  segs_per_ind <- table(results@hbdseg$id)
+  barplot(segs_per_ind, main = "Segments per Individual",
+          xlab = "Individual", ylab = "Number of Segments")
+  
+  dev.off()
+  cat("Dashboard saved as:", output_file, "\n")
+}
+
+# Create dashboard
+create_analysis_dashboard(results)
+</code></pre></div>
+
+                <h2>9.11 Best Practices for Visualization</h2>
+
+                <div class="highlight-box">
+                    <h4>Plotting Best Practices:</h4>
+                    <ol>
+                        <li><strong>Start Simple:</strong> Begin with default plots to understand your data</li>
+                        <li><strong>Choose Appropriate Plots:</strong> Match plot type to your research question</li>
+                        <li><strong>Manage Complexity:</strong> Use sampling for large datasets to avoid overcrowding</li>
+                        <li><strong>Use Consistent Colors:</strong> Maintain color schemes across related plots</li>
+                        <li><strong>Add Clear Titles:</strong> Label all plots with descriptive titles</li>
+                        <li><strong>Check Data Quality:</strong> Verify results make biological sense before plotting</li>
+                        <li><strong>Save High Resolution:</strong> Use vector formats (PDF) for publications</li>
+                        <li><strong>Document Parameters:</strong> Record plot settings for reproducibility</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
